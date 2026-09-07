@@ -66,13 +66,20 @@ redmi_note_12_pro_5g_ruby/
 │   ├── configs/                        # Audio policy, camera configs, media profiles
 │   ├── sepolicy/                       # SELinux security policy declarations
 │   └── overlay/                        # AOSP resource overlays & status bar geometry
-├── dump/                               # Real extracted firmware artifacts from phone
+├── dump/                               # 1,650 Real extracted firmware artifacts & dumps
+│   ├── build_props/                    # 5 Partition build.prop files (system, vendor, product, system_ext, odm)
+│   ├── fstab/                          # Mount points & encryption flags (fstab.mt6877, fstab.emmc)
+│   ├── init_scripts/                   # 100+ MediaTek MT6877 platform & Xiaomi vendor service rc scripts
+│   ├── sepolicy/                       # SELinux CIL policies (plat_sepolicy.cil, vendor_sepolicy.cil) & contexts
+│   ├── media/                          # Hardware media codecs (media_codecs_c2.xml, media_profiles_V1_0.xml)
+│   ├── wifi/                           # WPA supplicant configurations and Wi-Fi passpoint profiles
+│   ├── hardware/                       # Camera models (54MB), thermal profiles, audio policies, VINTF
 │   ├── permissions/                    # 114 System & vendor permission XMLs (privapp-permissions)
 │   ├── sysconfig/                      # 32 System configuration XMLs
-│   ├── hardware/                       # Camera models (54MB), thermal profiles, audio policies
-│   └── core_apks/                      # Joyose & PowerKeeper APKs with extracted ruby profiles
+│   ├── core_apks/                      # Joyose & PowerKeeper APKs with extracted ruby profiles
+│   └── decompiled/                     # Reverse-engineered Joyose Java sources (1,440 classes)
 ├── site/                               # Web showcase client assets (CSS, JS, 341-pkg JSON database)
-├── *.html                              # Interactive portal pages (index, packages, deadlock, etc.)
+├── *.html                              # Interactive portal pages (index, packages, dump, deadlock, etc.)
 ├── raw_dump/                           # Sanitized raw dumps (getprop, lshal, dumpsys 15MB, etc.)
 └── scripts/                            # Extraction and parsing automation scripts
 ```
@@ -150,5 +157,21 @@ Complete production device tree for building AOSP / LineageOS 21 (Android 14) ta
 
 ---
 
+## 📦 Firmware Dumps & Proprietary Blobs Vault
+This repository provides developers with authentic, unmodified firmware configuration dumps extracted directly from active hardware:
+- **Build Properties (`dump/build_props/`)**: [`system_build.prop`](dump/build_props/system_build.prop), [`vendor_build.prop`](dump/build_props/vendor_build.prop), [`product_build.prop`](dump/build_props/product_build.prop), [`system_ext_build.prop`](dump/build_props/system_ext_build.prop), [`odm_build.prop`](dump/build_props/odm_build.prop).
+- **Storage Fstab (`dump/fstab/`)**: [`fstab.mt6877`](dump/fstab/fstab.mt6877), [`fstab.emmc`](dump/fstab/fstab.emmc), [`fstab.enableswap`](dump/fstab/fstab.enableswap).
+- **SELinux Policies (`dump/sepolicy/`)**: Compiled CIL rules ([`plat_sepolicy.cil`](dump/sepolicy/system/plat_sepolicy.cil), [`vendor_sepolicy.cil`](dump/sepolicy/vendor/vendor_sepolicy.cil)), file contexts, and property contexts.
+- **Hardware Init Scripts (`dump/init_scripts/`)**: MediaTek MT6877 platform init ([`init.mt6877.rc`](dump/init_scripts/hw/init.mt6877.rc)), thermal init ([`init.mi_thermald.rc`](dump/init_scripts/hw/init.mi_thermald.rc)), battery secret, and 50+ vendor service init scripts.
+- **Media & Hardware Codecs (`dump/media/`)**: [`media_codecs_c2.xml`](dump/media/media_codecs_c2.xml), [`media_profiles_V1_0.xml`](dump/media/media_profiles_V1_0.xml), Dolby Audio profiles.
+- **Camera Neural Models (`dump/hardware/camera/`)**: 54 MB neural depth models, Sony IMX766 bokeh params, and scene detection XMLs.
+- **Thermal Profiles (`dump/hardware/thermal/`)**: Xiaomi thermal policies ([`thermal-normal.conf`](dump/hardware/thermal/thermal-normal.conf), [`thermal-gl-mgame.conf`](dump/hardware/thermal/thermal-gl-mgame.conf)) and Joyose ruby cloud profiles.
+- **Decompiled Java Sources (`dump/decompiled/joyose/`)**: 1,440 reverse-engineered Java sources from Xiaomi's core thermal governor and gaming IPC (`IGamingPlus.java`, `ISmartGaming.java`).
+
+*Explore all 1,650 dumped files interactively on the [Firmware Dump Explorer](https://official-arvind.github.io/redmi-note-12-pro-5g-ruby/dump.html).*
+
+---
+
 ## ⚖ Disclaimer
 This repository is created exclusively for educational, development, and architectural research purposes. All reverse engineering procedures were conducted non-destructively on authorized test hardware.
+
