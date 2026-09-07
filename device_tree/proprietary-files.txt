@@ -1,0 +1,43 @@
+#
+# Proprietary Blobs Manifest for Redmi Note 12 Pro 5G (ruby / mt6877)
+# Extracted from HyperOS OS2.0.15.0.UMOIDXM (Android 14)
+#
+
+# Audio HAL
+vendor/bin/hw/android.hardware.audio.service.mediatek
+vendor/lib64/hw/audio.primary.mediatek.so
+vendor/lib/hw/audio.primary.mediatek.so
+vendor/etc/audio_policy_configuration.xml
+
+# Camera HAL3 & ISP
+vendor/bin/hw/camerahalserver
+vendor/lib64/libcam.halsensor.so
+vendor/lib64/hw/camera.mt6877.so
+vendor/lib64/libcam_hw_sensor.so
+vendor/lib64/libcam.iopipe.so
+vendor/lib64/libcam.p1.so
+
+# Display & Picture Quality
+vendor/bin/hw/android.hardware.graphics.composer@2.3-service
+vendor/lib64/hw/hwcomposer.mt6877.so
+vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
+vendor/bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service
+
+# Biometrics / Fingerprint
+vendor/bin/hw/android.hardware.biometrics.fingerprint@2.3-service
+vendor/lib64/hw/fingerprint.mt6877.so
+
+# Radio & Telephony (RIL & IMS)
+vendor/bin/hw/mtkfusionrild
+vendor/lib64/libmtk-ril.so
+vendor/lib64/libril.so
+vendor/bin/hw/vtservice
+
+# Sensors MultiHAL 2.0
+vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek
+vendor/lib64/hw/sensors.mt6877.so
+
+# Power, EAS & Thermal
+vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service
+vendor/lib64/libmtkperf_client.so
+vendor/lib64/libpowerhal.so

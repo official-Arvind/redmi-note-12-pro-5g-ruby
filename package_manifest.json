@@ -1,0 +1,3509 @@
+[
+  {
+    "package": "=/eu.depau.etchdroid-U5hve1R6wFCeqBil7TLa2w==/base.apk=eu.depau.etchdroid",
+    "apk_path": "/data/app/~~yW5PTC_yo8IxNf1-Da3KFQ",
+    "version_code": "26",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.subscriptions.red-8IoDfUQ5iijVFusLeMcEoQ==/base.apk=com.google.android.apps.subscriptions.red",
+    "apk_path": "/data/app/~~10A32Qax9etw_ssOEC3IEA",
+    "version_code": "660952",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.systemui",
+    "apk_path": "/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk",
+    "version_code": "202303160",
+    "partition": "system_ext",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.miui.systemui.overlay.devices.android",
+    "apk_path": "/product/overlay/DevicesAndroidOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.google.android.apps.maps-c2UC3lOn8XStx6N0oI5LwQ==/base.apk=com.google.android.apps.maps",
+    "apk_path": "/data/app/~~WaSwFJodnJlpz_e9_AcEHw",
+    "version_code": "1068739428",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.wifi.mainline.resources.overlay",
+    "apk_path": "/vendor/overlay/WifiResMainlineOverlay/WifiResMainlineOverlay.apk",
+    "version_code": "1",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.printservice.recommendation",
+    "apk_path": "/system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk",
+    "version_code": "4",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.partnersetup-mY_HK9P1owRtNZNBPlub6w==/base.apk=com.google.android.partnersetup",
+    "apk_path": "/data/app/~~wP1kiXlaMFmJ14VPegVA4A",
+    "version_code": "17309",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.xmsfkeeper",
+    "apk_path": "/product/app/XMSFKeeperAll/XMSFKeeperAll.apk",
+    "version_code": "10006",
+    "partition": "product",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/org.frknkrc44.hma_oss-cDkkUnBcUnEqg-sJfTV2Ew==/base.apk=org.frknkrc44.hma_oss",
+    "apk_path": "/data/app/~~2sRoUmdq1032374Hx3EqQw",
+    "version_code": "7304649",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.googlequicksearchbox-dtAUAbB0ar05K-yC2dG27Q==/base.apk=com.google.android.googlequicksearchbox",
+    "apk_path": "/data/app/~~X1kIQiUuGzSTk-O8bfX2Ug",
+    "version_code": "301795362",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.termux-wjEUDcr288qHiY8RNdHQXQ==/base.apk=com.termux",
+    "apk_path": "/data/app/~~G1s6wb5JxIuGtUep73GSKQ",
+    "version_code": "1022",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.apps.tag",
+    "apk_path": "/system/priv-app/Tag/Tag.apk",
+    "version_code": "101",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.companiondevicemanager",
+    "apk_path": "/system/app/CompanionDeviceManager/CompanionDeviceManager.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.telephony.overlay.miui",
+    "apk_path": "/product/overlay/MiuiTelephonyProviderResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.wifi.system.resources.overlay",
+    "apk_path": "/product/overlay/WifiSystemResOverlay/WifiSystemResOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.settings.rro.device.type.overlay",
+    "apk_path": "/product/overlay/SettingsRroDeviceTypeOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.fancyforce.happywheels-c-jPNxudP8IeegX45UNPaQ==/base.apk=com.fancyforce.happywheels",
+    "apk_path": "/data/app/~~wJGZCE092B_KA35B9-wd0g",
+    "version_code": "38",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.cellbroadcastreceiver.overlay.miui",
+    "apk_path": "/product/overlay/MiuiCellBroadcastReceiverOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.olacabs.customer-wTGVbokfuzrzu3SNy5WP9Q==/base.apk=com.olacabs.customer",
+    "apk_path": "/data/app/~~LZ3XSULRAJA2OVPicVT64g",
+    "version_code": "70506001",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.health.connect.backuprestore",
+    "apk_path": "/apex/com.android.healthfitness/app/HealthConnectBackupRestoreGoogle@372715020/HealthConnectBackupRestoreGoogle.apk",
+    "version_code": "37",
+    "partition": "apex",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.miui.screenshot-uLsSMIkzRAD6QOodI_mKLw==/base.apk=com.miui.screenshot",
+    "apk_path": "/data/app/~~OFtiLyZKYWmJhmqF6AR8Kw",
+    "version_code": "10603035",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.wallpapercropper",
+    "apk_path": "/system_ext/priv-app/WallpaperCropper/WallpaperCropper.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/com.xiaomi.discover-kQIl8OiKg7GaM5uKLwFuyg==/base.apk=com.xiaomi.discover",
+    "apk_path": "/data/app/~~dluDGqZHQowF9LjYfu6saA",
+    "version_code": "2000878",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.termux.api-FJ_JKzFBc53buKBjt3OmJA==/base.apk=com.termux.api",
+    "apk_path": "/data/app/~~iEGkhSy3PTqCaqV0FuSarw",
+    "version_code": "1002",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.modules.ext.services",
+    "apk_path": "/product/overlay/GoogleExtServicesConfigOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.microsoft.emmx-_suTyBE-hIjIJ2yqiDtBsw==/base.apk=com.microsoft.emmx",
+    "apk_path": "/data/app/~~BmnvoWMJDQlg6XHI-gsW4Q",
+    "version_code": "412910123",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/org.telegram.messenger-5QF6zltS35BTpqMetsNmuQ==/base.apk=org.telegram.messenger",
+    "apk_path": "/data/app/~~bRK-yBiKdUYaTqltpapbAg",
+    "version_code": "70312",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.mainline.telemetry-KlkM2K-Qa3avz8eBg3fwtg==/base.apk=com.google.mainline.telemetry",
+    "apk_path": "/data/app/~~FAtIzQ2LJ7VSszWmxs96vw",
+    "version_code": "371009000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.modules.captiveportallogin.forframework",
+    "apk_path": "/product/overlay/CaptivePortalLoginFrameworkOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.google.android.overlay.modules.permissioncontroller.forframework",
+    "apk_path": "/product/overlay/GooglePermissionControllerFrameworkOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.google.android.feedback",
+    "apk_path": "/system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.weather2-6PLendFSgpNPUNGp14mXNw==/base.apk=com.miui.weather2",
+    "apk_path": "/data/app/~~uk8kwwR7reZe2HK0FoSC1A",
+    "version_code": "17000101",
+    "partition": "data",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "=/com.digilocker.android-LSarLgEgKxbAQih4PvhyAA==/base.apk=com.digilocker.android",
+    "apk_path": "/data/app/~~AFZcWZhjEqtrDj-hwhol2Q",
+    "version_code": "12137",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.federatedcompute",
+    "apk_path": "/apex/com.android.ondevicepersonalization/app/FederatedComputeGoogle@370547060/FederatedComputeGoogle.apk",
+    "version_code": "370399999",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.modemdebug",
+    "apk_path": "/system/app/XiaomiModemDebugService/XiaomiModemDebugService.apk",
+    "version_code": "3",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.cleaner-xzPQG8Q19MFcPg1jGEp8pg==/base.apk=com.miui.cleaner",
+    "apk_path": "/data/app/~~OBYr_RgS_w66c3wn0tR29w",
+    "version_code": "100820",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.hedon_haven.viewer-GQAzU0JnmUMJWiw0dTFSuA==/base.apk=com.hedon_haven.viewer",
+    "apk_path": "/data/app/~~3KCPHR2ig7pyPUMT_6Cdaw",
+    "version_code": "4210",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.media",
+    "apk_path": "/system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk",
+    "version_code": "1024",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.accessibility.switchaccess-DGuLscuyFdtGV5uYiAo-Fw==/base.apk=com.google.android.accessibility.switchaccess",
+    "apk_path": "/data/app/~~gAkMRY7WSI2P3n9g22DSaQ",
+    "version_code": "827",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.mysugam.nbpdcl-rf5urXboxWNiueFekvwyWg==/base.apk=com.mysugam.nbpdcl",
+    "apk_path": "/data/app/~~8BoolVElMR_7xi14AamWcg",
+    "version_code": "34",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.carriez.flutter_hbb-q2O31U-316M5HFUPooJUwQ==/base.apk=com.carriez.flutter_hbb",
+    "apk_path": "/data/app/~~ax647q85ph6vbkzwXokWfg",
+    "version_code": "2064",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.credentialmanager",
+    "apk_path": "/system/priv-app/CredentialManager/CredentialManager.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.settings",
+    "apk_path": "/system/priv-app/SettingsProvider/SettingsProvider.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.trustonic.teeservice",
+    "apk_path": "/system_ext/app/TeeService/TeeService.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.core",
+    "apk_path": "/product/app/XmsCore/XmsCore.apk",
+    "version_code": "1202506",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.incallui-z4y6_sgUKSC5DNAQW-xy_w==/base.apk=com.android.incallui",
+    "apk_path": "/data/app/~~nMcBmEHTf8Qx8xSLJprc7w",
+    "version_code": "4250",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.global.packageinstaller-23p0Wf5OywFLG3qTu0pxAQ==/base.apk=com.miui.global.packageinstaller",
+    "apk_path": "/data/app/~~zk3o-MtdtM3Bp_4D3vshNQ",
+    "version_code": "394",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.cellbroadcastreceiver",
+    "apk_path": "/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@372733500/GoogleCellBroadcastApp.apk",
+    "version_code": "300000000",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.android.phone",
+    "apk_path": "/system/priv-app/MtkTeleService/MtkTeleService.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.backupconfirm",
+    "apk_path": "/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/cx.indianoil.in-KXBCVImPnkr9k3-Kfz_TEQ==/base.apk=cx.indianoil.in",
+    "apk_path": "/data/app/~~Pm3fU8a6-uWDVc18S6VjJg",
+    "version_code": "477",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.snapchat.android-jojPM7BoFqiijP1M4Jt5HA==/base.apk=com.snapchat.android",
+    "apk_path": "/data/app/~~tR06r5OswtGk4oinVp6GOw",
+    "version_code": "291022",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.batterywarning",
+    "apk_path": "/system_ext/app/BatteryWarning/BatteryWarning.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/me.eternal.purrfect-YyvF8prP3CdpCf10pzeC0g==/base.apk=me.eternal.purrfect",
+    "apk_path": "/data/app/~~IolZSrru0HOFBkA608bwdQ",
+    "version_code": "331",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.storagemanager",
+    "apk_path": "/system_ext/priv-app/StorageManager/StorageManager.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.networkstack.tethering.overlay",
+    "apk_path": "/vendor/app/GoogleTetheringResOverlay/GoogleTetheringResOverlay.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "=/com.lemon.lvoverseas-6VUr1utposd3IUcTbeR6tA==/base.apk=com.lemon.lvoverseas",
+    "apk_path": "/data/app/~~ckQDy_7zgjbwd4tP3Vc2DQ",
+    "version_code": "18800200",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.safetycore-0cpG9dBrlYgzq9x1h18NUQ==/base.apk=com.google.android.safetycore",
+    "apk_path": "/data/app/~~T4EYpQybie0QyPPWftFZHg",
+    "version_code": "24650",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.analytics-ZbhGhwOsVdAZtbUgNbUtfw==/base.apk=com.miui.analytics",
+    "apk_path": "/data/app/~~p8b6Nh7E_qD_gp2sSgotZQ",
+    "version_code": "2026060800",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.updater-yPJjTsm6rxMfCBI-Xyws7g==/base.apk=com.android.updater",
+    "apk_path": "/data/app/~~x4Jxt5KorZ-r59cHYY-O8g",
+    "version_code": "910",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.settings.overlay",
+    "apk_path": "/product/overlay/SettingsProviderCustResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.miui.miwallpaper.overlay.customize",
+    "apk_path": "/product/overlay/MiuiCustomizeLockscreenOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.bookmarkprovider",
+    "apk_path": "/system/app/BookmarkProvider/BookmarkProvider.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.capctrl.service",
+    "apk_path": "/system_ext/priv-app/MtkCapCtrl/MtkCapCtrl.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.xiaomi.finddevice",
+    "apk_path": "/system_ext/priv-app/FindDevice/FindDevice.apk",
+    "version_code": "2001",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/com.looker.droidify-_FSys2JneOxFtoVOhzUFOA==/base.apk=com.looker.droidify",
+    "apk_path": "/data/app/~~zXecaNSwrUzkmBmoKlPS1g",
+    "version_code": "740",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.cloudbackup",
+    "apk_path": "/product/priv-app/MIUICloudBackupGlobal/MIUICloudBackupGlobal.apk",
+    "version_code": "1120106250",
+    "partition": "product",
+    "category": "miui_core"
+  },
+  {
+    "package": "android.aosp.overlay.telephony",
+    "apk_path": "/product/overlay/AospFrameworkTelephonyResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.chrome-E60atgiImmjoaG9cnVJGxA==/base.apk=com.android.chrome",
+    "apk_path": "/data/app/~~X1gliwW1EJ3yf37GbcR5ZA",
+    "version_code": "801000514",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "android.miui.overlay",
+    "apk_path": "/product/overlay/MiuiFrameworkResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.flinkapps.safteynet-e382ykPM0jdk3y4-TjYMqA==/base.apk=com.flinkapps.safteynet",
+    "apk_path": "/data/app/~~frZNJEv5d_53_gMjgntzuw",
+    "version_code": "17",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.goodix.gftest",
+    "apk_path": "/product/app/GFTest_ruby/GFTest_ruby.apk",
+    "version_code": "11",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.wallpaper.overlay.customize",
+    "apk_path": "/product/overlay/MiuiCustomizeWallpaperOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.cameraextensions",
+    "apk_path": "/system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "multimedia"
+  },
+  {
+    "package": "=/com.application.zomato-lhOeu2yLrfXAOiTooSCnKw==/base.apk=com.application.zomato",
+    "apk_path": "/data/app/~~Z2DvLy8DMpYYpbj4tHY62A",
+    "version_code": "1710019830",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.thememanager-gUhOLdVWw3OCLN_yr2GZqg==/base.apk=com.android.thememanager",
+    "apk_path": "/data/app/~~WgWO3JZqe0ABj0NB4QE4wA",
+    "version_code": "2150612",
+    "partition": "data",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "=/com.nic.mparivahan-FdoaafaT3zIxOSeH_u1x1g==/base.apk=com.nic.mparivahan",
+    "apk_path": "/data/app/~~5GTqtiJf-3wKimxH-Ls3DA",
+    "version_code": "301",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.gmsconfig.geotz",
+    "apk_path": "/product/overlay/GmsConfigOverlayGeotz.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.ludo.king-cWmLYlAyBjB2EapXCw2ZpA==/base.apk=com.ludo.king",
+    "apk_path": "/data/app/~~huorOBy2weh9L-kk8qPabw",
+    "version_code": "406",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.ceyhan.sets-7w1-Fuh9A9HtRdaOcYnLEg==/base.apk=com.ceyhan.sets",
+    "apk_path": "/data/app/~~WUxHDn_Ev7404I7etnwv6Q",
+    "version_code": "1021734",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.ar.core-Db7q-vt-28axDVIJHLef1Q==/base.apk=com.google.ar.core",
+    "apk_path": "/data/app/~~zuLhEDlHeVCo9S_boeCS9Q",
+    "version_code": "262080393",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.photopicker",
+    "apk_path": "/apex/com.android.mediaprovider/priv-app/PhotopickerGoogle@372733600/PhotopickerGoogle.apk",
+    "version_code": "37",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.powerkeeper",
+    "apk_path": "/system/app/PowerKeeper/PowerKeeper.apk",
+    "version_code": "40200",
+    "partition": "system",
+    "category": "miui_core"
+  },
+  {
+    "package": "com.android.overlay.gmscontactprovider",
+    "apk_path": "/product/overlay/GmsContactProviderOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.compass-mzyv1Uhe35UOhrD6MeLrMw==/base.apk=com.miui.compass",
+    "apk_path": "/data/app/~~Wgjlc-9Y7muk16Ssf-DzNw",
+    "version_code": "1701031",
+    "partition": "data",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "com.android.wifi.resources.xiaomi",
+    "apk_path": "/product/overlay/AospWifiResOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/de.singular.crystalball-YMgV0s1u39Sq8kx6CJK8LA==/base.apk=de.singular.crystalball",
+    "apk_path": "/data/app/~~UthG-jI8G9DvE2IkAOWSVA",
+    "version_code": "4",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.swordfish.lemuroid-m0zQWMy-zZBV_5-rRUUbUA==/base.apk=com.swordfish.lemuroid",
+    "apk_path": "/data/app/~~EUClOOcdFCoDAuHRPIXG6A",
+    "version_code": "252",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.pubg.imobile-lbGcnehuQ2TzL1y6mU7oEg==/base.apk=com.pubg.imobile",
+    "apk_path": "/data/app/~~GN1hAgWM3eyxsQtwDD9eRA",
+    "version_code": "21325",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.permissioncontroller.overlay",
+    "apk_path": "/product/overlay/MiuiPermissionControllerOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.reddit.frontpage-IgbPupXEOfWrTX5VzFFdAg==/base.apk=com.reddit.frontpage",
+    "apk_path": "/data/app/~~4eUyf_A0zDXkRH6p1vfghg",
+    "version_code": "2614001",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.soundrecorder-o8tgjot3mCif0SnrgvHWJg==/base.apk=com.android.soundrecorder",
+    "apk_path": "/data/app/~~J0q54ureRF3o0b0lQ34QrA",
+    "version_code": "707090",
+    "partition": "data",
+    "category": "multimedia"
+  },
+  {
+    "package": "=/com.twitter.android-B2YXldGm0QX1SaBk9DnDqA==/base.apk=com.twitter.android",
+    "apk_path": "/data/app/~~WBzw5NgdQ5Rt_vuQAViDRg",
+    "version_code": "312191000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "miui.systemui.plugin",
+    "apk_path": "/product/app/MIUISystemUIPlugin/MIUISystemUIPlugin.apk",
+    "version_code": "155039200",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.simappdialog",
+    "apk_path": "/system/app/SimAppDialog/SimAppDialog.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.vsimcore",
+    "apk_path": "/system_ext/app/VsimCore/VsimCore.apk",
+    "version_code": "110",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/vtebo2.rezdpneqo9vt.d2wjkhzv77ptrycwv-WrjmX9juCuGEkNv0f-1Kgg==/base.apk=vtebo2.rezdpneqo9vt.d2wjkhzv77ptrycwv",
+    "apk_path": "/data/app/~~GDoax-RHlIIKSHNjBphMEA",
+    "version_code": "438",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.authenticator2-ZhGaCiC7yKyL6vPqxFAi1A==/base.apk=com.google.android.apps.authenticator2",
+    "apk_path": "/data/app/~~EdORw9R09SkmR-kiOTW4QA",
+    "version_code": "7002011",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.configupdater",
+    "apk_path": "/product/priv-app/ConfigUpdater/ConfigUpdater.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.captiveportallogin-NU_BhJjkXWOHNf55mE0O_A==/base.apk=com.google.android.captiveportallogin",
+    "apk_path": "/data/app/~~wlwDrDn77EHJNtB2u8d5iA",
+    "version_code": "372716000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.overlay.gmssettingprovider",
+    "apk_path": "/product/overlay/GmsSettingProviderOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.phone.carriers.overlay.vodafone",
+    "apk_path": "/product/overlay/VodafoneCotaResOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.wifi.resources.xiaomi",
+    "apk_path": "/product/overlay/AospWifiResOverlay_mainline.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/org.cris.aikyam-OtH_59ewP5_EVs20VHSMQQ==/base.apk=org.cris.aikyam",
+    "apk_path": "/data/app/~~s9cB0B8wn_7bfxapcP8c-g",
+    "version_code": "232",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.securitycore",
+    "apk_path": "/product/app/SecurityCoreAdd/SecurityCoreAdd.apk",
+    "version_code": "40000229",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "org.ifaa.aidl.manager",
+    "apk_path": "/vendor/app/IFAAService/IFAAService.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "=/ru.zdevs.zarchiver-BMARoFup_Abc0r-wzMlVWQ==/base.apk=ru.zdevs.zarchiver",
+    "apk_path": "/data/app/~~WBAE5H1ZfFl88kVwxKgvdQ",
+    "version_code": "101035",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.micloud.sdk",
+    "apk_path": "/system_ext/priv-app/RtMiCloudSDK/RtMiCloudSDK.apk",
+    "version_code": "20",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "org.mipay.android.manager",
+    "apk_path": "/vendor/app/MipayService/MipayService.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "com.tencent.soter.soterserver",
+    "apk_path": "/vendor/app/SoterService/SoterService.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "=/me.timschneeberger.galaxybudsclient.demo-2Bu6bSTSBUrFOuwpllEEVg==/base.apk=me.timschneeberger.galaxybudsclient.demo",
+    "apk_path": "/data/app/~~j8zgwjoKAkEY6KMc7YQYJA",
+    "version_code": "5210",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.providers.media.module",
+    "apk_path": "/apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@372733600/MediaProviderGoogle.apk",
+    "version_code": "37",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.player",
+    "apk_path": "/product/priv-app/MIUIMusicGlobal/MIUIMusicGlobal.apk",
+    "version_code": "5413",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.videoplayer",
+    "apk_path": "/product/priv-app/MIUIVideoPlayer/MIUIVideoPlayer.apk",
+    "version_code": "2025022598",
+    "partition": "product",
+    "category": "multimedia"
+  },
+  {
+    "package": "=/idm.internet.download.manager.plus-SRyUiZ9ovicmsdPLSmPZSg==/base.apk=idm.internet.download.manager.plus",
+    "apk_path": "/data/app/~~hGKF6xKJdh439WeFE9JQ_w",
+    "version_code": "30245",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.duraspeed",
+    "apk_path": "/system_ext/priv-app/DuraSpeed/DuraSpeed.apk",
+    "version_code": "2",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/com.whereismytrain.android-5R29QPOhJnLGIAws3na7XQ==/base.apk=com.whereismytrain.android",
+    "apk_path": "/data/app/~~_tHUeFYJ0Tz7I9seG7IcSw",
+    "version_code": "2023972",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.ambient.streaming-igmZHJdDcSaGlqk3HcPX3A==/base.apk=com.google.ambient.streaming",
+    "apk_path": "/data/app/~~gJ-gFORz0qf4FgZMWbgdyA",
+    "version_code": "100122200",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.display.cutout.emulation.corner",
+    "apk_path": "/product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.overlay.gmstelephony",
+    "apk_path": "/product/overlay/GmsMiCSPTelephonyOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.dynsystem",
+    "apk_path": "/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.engineermode",
+    "apk_path": "/system_ext/app/EngineerMode/EngineerMode.apk",
+    "version_code": "2",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.miui.miwallpaper.overlay",
+    "apk_path": "/product/overlay/MiuiGlobalLockscreenOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.phone.carriers.overlay.h3g",
+    "apk_path": "/product/overlay/H3gCotaResOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/android.autoinstalls.config.Xiaomi.model-A-MNjZQdPkTtIPFVicjpxg==/base.apk=android.autoinstalls.config.Xiaomi.model",
+    "apk_path": "/data/app/~~ppRIMBOGMu8bOEjVkCEJAQ",
+    "version_code": "1001",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.valvesoftware.android.steam.community-RJprRohRV18ptH7JekH8Wg==/base.apk=com.valvesoftware.android.steam.community",
+    "apk_path": "/data/app/~~KblQ_vIVOSoE1tHBWmyMyw",
+    "version_code": "10470850",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.display.cutout.emulation.hole",
+    "apk_path": "/product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.calculator-_nFofYgVUV3nbDdpgFm80w==/base.apk=com.miui.calculator",
+    "apk_path": "/data/app/~~b1rnUwq3E3KZLnrf7B6twg",
+    "version_code": "317000019",
+    "partition": "data",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "=/com.android.mms-3t6sLSIl88pYJpZhMj6r-g==/base.apk=com.android.mms",
+    "apk_path": "/data/app/~~bCGtnxTL6_wjQV-E4OY__w",
+    "version_code": "15000100",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "cn.wps.xiaomi.abroad.lite",
+    "apk_path": "/data/app/GlobalWPSLITE/base.apk",
+    "version_code": "266",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.statementservice",
+    "apk_path": "/system/priv-app/StatementService/StatementService.apk",
+    "version_code": "1",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/live.citymall.customer.prod-7BmMhY-8Yhp9mO1Y5yaHzw==/base.apk=live.citymall.customer.prod",
+    "apk_path": "/data/app/~~rwyFeegNwMaaVYI2X-j9rA",
+    "version_code": "331",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "android.aosp.overlay",
+    "apk_path": "/product/overlay/AospFrameworkResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.torrents_csv_android-c_UFrXw3gDpo-d-hcFOOlg==/base.apk=com.torrents_csv_android",
+    "apk_path": "/data/app/~~q20PDcrZeU0A_cNHvy395w",
+    "version_code": "22",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.mms.service",
+    "apk_path": "/system/priv-app/MtkMmsService/MtkMmsService.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/eu.hxreborn.biometricapplock-er-2QpCZr-emaJVMk0cP0A==/base.apk=eu.hxreborn.biometricapplock",
+    "apk_path": "/data/app/~~PNbcRC1kCyzehUnaQ3Nq2w",
+    "version_code": "1036",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.xiaomi.account--bseNY_8k3hHYMpbYNqZMA==/base.apk=com.xiaomi.account",
+    "apk_path": "/data/app/~~DH8JN1jrX6HIADuMOlQvwQ",
+    "version_code": "326060800",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.carrierconfig.overlay.miui",
+    "apk_path": "/product/overlay/MiuiCarrierConfigOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.contacts",
+    "apk_path": "/system/priv-app/ContactsProvider/ContactsProvider.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.server.telecom.overlay.miui",
+    "apk_path": "/product/overlay/MiuiTelecomResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.mediatek",
+    "apk_path": "/system_ext/app/mediatek-res/mediatek-res.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.android.settings.overlay.miui",
+    "apk_path": "/product/overlay/MiuiSettingsResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.google.android.overlay.modules.permissioncontroller",
+    "apk_path": "/product/overlay/GooglePermissionControllerOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/cn.wps.moffice_eng-fv-RlQAvSxoJLeHhWo2D_w==/base.apk=cn.wps.moffice_eng",
+    "apk_path": "/data/app/~~0Y6uHZrHUodQS2TXlCvO1A",
+    "version_code": "1567",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.cellbroadcastservice",
+    "apk_path": "/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule@372733500/GoogleCellBroadcastServiceModule.apk",
+    "version_code": "300000000",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/com.brave.browser-cqQ47L1BuP9AAwbPdeUyCA==/base.apk=com.brave.browser",
+    "apk_path": "/data/app/~~UC4SCDxViU1wdpgr7cZHsQ",
+    "version_code": "429313804",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.rom",
+    "apk_path": "/system_ext/framework/framework-ext-res/framework-ext-res.apk",
+    "version_code": "1110000",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/moe.shizuku.privileged.api-80Qx53W6aOjwE-evUOngvQ==/base.apk=moe.shizuku.privileged.api",
+    "apk_path": "/data/app/~~KFefIOfN6rL6-lk7UbiuTg",
+    "version_code": "1091",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.permissioncontroller",
+    "apk_path": "/apex/com.android.permission/priv-app/GooglePermissionController@372733580/GooglePermissionController.apk",
+    "version_code": "372733580",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.android.ons",
+    "apk_path": "/system/priv-app/ONS/ONS.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.qr",
+    "apk_path": "/product/app/DeviceInfoQR/DeviceInfoQR.apk",
+    "version_code": "20241225",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.vending.billing.InAppBillingService.BINN-bTUvf3Ls0N88XuDewem-6A==/base.apk=com.android.vending.billing.InAppBillingService.BINN",
+    "apk_path": "/data/app/~~125QWE59pCcOYS9MF19a2w",
+    "version_code": "1536",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.phone.overlay.miui",
+    "apk_path": "/product/overlay/MiuiTelephonyResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.bluetooth",
+    "apk_path": "/system_ext/app/BluetoothExtension/BluetoothExtension.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.android.printspooler",
+    "apk_path": "/system_ext/app/MiuiPrintSpooler/MiuiPrintSpooler.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/ru.maximoff.apktool-pHCIgwYPa8qLlyXqyTd1BQ==/base.apk=ru.maximoff.apktool",
+    "apk_path": "/data/app/~~aqtAAXSeO6u-ECttV6Reqw",
+    "version_code": "2026072802",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.networkstack.tethering",
+    "apk_path": "/apex/com.android.tethering/priv-app/TetheringGoogle@372705000/TetheringGoogle.apk",
+    "version_code": "37",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.SettingsProviderResOverlay",
+    "apk_path": "/vendor/overlay/SettingsProviderResOverlay/SettingsProviderResOverlay.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.android.internal.display.cutout.emulation.tall",
+    "apk_path": "/product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.mi.globallayout",
+    "apk_path": "/product/app/MIUIGlobalLayout/MIUIGlobalLayout.apk",
+    "version_code": "3010060",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.userdictionary",
+    "apk_path": "/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.cts.ctsshim",
+    "apk_path": "/apex/com.android.apex.cts.shim/app/CtsShim@MASTER/CtsShim.apk",
+    "version_code": "34",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/app.revanced.manager.flutter-3lJbR3MZVhKvQ_z5e1LeJA==/base.apk=app.revanced.manager.flutter",
+    "apk_path": "/data/app/~~LIn0KG1vKNdFtO7KHJGPbg",
+    "version_code": "200700011",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.android.overlay.ruby",
+    "apk_path": "/vendor/overlay/RubyFrameworkResOverlay.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "=/be.mygod.vpnhotspot-E7JqdlcI1f_JJx1-T1KSgA==/base.apk=be.mygod.vpnhotspot",
+    "apk_path": "/data/app/~~ypQ4rwYHjAquyijSYaSAJg",
+    "version_code": "1036",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/ru.playsoftware.j2meloader-ggROgt1DjSn3822-MlFnfA==/base.apk=ru.playsoftware.j2meloader",
+    "apk_path": "/data/app/~~APHguwihQfnA5lY5zNte8w",
+    "version_code": "101",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/in.ndhm.phr-2LQqeWYNqi9fVJiOLaRoZw==/base.apk=in.ndhm.phr",
+    "apk_path": "/data/app/~~qkTxE5J8ccb27lqfABe6dw",
+    "version_code": "30046",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.projection.gearhead-sZ1qhGHZepjO7F41Epj_xw==/base.apk=com.google.android.projection.gearhead",
+    "apk_path": "/data/app/~~uxCwRBkpQWtwS0edH0KE5Q",
+    "version_code": "173662854",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.videos-SFKHZZQeoZpfQmb-tD77Xg==/base.apk=com.google.android.videos",
+    "apk_path": "/data/app/~~agFMdsXuip7wGung7eJ24A",
+    "version_code": "439775071",
+    "partition": "data",
+    "category": "multimedia"
+  },
+  {
+    "package": "com.miui.daemon",
+    "apk_path": "/system_ext/app/MiuiDaemon/MiuiDaemon.apk",
+    "version_code": "31",
+    "partition": "system_ext",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.jpl.jiomart-LOMJ90l0RdzYRzY3YIF4jw==/base.apk=com.jpl.jiomart",
+    "apk_path": "/data/app/~~N66LSpMOnJJZ8hQmkAi2hg",
+    "version_code": "2449",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.mishare.connectivity",
+    "apk_path": "/product/priv-app/MIShareGlobal/MIShareGlobal.apk",
+    "version_code": "30302",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.gsf",
+    "apk_path": "/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/com.jigar.indoorscan-nQnyWPhnJApmHvSMpRLWCA==/base.apk=com.jigar.indoorscan",
+    "apk_path": "/data/app/~~RztCAcU4NgXI65ateduaKQ",
+    "version_code": "1",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.wifi.dialog",
+    "apk_path": "/system_ext/priv-app/MiuiWifiDialog/MiuiWifiDialog.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.yellowpage",
+    "apk_path": "/product/priv-app/MIUIYellowPageGlobal/MIUIYellowPageGlobal.apk",
+    "version_code": "202505080",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.xiaomi.calendar-BYt6OQbiWoPiX1XhQ8zX5Q==/base.apk=com.xiaomi.calendar",
+    "apk_path": "/data/app/~~FF9jroW28wi9jek178EEkw",
+    "version_code": "161400000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.display.cutout.emulation.double",
+    "apk_path": "/product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.ondevicepersonalization.services",
+    "apk_path": "/apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@370547060/OnDevicePersonalizationGoogle.apk",
+    "version_code": "370399999",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.lbs.em2.ui",
+    "apk_path": "/system_ext/app/LocationEM2/LocationEM2.apk",
+    "version_code": "1",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/com.google.mainline.adservices-Buvbj8DbkauD385JlUm4ag==/base.apk=com.google.mainline.adservices",
+    "apk_path": "/data/app/~~DMSovIgC_4IoPyX91gWVnA",
+    "version_code": "370559000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.proxyhandler",
+    "apk_path": "/system/priv-app/ProxyHandler/ProxyHandler.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.xiaomi.glgm-S9y6Z8I0S0LTnSURHl_ULw==/base.apk=com.xiaomi.glgm",
+    "apk_path": "/data/app/~~7zW0Wmc7ka4gGT9tNUEf8g",
+    "version_code": "2026070306",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.as-_ZMDdd4-S-dym9fkQWTTzQ==/base.apk=com.google.android.as",
+    "apk_path": "/data/app/~~jWnTzs6fTn7vrr1hBepETw",
+    "version_code": "10860952",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.FrameworkResOverlayExt",
+    "apk_path": "/vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.android.cellbroadcastreceiver",
+    "apk_path": "/system/priv-app/CellBroadcastLegacyApp/CellBroadcastLegacyApp.apk",
+    "version_code": "300000000",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.payment",
+    "apk_path": "/product/app/PaymentService_Global/PaymentService_Global.apk",
+    "version_code": "1048047",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.modules.modulemetadata.forframework",
+    "apk_path": "/product/overlay/ModuleMetadataGoogleOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.externalstorage",
+    "apk_path": "/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.role.notes.enabled",
+    "apk_path": "/product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "=/ps.reso.instaeclipse-qG8t5zaBw0QjTPF5AXADAA==/base.apk=ps.reso.instaeclipse",
+    "apk_path": "/data/app/~~dBQlchvrqFU0oV1jyoFgRg",
+    "version_code": "16",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.barrage",
+    "apk_path": "/product/priv-app/MIUIBarrage/MIUIBarrage.apk",
+    "version_code": "131",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.kiloo.subwaysurf-eUzFYZVW7BqAf45aOv__PA==/base.apk=com.kiloo.subwaysurf",
+    "apk_path": "/data/app/~~6itt_yjT1tR4CXqxVB3bJw",
+    "version_code": "94010",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.jigar.mochi-Bg3icVRfVudX2IdIRqKwBQ==/base.apk=com.jigar.mochi",
+    "apk_path": "/data/app/~~dzSegHzKQWXWeaa9wGYPZA",
+    "version_code": "1",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.wallpaper.livepicker",
+    "apk_path": "/system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/io.github.muntashirakon.AppManager-9xma8OlCBUGVULRNWkTawQ==/base.apk=io.github.muntashirakon.AppManager",
+    "apk_path": "/data/app/~~TApFlB6vEjomo1rH6lhQnA",
+    "version_code": "450",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.guardprovider--kUAv-Ow61HLPnyz6Tg_Pw==/base.apk=com.miui.guardprovider",
+    "apk_path": "/data/app/~~U4-F8yftc_sS1w-umCIJ9A",
+    "version_code": "301",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.truedevelopersstudio.automatictap.autoclicker-oazEf8mKnl8KEK_tNlMGYw==/base.apk=com.truedevelopersstudio.automatictap.autoclicker",
+    "apk_path": "/data/app/~~8BoNb8gWXEjeKAtJK8KzBA",
+    "version_code": "93",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.safetycenter.resources",
+    "apk_path": "/apex/com.android.permission/priv-app/GoogleSafetyCenterResources@372733580/GoogleSafetyCenterResources.apk",
+    "version_code": "339999900",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.ext.shared",
+    "apk_path": "/system/app/GoogleExtShared/GoogleExtShared.apk",
+    "version_code": "1",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.telephony",
+    "apk_path": "/system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/com.overlook.android.fing-ciiq872Mavfe8YXVOWehLA==/base.apk=com.overlook.android.fing",
+    "apk_path": "/data/app/~~C72IqQ2Vtbg4BLtGQFYDHA",
+    "version_code": "121302007",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.restore-9RagxaFYJmIVFgX6hD-F1Q==/base.apk=com.google.android.apps.restore",
+    "apk_path": "/data/app/~~IsxgC2ZPChAm0DwjyXmeLA",
+    "version_code": "1111718",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.compos.payload",
+    "apk_path": "/apex/com.android.compos/app/CompOSPayloadApp@UP1A.231005.007/CompOSPayloadApp.apk",
+    "version_code": "34",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.android.mtp",
+    "apk_path": "/system/priv-app/MtpService/MtpService.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.phonepe.app-cC-mLOQkRgoqDqHqC_o2jg==/base.apk=com.phonepe.app",
+    "apk_path": "/data/app/~~DLuz_Qu7UwsIHichO-t5tg",
+    "version_code": "26070304",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.gallery-bwv_kBQ0v0M9PJXpVNXuWg==/base.apk=com.miui.gallery",
+    "apk_path": "/data/app/~~MEczuxJ4z0nA0TZPguXQcg",
+    "version_code": "4030005",
+    "partition": "data",
+    "category": "multimedia"
+  },
+  {
+    "package": "=/com.microsoft.skydrive-RmjyjbKOQZ1RBvV9hTDUAg==/base.apk=com.microsoft.skydrive",
+    "apk_path": "/data/app/~~wQURfBIoB2WMFK1kSkv0_Q",
+    "version_code": "2027610202",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.gmsconfig.personalsafety",
+    "apk_path": "/product/overlay/GmsConfigOverlayPersonalSafety.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.misound",
+    "apk_path": "/product/app/MiSound/MiSound.apk",
+    "version_code": "250228",
+    "partition": "product",
+    "category": "multimedia"
+  },
+  {
+    "package": "=/ru.maximoff.aepatcher-H3_8NuwTZmw6skoCtcVcDg==/base.apk=ru.maximoff.aepatcher",
+    "apk_path": "/data/app/~~LRAVls679QH1CKXTvU9s_A",
+    "version_code": "8",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.duolingo-aKrEo1viEsboES7PZXJYFg==/base.apk=com.duolingo",
+    "apk_path": "/data/app/~~ctcy8f4O-07aM209J652qg",
+    "version_code": "2447",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.uwb.resources",
+    "apk_path": "/apex/com.android.uwb/priv-app/ServiceUwbResources@UP1A.231005.007/ServiceUwbResources.apk",
+    "version_code": "1",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/in.swiggy.android-that28oNAH9ygeUm4ymU-Q==/base.apk=in.swiggy.android",
+    "apk_path": "/data/app/~~0FoVfJKJwSTrkFc8xkICRg",
+    "version_code": "1815",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.messaging-Lql24DAYYIIHHdFaZi2H5A==/base.apk=com.google.android.apps.messaging",
+    "apk_path": "/data/app/~~T_-ujnFsJLUaA6qJhKMerQ",
+    "version_code": "321010100",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.overlay.gmstelecomm",
+    "apk_path": "/product/overlay/GmsMiCSPTelecommOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.keychain",
+    "apk_path": "/system/app/KeyChain/KeyChain.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.settings",
+    "apk_path": "/system_ext/priv-app/Settings/Settings.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.hotwordenrollment.xgoogle",
+    "apk_path": "/product/priv-app/HotwordEnrollmentXGoogleRISCV/HotwordEnrollmentXGoogleRISCV.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.stk.overlay.miui",
+    "apk_path": "/product/overlay/MiuiStkResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.voiceunlock",
+    "apk_path": "/system_ext/priv-app/VoiceUnlock/VoiceUnlock.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.mediatek.smartratswitch.service",
+    "apk_path": "/system_ext/priv-app/SmartRatSwitch/SmartRatSwitch.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/com.xiaomi.mi_connect_service-KDQe15GvPGqXdFuKTWhhXg==/base.apk=com.xiaomi.mi_connect_service",
+    "apk_path": "/data/app/~~TjwsvMA7spMnV8CWReKqOA",
+    "version_code": "4002215",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.adobe.scan.android-w-Pf7Q5n4rD4xw34O6Z_1A==/base.apk=com.adobe.scan.android",
+    "apk_path": "/data/app/~~Y9_3yddpMIcRTt6KMrA-xw",
+    "version_code": "251500703",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/io.github.vvb2060.keyattestation-o_uh9srdQJVIxOqQTg9TEA==/base.apk=io.github.vvb2060.keyattestation",
+    "apk_path": "/data/app/~~9IqOcouHiI2c2HppM8yMxw",
+    "version_code": "198",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.cameratools",
+    "apk_path": "/product/app/CameraTools_beta/CameraTools_beta.apk",
+    "version_code": "2401080",
+    "partition": "product",
+    "category": "multimedia"
+  },
+  {
+    "package": "=/com.google.android.apps.healthdata-bwvHz0BfvcN2bSwibp80Hw==/base.apk=com.google.android.apps.healthdata",
+    "apk_path": "/data/app/~~a8sVC1mtpVB3WOsJkBu7ew",
+    "version_code": "268669",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.location.lppe.main",
+    "apk_path": "/system_ext/priv-app/LPPeService/LPPeService.apk",
+    "version_code": "1",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/com.instagram.android-ctaeM9zP9J0gR3xI7uH5DA==/base.apk=com.instagram.android",
+    "apk_path": "/data/app/~~jvK6ogaaigpMBKnZ3WcqqQ",
+    "version_code": "384510792",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.onetimeinitializer",
+    "apk_path": "/product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.jhc.detach-5pOew0e3djuysjSA1ECdUQ==/base.apk=com.jhc.detach",
+    "apk_path": "/data/app/~~CuK1jsL__4Ws3WGBWUqOYw",
+    "version_code": "3",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.atci.service",
+    "apk_path": "/system_ext/priv-app/AtciService/AtciService.apk",
+    "version_code": "1",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.xiaomi.phone.overlay",
+    "apk_path": "/product/overlay/MiTelephonyExtResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.systemui.carriers.overlay",
+    "apk_path": "/product/overlay/MccMncOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.junkfood.seal-oRngJW7C22IINwzSEjR5dA==/base.apk=com.junkfood.seal",
+    "apk_path": "/data/app/~~lWU__nZxGVp00LBinSpydA",
+    "version_code": "11312",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.flipkart.android-Ufb7Vs6aj651Sa6-4f8FQg==/base.apk=com.flipkart.android",
+    "apk_path": "/data/app/~~UMYckwDrZrI8CQZk-GGUTA",
+    "version_code": "3190902",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.bips",
+    "apk_path": "/system/priv-app/BuiltInPrintService/BuiltInPrintService.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.networkstack.overlay.miui",
+    "apk_path": "/product/overlay/NetworkStackOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.jigar.backup",
+    "apk_path": "null",
+    "version_code": "3501000",
+    "partition": "unknown",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.facebook.services-u2fPzzgqx3X5t2eZXKEMzg==/base.apk=com.facebook.services",
+    "apk_path": "/data/app/~~Efbmrn_WjbunNkXDj8AMiQ",
+    "version_code": "1019454527",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.safetyhub-zEvDFnsyTb031ebQyfsrBA==/base.apk=com.google.android.apps.safetyhub",
+    "apk_path": "/data/app/~~OhFpUW7vHLR_oUGBzH3coQ",
+    "version_code": "100877857",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mi.globalbrowser",
+    "apk_path": "/product/priv-app/MIBrowserGlobal_builtin_before_2021/MIBrowserGlobal_builtin_before_2021.apk",
+    "version_code": "202508010",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.securitycenter-EQECG34nESnONW5RX-ufdw==/base.apk=com.miui.securitycenter",
+    "apk_path": "/data/app/~~qB3m0yeQQ2pH5tHHqo6d3w",
+    "version_code": "40001353",
+    "partition": "data",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.phdv.universal-QMWdowprWZuQZiuKqNvVQg==/base.apk=com.phdv.universal",
+    "apk_path": "/data/app/~~2Og9qLkRaZZ-2U39GHyCvg",
+    "version_code": "19200136",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.system",
+    "apk_path": "/system_ext/app/miuisystem/miuisystem.apk",
+    "version_code": "1150000",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.cellbroadcastuiresoverlay",
+    "apk_path": "/vendor/overlay/CellbroadcastUIResOverlay/CellbroadcastUIResOverlay.apk",
+    "version_code": "1",
+    "partition": "vendor",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.google.android.signature",
+    "apk_path": "/apex/com.android.mediaprovider/priv-app/SignatureGoogle@372733600/SignatureGoogle.apk",
+    "version_code": "37",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/com.mi.globalminusscreen-LJ6TOMtcGwvIgnA7fBpFWg==/base.apk=com.mi.globalminusscreen",
+    "apk_path": "/data/app/~~PRKYoO8fXF3S-EORVyEgaw",
+    "version_code": "20260722",
+    "partition": "data",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "=/com.google.android.webview-UMJbBiBbizIoSXwtVcZ4zQ==/base.apk=com.google.android.webview",
+    "apk_path": "/data/app/~~kUEL_B3cdgqP1y71QL1leg",
+    "version_code": "792219903",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.stickify.stickermaker-VDJbqItFag2o86e_gO7NVQ==/base.apk=com.stickify.stickermaker",
+    "apk_path": "/data/app/~~YsSWgS0Rlz_ZnOkrYjK88Q",
+    "version_code": "268",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.adservices.api",
+    "apk_path": "/apex/com.android.adservices/priv-app/AdServicesApkGoogle@370547060/AdServicesApkGoogle.apk",
+    "version_code": "37",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/indwin.c3.shareapp-9OzmdoLXdtynFI3AkoKMYg==/base.apk=indwin.c3.shareapp",
+    "apk_path": "/data/app/~~OlFhfEI-CnVwMfQkqUVrTA",
+    "version_code": "1280",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.fampay.in-Jt2Sk8dss7_f7EGqmJf-Kw==/base.apk=com.fampay.in",
+    "apk_path": "/data/app/~~3LGdMHcR_eonG-1EgWfg7g",
+    "version_code": "4180",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.virtualsim",
+    "apk_path": "/data/app/MIUIVirtualSim/base.apk",
+    "version_code": "503",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.systemui.devices.overlay",
+    "apk_path": "/product/overlay/DevicesOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.internal.systemui.navbar.gestural_extra_wide_back",
+    "apk_path": "/product/overlay/NavigationBarModeGesturalExtraWideBack/NavigationBarModeGesturalOverlayExtraWideBack.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.miui.core.internal.services",
+    "apk_path": "/product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk",
+    "version_code": "2",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.screenrecorder-9mKiM-4daHZrwUhEaVOB-g==/base.apk=com.miui.screenrecorder",
+    "apk_path": "/data/app/~~UmxZjfDm5uAMySnqZq3G4Q",
+    "version_code": "41502091",
+    "partition": "data",
+    "category": "multimedia"
+  },
+  {
+    "package": "com.android.providers.calendar",
+    "apk_path": "/system/priv-app/CalendarProvider/CalendarProvider.apk",
+    "version_code": "13000102",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.cris.utsmobile-WqCspHz78rwY5NRd2dddQA==/base.apk=com.cris.utsmobile",
+    "apk_path": "/data/app/~~Pjlx4k8tKEqzHEkrrS3kUw",
+    "version_code": "214",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.android.fashiongallery-ZLpbx91FVlh_KusOFn2DLw==/base.apk=com.miui.android.fashiongallery",
+    "apk_path": "/data/app/~~QbsCChhkeutpu8WXTdaTIA",
+    "version_code": "40100000",
+    "partition": "data",
+    "category": "multimedia"
+  },
+  {
+    "package": "com.google.android.overlay.gmsconfig.common",
+    "apk_path": "/product/overlay/GmsConfigOverlayCommon.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/eu.hxreborn.amznkiller-GO4GlWcw4uTqUlgBu566sA==/base.apk=eu.hxreborn.amznkiller",
+    "apk_path": "/data/app/~~kTVw1jgXw9opPTs7Sz2lzA",
+    "version_code": "250275",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.accessibility-Dp1K6dT71NxxFDnf2XjbFg==/base.apk=com.miui.accessibility",
+    "apk_path": "/data/app/~~H4E4sCgXdDI3GL33zNf2UA",
+    "version_code": "225031420",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.home-zxatsHACcscKBgwwpAt6TA==/base.apk=com.miui.home",
+    "apk_path": "/data/app/~~qEq5_XQpSdwuNEC4HZPJrg",
+    "version_code": "539411580",
+    "partition": "data",
+    "category": "miui_core"
+  },
+  {
+    "package": "com.miui.miwallpaper.config.overlay",
+    "apk_path": "/product/overlay/MIWallpaperOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.vending-KChsUWqGgPak9FXpQ7FhLw==/base.apk=com.android.vending",
+    "apk_path": "/data/app/~~WwEqMVcAcpaLCrHIRbLfJw",
+    "version_code": "85292140",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.calllogbackup",
+    "apk_path": "/system/priv-app/CallLogBackup/CallLogBackup.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "miui_core"
+  },
+  {
+    "package": "com.android.virtualmachine.res",
+    "apk_path": "/apex/com.android.virt/app/android.system.virtualmachine.res@UP1A.231005.007/android.system.virtualmachine.res.apk",
+    "version_code": "34",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.android.settings.intelligence",
+    "apk_path": "/product/priv-app/SettingsIntelligence/SettingsIntelligence.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.deniscerri.ytdl--Ok5Zde8YyFZInKt97RfiA==/base.apk=com.deniscerri.ytdl",
+    "apk_path": "/data/app/~~zI3w8WBk14xsIrhuSAfBRw",
+    "version_code": "108090104",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.downloads",
+    "apk_path": "/system/priv-app/DownloadProvider/DownloadProvider.apk",
+    "version_code": "221114106",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/net.one97.paytm-CAcBHpqa3kXj29E7nvmuBw==/base.apk=net.one97.paytm",
+    "apk_path": "/data/app/~~UhwOHKtRVqZCebMkQ9pQVw",
+    "version_code": "721992",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.frameworkresoverlay",
+    "apk_path": "/vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.google.android.healthconnect.controller",
+    "apk_path": "/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@372715020/HealthConnectControllerGoogle.apk",
+    "version_code": "37",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.android.provision",
+    "apk_path": "/system_ext/priv-app/Provision/Provision.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.systemui.navbar.gestural_wide_back",
+    "apk_path": "/product/overlay/NavigationBarModeGesturalWideBack/NavigationBarModeGesturalOverlayWideBack.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.google.android.connectivity.resources",
+    "apk_path": "/apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@372705000/ServiceConnectivityResourcesGoogle.apk",
+    "version_code": "1",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.mdmlsample",
+    "apk_path": "/system_ext/app/MDMLSample/MDMLSample.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/com.myntra.android-XMjV6ryzw9HVwoHBFSgUqw==/base.apk=com.myntra.android",
+    "apk_path": "/data/app/~~e2lpNnYq2mVR6Hohf5CoBA",
+    "version_code": "80110575",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.muscleblaze-7LcKs62b-PCIuGz24kjtBQ==/base.apk=com.muscleblaze",
+    "apk_path": "/data/app/~~UI5zwRRT02CmPpScC8hsdw",
+    "version_code": "891",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.systemui.navigation.bar.overlay",
+    "apk_path": "/product/overlay/ElderlyNavigationBarOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.miui.cloudservice",
+    "apk_path": "/product/app/MIUICloudServiceGlobal/MIUICloudServiceGlobal.apk",
+    "version_code": "112000421",
+    "partition": "product",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.jio.myjio--Ibq57BkZKnOvgFoT0gAhw==/base.apk=com.jio.myjio",
+    "apk_path": "/data/app/~~nUKw9lKJ9SnCdktJuON7yQ",
+    "version_code": "8037",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.modulemetadata-tG0bxnbOSTOq1PmMpAc9Vw==/base.apk=com.google.android.modulemetadata",
+    "apk_path": "/data/app/~~i4Jq9Y79_t9lflitd_6W0w",
+    "version_code": "372700640",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.duokan.phone.remotecontroller-1APL5tWJ1PdD8LUGJLuS3w==/base.apk=com.duokan.phone.remotecontroller",
+    "apk_path": "/data/app/~~zGEARo8pbMN4X7qriNCH9g",
+    "version_code": "6383",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.instagram.basel-eNe9rfEzEm7hUrMNWDjOVg==/base.apk=com.instagram.basel",
+    "apk_path": "/data/app/~~09j2ai3ZzxQcutuTlHpq-Q",
+    "version_code": "864301311",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.confirmtkt.lite-sQiH_2PrGvR207vUtyVQZQ==/base.apk=com.confirmtkt.lite",
+    "apk_path": "/data/app/~~IS0KbMFridAE5RFgA595YQ",
+    "version_code": "491",
+    "partition": "data",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.android.providers.telephony",
+    "apk_path": "/system/priv-app/MtkTelephonyProvider/MtkTelephonyProvider.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.carrierconfig",
+    "apk_path": "/system_ext/priv-app/CarrierConfig/CarrierConfig.apk",
+    "version_code": "1",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/com.whatsapp-hU0tVbGZYNfqywh41cJCsA==/base.apk=com.whatsapp",
+    "apk_path": "/data/app/~~BHP1qaWwfJjgZNmUjbJ0AQ",
+    "version_code": "263307622",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.Suvidha_Bihar-hqBo3bxihHmlOWkJaGaiog==/base.apk=com.Suvidha_Bihar",
+    "apk_path": "/data/app/~~aJtQ6_D5slmKKylsskrdTA",
+    "version_code": "19",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.inputdevices",
+    "apk_path": "/system/priv-app/InputDevices/InputDevices.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.systemui.accessibility.accessibilitymenu",
+    "apk_path": "/system_ext/priv-app/AccessibilityMenu/AccessibilityMenu.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.inputsettings.overlay.miui",
+    "apk_path": "/product/overlay/MiuiSecurityCoreOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.emergency",
+    "apk_path": "/system_ext/priv-app/EmergencyInfoGms/EmergencyInfoGms.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.joyose",
+    "apk_path": "/product/app/Joyose/Joyose.apk",
+    "version_code": "445",
+    "partition": "product",
+    "category": "miui_core"
+  },
+  {
+    "package": "com.miui.misightservice",
+    "apk_path": "/system_ext/app/MiSightService/MiSightService.apk",
+    "version_code": "20220706",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.lbe.security.miui",
+    "apk_path": "/system_ext/priv-app/AuthManager/AuthManager.apk",
+    "version_code": "184",
+    "partition": "system_ext",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.facebook.appmanager-MkO7_3W0Vs3qnupRwo2JtQ==/base.apk=com.facebook.appmanager",
+    "apk_path": "/data/app/~~mcZuBdBlsAexAJHLjvhlkg",
+    "version_code": "985121444",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.systemui.navbar.threebutton",
+    "apk_path": "/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.milink.service",
+    "apk_path": "/product/app/MiLinkOS2Global/MiLinkOS2Global.apk",
+    "version_code": "1516010700",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.truecaller-8Hxejic-Am6H1s3CXBUK2g==/base.apk=com.truecaller",
+    "apk_path": "/data/app/~~jwRhh1s3IniTj0tZVh27gA",
+    "version_code": "2634006",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.phrase",
+    "apk_path": "/product/app/MIUIFrequentPhrase/MIUIFrequentPhrase.apk",
+    "version_code": "10109",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.fingerprints.sensortesttool",
+    "apk_path": "/vendor/app/SensorTestTool/SensorTestTool.apk",
+    "version_code": "354",
+    "partition": "vendor",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/com.aibot.gamevision.debug-1lv8Kcl3g8q_-WPWtoXwLg==/base.apk=com.aibot.gamevision.debug",
+    "apk_path": "/data/app/~~Lu5Y7R1mHoWRmPAv00kPLQ",
+    "version_code": "1",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.miravision.ui",
+    "apk_path": "/system_ext/app/MiraVision/MiraVision.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.miui.settings.rro.device.hide.statusbar.overlay",
+    "apk_path": "/product/overlay/SettingsRroDeviceHideStatusBarOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.kompact-VSLOHwt9PM46fWSP4meaIg==/base.apk=com.kompact",
+    "apk_path": "/data/app/~~TDRM0_Fpyn297FEQgx1yyg",
+    "version_code": "19",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mi.android.globalFileexplorer",
+    "apk_path": "/product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk",
+    "version_code": "20240037",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.nvidia.geforcenow-CYYTngQwOFn2hVB43Vuy7g==/base.apk=com.nvidia.geforcenow",
+    "apk_path": "/data/app/~~aAyuQEP2_yYsAFRiSDCfMA",
+    "version_code": "559621565",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.whatsapp.w4b-KU1G26b_VOAkuX0_PXGQ0g==/base.apk=com.whatsapp.w4b",
+    "apk_path": "/data/app/~~mXZdlIVMKyr85vHcpggXSA",
+    "version_code": "262607304",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.gms-MH0G4I7_kDSUhwxfc659_Q==/base.apk=com.google.android.gms",
+    "apk_path": "/data/app/~~t4OvKXhibR4lmd19jY-0Ig",
+    "version_code": "263433029",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.packageinstaller",
+    "apk_path": "/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.olx.southasia-XjUF5CeVvTmmjXWrNldltg==/base.apk=com.olx.southasia",
+    "apk_path": "/data/app/~~hxS8gOJvi3WCdtPY6zt8pQ",
+    "version_code": "20003004",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.touchvent.refresh.rate.checker-_-FvOGYkipasc7YwAYrEMA==/base.apk=com.touchvent.refresh.rate.checker",
+    "apk_path": "/data/app/~~R_eCGiY3fAknIRBtMgTIDg",
+    "version_code": "2",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.trustservice",
+    "apk_path": "/product/app/MiTrustService/MiTrustService.apk",
+    "version_code": "12241203",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.face",
+    "apk_path": "/product/app/Biometric/Biometric.apk",
+    "version_code": "1370300",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.traceur",
+    "apk_path": "/system/app/Traceur/Traceur.apk",
+    "version_code": "2",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.server.telecom",
+    "apk_path": "/system/priv-app/MtkTelecom/MtkTelecom.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.google.android.documentsui-ucRt_dyu1SDhfX3CqBC3pQ==/base.apk=com.google.android.documentsui",
+    "apk_path": "/data/app/~~jmTbcn3m00xnauUV1GDTxQ",
+    "version_code": "372733480",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.certinstaller",
+    "apk_path": "/system/app/CertInstaller/CertInstaller.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.wellbeing-32wmIpXu4s6xpBn4nAzHgA==/base.apk=com.google.android.apps.wellbeing",
+    "apk_path": "/data/app/~~Dk8V7kB0czv9uTVXFwtrvw",
+    "version_code": "865347",
+    "partition": "data",
+    "category": "miui_core"
+  },
+  {
+    "package": "com.xiaomi.mirror",
+    "apk_path": "/product/priv-app/MirrorOS2Global/MirrorOS2Global.apk",
+    "version_code": "160030",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.soundpicker",
+    "apk_path": "/system/priv-app/SoundPicker/SoundPicker.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.ygps",
+    "apk_path": "/system_ext/app/YGPS/YGPS.apk",
+    "version_code": "2",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.miui.system.overlay",
+    "apk_path": "/product/overlay/MiuiSystemSdkResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.carrierdefaultapp",
+    "apk_path": "/system/app/CarrierDefaultApp/CarrierDefaultApp.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.theme.font.notoserifsource",
+    "apk_path": "/product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "=/com.ansangha.drdriving-VRQuhXzzf89M6W1o4OQjBQ==/base.apk=com.ansangha.drdriving",
+    "apk_path": "/data/app/~~HEOUPeJb3j9LGGY3DAftzQ",
+    "version_code": "73",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.systemui.navbar.transparent",
+    "apk_path": "/product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.camera",
+    "apk_path": "/product/priv-app/MiuiCamera/MiuiCamera.apk",
+    "version_code": "510013701",
+    "partition": "product",
+    "category": "multimedia"
+  },
+  {
+    "package": "=/ch.protonvpn.android-yCo_sJqe258Z2ZweYGOCWQ==/base.apk=ch.protonvpn.android",
+    "apk_path": "/data/app/~~C3mD_HBVbbOJj4wC1WahGQ",
+    "version_code": "605199900",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/ctrip.english-Quo7x3313WeIS0q_ocXOJQ==/base.apk=ctrip.english",
+    "apk_path": "/data/app/~~L1n0nu0GRotGtVIVyeCsvQ",
+    "version_code": "85502000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.microdroid.empty_payload",
+    "apk_path": "/apex/com.android.virt/app/EmptyPayloadApp@UP1A.231005.007/EmptyPayloadApp.apk",
+    "version_code": "34",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.systemuiresoverlay",
+    "apk_path": "/vendor/overlay/SystemUIResOverlay/SystemUIResOverlay.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.jio.media.jiobeats-_gjJsY0SGugfLMPcDQKcmw==/base.apk=com.jio.media.jiobeats",
+    "apk_path": "/data/app/~~GNKjYgmo5C-us-uLVb3lTg",
+    "version_code": "557",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.location.fused",
+    "apk_path": "/system/priv-app/FusedLocation/FusedLocation.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.debug.loggerui",
+    "apk_path": "/system_ext/app/DebugLoggerUI/DebugLoggerUI.apk",
+    "version_code": "60000",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/jp.co.canon.bsd.ad.pixmaprint-QACPaU-uXEg9vOFKpxH9GA==/base.apk=jp.co.canon.bsd.ad.pixmaprint",
+    "apk_path": "/data/app/~~tUY56vPKg7fjVg3hhK42Gg",
+    "version_code": "370000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.inputmethod.latin-DP1GeroBSauwca2JxTxD-A==/base.apk=com.google.android.inputmethod.latin",
+    "apk_path": "/data/app/~~ZUxXBqlYDOTLrahY9-zVUQ",
+    "version_code": "175940526",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.github.android-NjGnY8Q8EFZPsOj5JlFU6g==/base.apk=com.github.android",
+    "apk_path": "/data/app/~~nkwwe0DThO_xQm745SiadA",
+    "version_code": "944",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.overlay.gmssettings",
+    "apk_path": "/product/overlay/GmsSettingsOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.mediatek.ims",
+    "apk_path": "/system_ext/priv-app/ImsService/ImsService.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/cn.tinyhai.ban_uninstall-uUT0usdOXuti0DMYklKQ-A==/base.apk=cn.tinyhai.ban_uninstall",
+    "apk_path": "/data/app/~~d2pGriWjrbtBZ_QyogRAaA",
+    "version_code": "13",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/org.koreader.launcher-u5ocfYzUDFzb7TDCRUagmQ==/base.apk=org.koreader.launcher",
+    "apk_path": "/data/app/~~RdPe1TmYt9zYa3O8Hqfzbg",
+    "version_code": "119462",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.gms.location.history",
+    "apk_path": "/product/app/GoogleLocationHistory/GoogleLocationHistory.apk",
+    "version_code": "3",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.realme.link-W9ZaI7V25u73O_rUo1RsBA==/base.apk=com.realme.link",
+    "apk_path": "/data/app/~~7EyD92jQfP7k2QqlMqVS4g",
+    "version_code": "525202",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.dreams.basic",
+    "apk_path": "/system/app/BasicDreams/BasicDreams.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "android",
+    "apk_path": "/system/framework/framework-res.apk",
+    "version_code": "34",
+    "partition": "unknown",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.tts-p67W-KysbOcqR71IvhQyKA==/base.apk=com.google.android.tts",
+    "apk_path": "/data/app/~~T-QPci5gcvRPwWCyLcgMWg",
+    "version_code": "210665833",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/org.chromium.webapk.a0d1624da2cc1f0e9_v2-W5r8vCUNkmGpxkhh6nx2aA==/base.apk=org.chromium.webapk.a0d1624da2cc1f0e9_v2",
+    "apk_path": "/data/app/~~b37-AvfC_106dBiHbLaRkA",
+    "version_code": "1",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.egg",
+    "apk_path": "/system/app/EasterEgg/EasterEgg.apk",
+    "version_code": "12",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.voyagerx.scanner-YG8FBD4zKFj-RnrZzxRP0g==/base.apk=com.voyagerx.scanner",
+    "apk_path": "/data/app/~~AkCG5cbNManJk9MSZBG8xw",
+    "version_code": "11506",
+    "partition": "data",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "=/com.google.android.contactkeys-UeqFeScXJVMPfLwP5tgywQ==/base.apk=com.google.android.contactkeys",
+    "apk_path": "/data/app/~~4pHiVd44gnGO8_xeMvYqCg",
+    "version_code": "20175",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.networkstack.tethering.overlay",
+    "apk_path": "/vendor/app/TetheringResOverlay/TetheringResOverlay.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.devicelockcontroller",
+    "apk_path": "/product/overlay/GoogleDeviceLockControllerOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.shell",
+    "apk_path": "/system/priv-app/Shell/Shell.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.notes-zfqneAeJDkOiZR_UYqL7Hw==/base.apk=com.miui.notes",
+    "apk_path": "/data/app/~~x9Gr5d9gM87RUK6CFbOnuA",
+    "version_code": "3216",
+    "partition": "data",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "=/com.miui.bugreport-67c9kcTbowPTcehh1tlHMA==/base.apk=com.miui.bugreport",
+    "apk_path": "/data/app/~~3qQ2U3qDC85U5HOF3k03ZQ",
+    "version_code": "17000710",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.vpndialogs",
+    "apk_path": "/system_ext/priv-app/MiuiVpnDialogs/MiuiVpnDialogs.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/in.redbus.android-k-ZCrObcbhMfaazwaT-3Ng==/base.apk=in.redbus.android",
+    "apk_path": "/data/app/~~woH7yMyVgr0HnLsCA9I2xQ",
+    "version_code": "824020",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.healthconnect",
+    "apk_path": "/product/overlay/GmsConfigOverlayForHealthConnect.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.ext.services",
+    "apk_path": "/apex/com.android.extservices/priv-app/GoogleExtServices@372733400/GoogleExtServices.apk",
+    "version_code": "372733400",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.scanner",
+    "apk_path": "/data/app/MiuiScanner/base.apk",
+    "version_code": "13220239",
+    "partition": "data",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "com.miuix.editor",
+    "apk_path": "/system_ext/app/MiuixEditor_global/MiuixEditor_global.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/com.rapido.passenger-_bltTuGIScKQJLUR0mr8Xw==/base.apk=com.rapido.passenger",
+    "apk_path": "/data/app/~~jygEYjz_KnCkDteCJz5wYw",
+    "version_code": "539",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.aicr",
+    "apk_path": "/product/priv-app/MIUIAICR/MIUIAICR.apk",
+    "version_code": "2025041415",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.youtube.music-axM9JUVnAsa2uqMKsETBXg==/base.apk=com.google.android.apps.youtube.music",
+    "apk_path": "/data/app/~~Vi1pWfI-ncY45X-YgBxICA",
+    "version_code": "91551240",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.rytwl.g.pyzqzknnf.k-XMrCkIOAd6AVbCQohE-HhA==/base.apk=com.rytwl.g.pyzqzknnf.k",
+    "apk_path": "/data/app/~~_oj4Kv-3SzYJ2qRCCnYjGA",
+    "version_code": "9115",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/org.videolan.vlc.debug-yCKLPuT8Pkfk2zPnDw4QjA==/base.apk=org.videolan.vlc.debug",
+    "apk_path": "/data/app/~~hzX6-zZfwMQVPqxYUbrYvQ",
+    "version_code": "13070100",
+    "partition": "data",
+    "category": "multimedia"
+  },
+  {
+    "package": "=/com.myairtelapp-TxRc-Uh63E3zTVAfegv4vA==/base.apk=com.myairtelapp",
+    "apk_path": "/data/app/~~2oTyNV6pEA5VtoyIIH24ag",
+    "version_code": "5899",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.syncadapters.calendar",
+    "apk_path": "/product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk",
+    "version_code": "2017400073",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.mtb",
+    "apk_path": "/system_ext/app/ModemTestBox/ModemTestBox.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.freeform",
+    "apk_path": "/system_ext/priv-app/MiuiFreeformService/MiuiFreeformService.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.youtube.creator-33vrOPVnu_0S6NPjiCxljQ==/base.apk=com.google.android.apps.youtube.creator",
+    "apk_path": "/data/app/~~FrNsQSQT67-vW3BpN5sYDA",
+    "version_code": "126330027",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.touchassistant-f25095IW6OP7FUa8aaoEfw==/base.apk=com.miui.touchassistant",
+    "apk_path": "/data/app/~~eEKOHKGsS9AB3MhbJlvAjA",
+    "version_code": "154000010",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.walletnfcrel-q63VZKwh_GjapLu1rq8leg==/base.apk=com.google.android.apps.walletnfcrel",
+    "apk_path": "/data/app/~~gWtuSwmf6jok4aTYjmaQbA",
+    "version_code": "933790335",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.facebook.system-6qNtzNuh1ZVrfA7prDhweg==/base.apk=com.facebook.system",
+    "apk_path": "/data/app/~~ZRQfKY1bmCly-QQTALoWcQ",
+    "version_code": "1005722180",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.systemui.navbar.gestural_narrow_back",
+    "apk_path": "/product/overlay/NavigationBarModeGesturalNarrowBack/NavigationBarModeGesturalOverlayNarrowBack.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.hotwordenrollment.okgoogle",
+    "apk_path": "/product/priv-app/HotwordEnrollmentOKGoogleRISCV/HotwordEnrollmentOKGoogleRISCV.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.instagram.original.android-tT_EHeDU3oBoIGTTUBpiKw==/base.apk=com.instagram.original.android",
+    "apk_path": "/data/app/~~FrQT4w5boyoDzH8R3MnEyQ",
+    "version_code": "381208099",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.systemui.overlay.miui",
+    "apk_path": "/product/overlay/MiuiSystemUIResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.wallpaperbackup",
+    "apk_path": "/system/app/WallpaperBackup/WallpaperBackup.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.google.android.gm-0GJF3ux7YLJsgDpy150hdw==/base.apk=com.google.android.gm",
+    "apk_path": "/data/app/~~9e2zCulCYOW9UKLZE7DjIA",
+    "version_code": "65955676",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/in.org.npci.upiapp-mEr7rQBXceNYTTPsRwCNJQ==/base.apk=in.org.npci.upiapp",
+    "apk_path": "/data/app/~~2Jw_gRSyvs6YiwmvfMx-Yg",
+    "version_code": "272000243",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.thememanager.customizethemeconfig.config.overlay",
+    "apk_path": "/product/overlay/MiuiThemeManagerGlobalOverlayTest.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "hyperos_apps"
+  },
+  {
+    "package": "com.android.bluetooth.overlay",
+    "apk_path": "/product/overlay/AospBluetoothResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.misettings",
+    "apk_path": "/product/app/MISettings/MISettings.apk",
+    "version_code": "250109120",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/bin.mt.plus-vTuJ0g6mZQzkxGY5lyssvA==/base.apk=bin.mt.plus",
+    "apk_path": "/data/app/~~94StY7WXMhVUBkTITonrjA",
+    "version_code": "26080495",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.termux.widget-XyWliQ2s5nucia4J2Rrw3Q==/base.apk=com.termux.widget",
+    "apk_path": "/data/app/~~8FJsGaOZDJDFxAJLLXp7NA",
+    "version_code": "1001",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.setupwizard",
+    "apk_path": "/system_ext/priv-app/SetupWizard/SetupWizard.apk",
+    "version_code": "32781",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.android.wallpaperpicker",
+    "apk_path": "/product/app/MtkWallpaperPicker/MtkWallpaperPicker.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/mtaate.checkintegrityma-7DbLbCUwcJfo3auPiMcPjw==/base.apk=mtaate.checkintegrityma",
+    "apk_path": "/data/app/~~ruPdks5OvPnFJss4a-m0jA",
+    "version_code": "129",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.systemui.navbar.gestural",
+    "apk_path": "/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.google.android.apps.docs-NCuQ5q9r6r9Yo1Z0mXsKyg==/base.apk=com.google.android.apps.docs",
+    "apk_path": "/data/app/~~OF6k0cZN-pm2hKplBvc_dA",
+    "version_code": "214603111",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.wmods.wppenhacer.w4b-d8Gz7SK2SxsCs7E1eodYIQ==/base.apk=com.wmods.wppenhacer.w4b",
+    "apk_path": "/data/app/~~j09XyvXhD6jOZ8m6YPEDQw",
+    "version_code": "154",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/Telegram.Speed.Hook-tngNN7ezJjDiiZ6CG7seHQ==/base.apk=Telegram.Speed.Hook",
+    "apk_path": "/data/app/~~qDe4wpLVC3C4sAV7_p1a4Q",
+    "version_code": "2",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/me.bmax.apatch-WjUxt_qk4YJyRuqGTYnExg==/base.apk=me.bmax.apatch",
+    "apk_path": "/data/app/~~bkPHFNWH8IcCmywyxPkowQ",
+    "version_code": "11224",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.chromecast.app-cWkivQJEohlMfVNFYdXg-g==/base.apk=com.google.android.apps.chromecast.app",
+    "apk_path": "/data/app/~~Ppz9pLkz5gH0Othq2vgGDQ",
+    "version_code": "30574413",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.localtransport",
+    "apk_path": "/system/priv-app/LocalTransport/LocalTransport.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "android.miui.overlay.telephony",
+    "apk_path": "/product/overlay/MiuiFrameworkTelephonyResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.mediaeditor-5nRedkgmZKNK_7nXrWRShA==/base.apk=com.miui.mediaeditor",
+    "apk_path": "/data/app/~~q9PIxkTLjU4G8qZs9uKM_Q",
+    "version_code": "204990043",
+    "partition": "data",
+    "category": "multimedia"
+  },
+  {
+    "package": "com.miui.notification",
+    "apk_path": "/product/app/MIUINotificationCenterT/MIUINotificationCenterT.apk",
+    "version_code": "1010676",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.blockednumber",
+    "apk_path": "/system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.metrolist.music-OUqZNXoWBWYi21VX7sVfyA==/base.apk=com.metrolist.music",
+    "apk_path": "/data/app/~~gzoOEfVzbh5B--oMplMivg",
+    "version_code": "152",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.securityadd-bhghrvKAr9eaz-BMX6NaDg==/base.apk=com.miui.securityadd",
+    "apk_path": "/data/app/~~GEOAWxhwvI7BBu_V4siQPA",
+    "version_code": "91196",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/gr.nikolasspyr.integritycheck-ZZn9_o5YdqRIiUxb_XThwA==/base.apk=gr.nikolasspyr.integritycheck",
+    "apk_path": "/data/app/~~-ptU-qjcu7w2YTmLTd0wLw",
+    "version_code": "22",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.cts.priv.ctsshim",
+    "apk_path": "/apex/com.android.apex.cts.shim/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk",
+    "version_code": "34",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/com.facebook.katana-7gGqPgUoqB4rGFh27SEmBA==/base.apk=com.facebook.katana",
+    "apk_path": "/data/app/~~OkVnPvYr_oTf_ZBnwKgRgQ",
+    "version_code": "474227118",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.gmsconfig.gsa",
+    "apk_path": "/product/overlay/GmsConfigOverlayGSA.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.xiaomi.simactivate.service-Ajqj1lY90n0bLsLIPzED3w==/base.apk=com.xiaomi.simactivate.service",
+    "apk_path": "/data/app/~~ilWfIX2zuz8PYI09T2eLhA",
+    "version_code": "1260804",
+    "partition": "data",
+    "category": "miui_core"
+  },
+  {
+    "package": "com.android.wifi.resources.overlay",
+    "apk_path": "/vendor/overlay/WifiResOverlay/WifiResOverlay.apk",
+    "version_code": "1",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.cit",
+    "apk_path": "/product/app/MiuiCit/MiuiCit.apk",
+    "version_code": "178",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.wifi.resources",
+    "apk_path": "/apex/com.android.wifi/priv-app/ServiceWifiResources@UP1A.231005.007/ServiceWifiResources.apk",
+    "version_code": "1",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.deskclock-NqaL3fSc6IE5kQjkDSmOqA==/base.apk=com.android.deskclock",
+    "apk_path": "/data/app/~~BtVHIJMKV1AWAB7YK8f3KQ",
+    "version_code": "1304005500",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.gms.supervision",
+    "apk_path": "/product/priv-app/FamilyLinkParentalControls/FamilyLinkParentalControls.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.callrecorder",
+    "apk_path": "/system_ext/priv-app/CallRecorderService/CallRecorderService.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/mount.talent.mtcdev02.udaan-NJcyioljzygDgCpqDLw9Cg==/base.apk=mount.talent.mtcdev02.udaan",
+    "apk_path": "/data/app/~~SScz6hz4w7_Y6eLisnKwLg",
+    "version_code": "111111",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.musicfx",
+    "apk_path": "/system/priv-app/MusicFX/MusicFX.apk",
+    "version_code": "10400",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.internal.display.cutout.emulation.waterfall",
+    "apk_path": "/product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.aiasst.vision",
+    "apk_path": "/product/app/AiAsstVision/AiAsstVision.apk",
+    "version_code": "1000000",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.providers.partnerbookmarks",
+    "apk_path": "/system/app/PartnerBookmarksProvider/PartnerBookmarksProvider.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.android.contacts-Y50dkHQIfJhAIMfMKkG6CA==/base.apk=com.android.contacts",
+    "apk_path": "/data/app/~~GjeHsOUEyViVHwr3VMGxUQ",
+    "version_code": "201009",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.apps.turbo",
+    "apk_path": "/product/priv-app/Turbo/Turbo.apk",
+    "version_code": "10270141",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.devicelockcontroller",
+    "apk_path": "/apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@343201000/DeviceLockControllerGoogle.apk",
+    "version_code": "35",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/com.termux.styling-gBG80afQ44tUcYhV4xs3Iw==/base.apk=com.termux.styling",
+    "apk_path": "/data/app/~~2q8ZuhiXK5eIFjMZGfykJw",
+    "version_code": "1000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.bsp.catchlog-XcEwDnN8UJCv_z4kk4bxvw==/base.apk=com.bsp.catchlog",
+    "apk_path": "/data/app/~~eGRTcgHJmKFFHYaRqsxP8w",
+    "version_code": "162",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "android.miui.home.launcher.res",
+    "apk_path": "/product/overlay/MiuiHomeLauncherResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.kavana.android-xQ4FJ1H4gJwAVZHS3PlT6g==/base.apk=com.kavana.android",
+    "apk_path": "/data/app/~~cOejHIWTVQIPdpAbWz8sxQ",
+    "version_code": "55",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.rkpdapp",
+    "apk_path": "/apex/com.android.rkpd/priv-app/rkpdapp@UP1A.231005.007/rkpdapp.apk",
+    "version_code": "34",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.backup-zWZKo3heSxWlyBNfhyUF-A==/base.apk=com.miui.backup",
+    "apk_path": "/data/app/~~6dV5R9nQkRX2tqozvCYuXA",
+    "version_code": "6559",
+    "partition": "data",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.spotify.music-t3jIaLgRlZ1DigYRQU3Lkw==/base.apk=com.spotify.music",
+    "apk_path": "/data/app/~~xnZ3KhnjXohF2NIgdDkc5w",
+    "version_code": "144716725",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.cpuid.cpu_z-hV1YkiYnJ4xNnlqtwtMhoQ==/base.apk=com.cpuid.cpu_z",
+    "apk_path": "/data/app/~~JUb7C593RP86W21pjwgWxA",
+    "version_code": "60",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.fido.asm",
+    "apk_path": "/product/app/FidoAuthen/FidoAuthen.apk",
+    "version_code": "240930",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.sharedstoragebackup",
+    "apk_path": "/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/com.google.android.apps.bard-vnr4sGhJ92GfgioIHkSN2w==/base.apk=com.google.android.apps.bard",
+    "apk_path": "/data/app/~~zpfLbCeFh9AvH_jSRaGiPA",
+    "version_code": "329",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.mircs",
+    "apk_path": "/product/priv-app/MIUIMiRcsGlobal/MIUIMiRcsGlobal.apk",
+    "version_code": "15000002",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.appsearch.apk",
+    "apk_path": "/apex/com.android.appsearch/priv-app/com.google.android.appsearch.apk@372733580/com.google.android.appsearch.apk.apk",
+    "version_code": "37",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/com.microsoft.office.officelens-biYQxzIywNI5aeHnFMZ9Gw==/base.apk=com.microsoft.office.officelens",
+    "apk_path": "/data/app/~~W-XDMzLQ_BIAPbR98_peuQ",
+    "version_code": "2004969699",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.grofers.customerapp-g1EzvsMjXyZXuHontLUNJw==/base.apk=com.grofers.customerapp",
+    "apk_path": "/data/app/~~A7zD2MYDezhXZ4h-L6396Q",
+    "version_code": "280180190",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.systemui.gesture.line.overlay",
+    "apk_path": "/product/overlay/GestureLineOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "com.android.pacprocessor",
+    "apk_path": "/system/app/PacProcessor/PacProcessor.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.managedprovisioning.overlay",
+    "apk_path": "/product/overlay/ManagedProvisioningResOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.drivetrackplusrefuel-sm4tVsIBZr7X02lS1IC7JA==/base.apk=com.drivetrackplusrefuel",
+    "apk_path": "/data/app/~~2FsCtZ2KD9OzcqtiBrBD6A",
+    "version_code": "352",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.instagram.barcelona-pdJhOtbSO76c2DpGwhPXCw==/base.apk=com.instagram.barcelona",
+    "apk_path": "/data/app/~~KJP_6K9k5hfMWKPuN_6FPA",
+    "version_code": "511407293",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.bluetooth",
+    "apk_path": "/apex/com.android.btservices/app/Bluetooth@UP1A.231005.007/Bluetooth.apk",
+    "version_code": "34",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.voicecommand",
+    "apk_path": "/system_ext/priv-app/VoiceCommand/VoiceCommand.apk",
+    "version_code": "1",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.android.wifi.system.mainline.resources.overlay",
+    "apk_path": "/product/overlay/WifiSystemResMainlineOverlay/WifiSystemResMainlineOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.xiaomi.xmsf-OlXxkZierW1nszMTrwTA2Q==/base.apk=com.xiaomi.xmsf",
+    "apk_path": "/data/app/~~B9bvWsXvleEYVjnRzWHWbw",
+    "version_code": "60002067",
+    "partition": "data",
+    "category": "miui_core"
+  },
+  {
+    "package": "com.android.providers.downloads.ui",
+    "apk_path": "/product/priv-app/DownloadProviderUi/DownloadProviderUi.apk",
+    "version_code": "240906106",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.stk",
+    "apk_path": "/system/priv-app/Stk1/Stk1.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.mediaviewer",
+    "apk_path": "/product/app/MediaViewerGlobal/MediaViewerGlobal.apk",
+    "version_code": "2025013002",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.aod",
+    "apk_path": "/product/priv-app/MIUIAod/MIUIAod.apk",
+    "version_code": "22232100",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.sevtinge.hyperceiler-9tE9xKYxmoQBFM9E5gZiPA==/base.apk=com.sevtinge.hyperceiler",
+    "apk_path": "/data/app/~~G9wvOBI-vgEC7OBqaRUyVw",
+    "version_code": "4257",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.wallpaper.overlay",
+    "apk_path": "/product/overlay/MiuiGlobalWallpaperOverlay.apk",
+    "version_code": "34",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/in.startv.hotstar-2nihLbeTbY76yL4OMXC8Dg==/base.apk=in.startv.hotstar",
+    "apk_path": "/data/app/~~a1wn2xh9FS63M4iX6femZQ",
+    "version_code": "12967",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.as.oss-YuDZw5Lc2eu9JntCwlopKQ==/base.apk=com.google.android.as.oss",
+    "apk_path": "/data/app/~~1vsyA5VHe3e-zxzfThJ6lg",
+    "version_code": "87047",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.bluetoothmidiservice",
+    "apk_path": "/system/app/BluetoothMidiService/BluetoothMidiService.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.android.hotspot2.osulogin",
+    "apk_path": "/apex/com.android.wifi/app/OsuLogin@UP1A.231005.007/OsuLogin.apk",
+    "version_code": "34",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "=/cris.org.in.prs.ima-ZaXzGMm2oClz5vGwaoMyVQ==/base.apk=cris.org.in.prs.ima",
+    "apk_path": "/data/app/~~n-3a0NS0B2adE0ESpLPunw",
+    "version_code": "343",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.ovelin.guitartuna-fcDBe24UsSh7lz7ayiS4pg==/base.apk=com.ovelin.guitartuna",
+    "apk_path": "/data/app/~~njwVaLq560aAa_2g2wTwnQ",
+    "version_code": "148897",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.apps.tachyon-nm5p2xzi17VfnYk8cJiG0A==/base.apk=com.google.android.apps.tachyon",
+    "apk_path": "/data/app/~~nKXqf6lFGpo2dBZw3O5KVA",
+    "version_code": "7482883",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.networkstack-E8Gz64T8O3oEgEYzg72rlQ==/base.apk=com.google.android.networkstack",
+    "apk_path": "/data/app/~~atMgdAiTHreA2A145hcWOQ",
+    "version_code": "372716000",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.gbaservice",
+    "apk_path": "/system_ext/priv-app/MtkGbaService/MtkGbaService.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.android.nfc",
+    "apk_path": "/system/app/Nfc_st/Nfc_st.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.sdksandbox",
+    "apk_path": "/apex/com.android.adservices/app/SdkSandboxGoogle@370547060/SdkSandboxGoogle.apk",
+    "version_code": "1",
+    "partition": "apex",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.miservice",
+    "apk_path": "/product/priv-app/MIServiceGlobal/MIServiceGlobal.apk",
+    "version_code": "15000006",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.intentresolver",
+    "apk_path": "/system/priv-app/IntentResolver/IntentResolver.apk",
+    "version_code": "0",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.songsterr-AxPxx0oAFPInJOq9mgO6UQ==/base.apk=com.songsterr",
+    "apk_path": "/data/app/~~IOH0XA5ZtRk9v97t7-BzMA",
+    "version_code": "2012282315",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.modules.documentsui",
+    "apk_path": "/product/overlay/GoogleDocumentsUIOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.ahmedsamy.purelink-Mf07oT9WhJ-_1IiHmIg6sA==/base.apk=com.ahmedsamy.purelink",
+    "apk_path": "/data/app/~~o5hHVQeDobeEJH7F3F17Jg",
+    "version_code": "4",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.marvin.talkback-S_ZoWWJENl-BDSpri1xKdA==/base.apk=com.google.android.marvin.talkback",
+    "apk_path": "/data/app/~~3XSLG1RvdOU0rmoqCO5Oyw",
+    "version_code": "60215178",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.miwallpaper--_B2842nNNtSt0PVQlxB7Q==/base.apk=com.miui.miwallpaper",
+    "apk_path": "/data/app/~~frFEC5D4VECVSLrDQ6i9sQ",
+    "version_code": "500705003",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.audiomonitor",
+    "apk_path": "/system_ext/app/MiuiAudioMonitor/MiuiAudioMonitor.apk",
+    "version_code": "20240722",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.touchservice",
+    "apk_path": "/system_ext/priv-app/TouchService/TouchService.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "com.android.networkstack.tethering.inprocess.overlay",
+    "apk_path": "/vendor/app/InProcessTetheringResOverlay/InProcessTetheringResOverlay.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.micloudsync",
+    "apk_path": "/product/app/MIUIMiCloudSync/MIUIMiCloudSync.apk",
+    "version_code": "112000115",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.managedprovisioning",
+    "apk_path": "/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.mdmconfig",
+    "apk_path": "/system_ext/app/MDMConfig/MDMConfig.apk",
+    "version_code": "34",
+    "partition": "system_ext",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/tn.loukious.facebookappadsremover-V6McqKFX7bkh3etJ_sDtCw==/base.apk=tn.loukious.facebookappadsremover",
+    "apk_path": "/data/app/~~d5y7EXfugSdJN8AdX6iFnw",
+    "version_code": "7",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.miui.extraphoto",
+    "apk_path": "/product/priv-app/ExtraPhotoGlobal/ExtraPhotoGlobal.apk",
+    "version_code": "108070100",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "=/com.miui.msa.global-wOMfVz7vKGCdYkLOf5Se5A==/base.apk=com.miui.msa.global",
+    "apk_path": "/data/app/~~Qr_QjPXsbzzX7uTvoL4HdQ",
+    "version_code": "2026082100",
+    "partition": "data",
+    "category": "miui_core"
+  },
+  {
+    "package": "=/in.amazon.mShop.android.shopping-j8e1wUDpsu95EDWnHhNIVw==/base.apk=in.amazon.mShop.android.shopping",
+    "apk_path": "/data/app/~~MGxD8TvanVb-jWYvVFc6qQ",
+    "version_code": "1243210306",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.google.android.youtube-Wvn1-ymB4iXnHZd8t3N2fQ==/base.apk=com.google.android.youtube",
+    "apk_path": "/data/app/~~YD1KeB-1Azzh99CQxshwmQ",
+    "version_code": "1561052632",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.jiabaida.little_elephant-7ueTx6cGBT_-btqQLY6UzQ==/base.apk=com.jiabaida.little_elephant",
+    "apk_path": "/data/app/~~sLwMKEmNBRMT9duVO5ztCw",
+    "version_code": "160",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.se",
+    "apk_path": "/system/app/SecureElement/SecureElement.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "com.wdstechnology.android.kryten",
+    "apk_path": "/system_ext/priv-app/ConfigurationClient/ConfigurationClient.apk",
+    "version_code": "1",
+    "partition": "system_ext",
+    "category": "other"
+  },
+  {
+    "package": "=/com.bepc.eshikshakosh-u9xEXBm6m_S7NqYSLyaiRw==/base.apk=com.bepc.eshikshakosh",
+    "apk_path": "/data/app/~~4UNNSHJ3v4K_Lu5zz0aTEg",
+    "version_code": "90",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.mediatek.MtkSettingsResOverlay",
+    "apk_path": "/vendor/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk",
+    "version_code": "31",
+    "partition": "vendor",
+    "category": "hardware_vendor"
+  },
+  {
+    "package": "=/com.azure.authenticator-eDSh_F0A9CraV3QMUMkWYw==/base.apk=com.azure.authenticator",
+    "apk_path": "/data/app/~~uytKzUf6Uvfo18jLlvJ1RQ",
+    "version_code": "202646973",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.discord-nWN_Lrfv44fpvcl_uq11xg==/base.apk=com.discord",
+    "apk_path": "/data/app/~~ETcvD-JB7YPk_p14rQHyeA",
+    "version_code": "340013",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.android.htmlviewer",
+    "apk_path": "/system/priv-app/HTMLViewer/HTMLViewer.apk",
+    "version_code": "34",
+    "partition": "system",
+    "category": "other"
+  },
+  {
+    "package": "=/com.xiaomi.mipicks-5oqF27roy7sjUWoCWuOqWg==/base.apk=com.xiaomi.mipicks",
+    "apk_path": "/data/app/~~Ji8X0LfqYlUX65oeQ1ixSQ",
+    "version_code": "6021387",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.xiaomi.ugd",
+    "apk_path": "/product/app/com.xiaomi.ugd/com.xiaomi.ugd.apk",
+    "version_code": "121",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.gmsconfig.asi",
+    "apk_path": "/product/overlay/GmsConfigOverlayASI_Infrastructure.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  },
+  {
+    "package": "com.android.overlay.systemui",
+    "apk_path": "/product/overlay/GmsSystemUIOverlay.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "system_framework"
+  },
+  {
+    "package": "=/com.google.android.apps.photos--G9QRcTN8Q7sk3VVikdbNw==/base.apk=com.google.android.apps.photos",
+    "apk_path": "/data/app/~~IGdHJAOJuiZFJ0__Th5UhA",
+    "version_code": "52137200",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "=/com.Dominos-HMJTMyL0ZnOdmxLuesopew==/base.apk=com.Dominos",
+    "apk_path": "/data/app/~~xbHFB4mYtykyiAK7FOht_A",
+    "version_code": "340",
+    "partition": "data",
+    "category": "other"
+  },
+  {
+    "package": "com.google.android.overlay.gmsconfig.message",
+    "apk_path": "/product/overlay/GmsConfigOverlayOnlyForMessage.apk",
+    "version_code": "1",
+    "partition": "product",
+    "category": "other"
+  }
+]

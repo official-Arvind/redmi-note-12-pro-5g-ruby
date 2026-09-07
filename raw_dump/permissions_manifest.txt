@@ -1,0 +1,1528 @@
+﻿Dangerous Permissions:
+
++ group:com.google.android.gms.permission.CAR_INFORMATION
+  package:com.google.android.gms
+  label:Car information
+  description:access your car's information
+  + permission:com.google.android.gms.permission.CAR_VENDOR_EXTENSION
+    package:com.google.android.gms
+    label:car vendor channel
+    description:Access your car's vendor channel to exchange car-specific information
+    protectionLevel:dangerous
+  + permission:com.google.android.gms.permission.CAR_MILEAGE
+    package:com.google.android.gms
+    label:car mileage
+    description:Access your car's mileage information
+    protectionLevel:dangerous
+  + permission:com.google.android.gms.permission.CAR_FUEL
+    package:com.google.android.gms
+    label:car fuel level
+    description:Access your car's fuel level information
+    protectionLevel:dangerous
+
++ group:android.permission-group.CONTACTS
+  package:android
+  label:Contacts
+  description:access your contacts
+
++ group:android.permission-group.PHONE
+  package:android
+  label:Phone
+  description:make and manage phone calls
+  + permission:com.mediatek.permission.CTA_CONFERENCE_CALL
+    package:com.mediatek
+    label:initiate multi-party calls
+    description:Allows the app to initiate multi-party calls. This may result in unexpected charges. Malicious apps may cost you money by initiate multi-party calls without your confirmation.
+    protectionLevel:dangerous
+  + permission:com.mediatek.permission.CTA_CALL_FORWARD
+    package:com.mediatek
+    label:call forwarding
+    description:Allows the app to call forwarding.
+    protectionLevel:dangerous
+
++ group:android.permission-group.CALENDAR
+  package:android
+  label:Calendar
+  description:access your calendar
+
++ group:android.permission-group.CALL_LOG
+  package:android
+  label:Call logs
+  description:read and write phone call logs
+
++ group:android.permission-group.CAMERA
+  package:android
+  label:Camera
+  description:take pictures and record video
+
++ group:android.permission-group.HEALTH
+  package:com.google.android.healthconnect.controller
+  label:Health┬áConnect
+  description:access your health data
+  + permission:android.permission.health.READ_RESTING_HEART_RATE
+    package:com.google.android.healthconnect.controller
+    label:Read resting heart rate
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_BASAL_METABOLIC_RATE
+    package:com.google.android.healthconnect.controller
+    label:Write basal metabolic rate
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_HEART_RATE
+    package:com.google.android.healthconnect.controller
+    label:Write heart rate
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_EARACHES
+    package:com.google.android.healthconnect.controller
+    label:Write earaches
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_JOINT_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Write joint pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_LOWER_BACK_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Read lower back pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_STOMACH_ACHE
+    package:com.google.android.healthconnect.controller
+    label:Write stomach ache
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_ELEVATION_GAINED
+    package:com.google.android.healthconnect.controller
+    label:Read elevation gained
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_WHEEZING
+    package:com.google.android.healthconnect.controller
+    label:Read wheezing
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_MOOD_CHANGE
+    package:com.google.android.healthconnect.controller
+    label:Read mood change
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_PERSONAL_DETAILS
+    package:com.google.android.healthconnect.controller
+    label:Read personal details
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_CONDITIONS
+    package:com.google.android.healthconnect.controller
+    label:Read conditions
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_BLOATING
+    package:com.google.android.healthconnect.controller
+    label:Write bloating
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_COUGH
+    package:com.google.android.healthconnect.controller
+    label:Read symptoms
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_FEVER
+    package:com.google.android.healthconnect.controller
+    label:Read fever
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_SNORE
+    package:com.google.android.healthconnect.controller
+    label:Read snore
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_CHILLS
+    package:com.google.android.healthconnect.controller
+    label:Read chills
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_NICOTINE_INTAKE
+    package:com.google.android.healthconnect.controller
+    label:Read nicotine intake
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_CRAMPS
+    package:com.google.android.healthconnect.controller
+    label:Read cramps
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_BACK_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Write back pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_ABDOMINAL_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Read abdominal pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_POWER
+    package:com.google.android.healthconnect.controller
+    label:Write power
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SLEEP
+    package:com.google.android.healthconnect.controller
+    label:Write sleep
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SPEED
+    package:com.google.android.healthconnect.controller
+    label:Write speed
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_STEPS
+    package:com.google.android.healthconnect.controller
+    label:Write steps
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_ACTIVE_CALORIES_BURNED
+    package:com.google.android.healthconnect.controller
+    label:Read active calories burned
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_BASAL_BODY_TEMPERATURE
+    package:com.google.android.healthconnect.controller
+    label:Read basal body temperature
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_HEART_RATE_VARIABILITY
+    package:com.google.android.healthconnect.controller
+    label:Read heart rate variability
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_BURNING_MOUTH
+    package:com.google.android.healthconnect.controller
+    label:Write burning mouth
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_LEAN_BODY_MASS
+    package:com.google.android.healthconnect.controller
+    label:Read lean body mass
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_INTERMENSTRUAL_BLEEDING
+    package:com.google.android.healthconnect.controller
+    label:Write intermenstrual bleeding
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_OXYGEN_SATURATION
+    package:com.google.android.healthconnect.controller
+    label:Write oxygen saturation
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_WATER_RETENTION
+    package:com.google.android.healthconnect.controller
+    label:Read water retention
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_BACK_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Read back pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_ALCOHOL_CONSUMPTION
+    package:com.google.android.healthconnect.controller
+    label:Read alcohol consumption
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_LOSS_OF_APPETITE
+    package:com.google.android.healthconnect.controller
+    label:Read loss of appetite
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_NAUSEA
+    package:com.google.android.healthconnect.controller
+    label:Read nausea
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_VOMITING
+    package:com.google.android.healthconnect.controller
+    label:Read vomiting
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_OXYGEN_SATURATION
+    package:com.google.android.healthconnect.controller
+    label:Read oxygen saturation
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_DIARRHEA
+    package:com.google.android.healthconnect.controller
+    label:Write diarrhoea
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_EXERCISE_ROUTES
+    package:com.google.android.healthconnect.controller
+    label:Read exercise routes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_NIGHT_SWEATS
+    package:com.google.android.healthconnect.controller
+    label:Read night sweats
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_CONSTIPATION
+    package:com.google.android.healthconnect.controller
+    label:Write constipation
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_SOCIAL_HISTORY
+    package:com.google.android.healthconnect.controller
+    label:Read social history
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_MUSCLE_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Write muscle pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_REDUCED_CAPACITY_FOR_EXERCISE
+    package:com.google.android.healthconnect.controller
+    label:Read reduced capacity for exercise
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_HEART_PALPITATIONS
+    package:com.google.android.healthconnect.controller
+    label:Write heart palpitations
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_DRY_SKIN
+    package:com.google.android.healthconnect.controller
+    label:Write dry skin
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SKIN_TEMPERATURE
+    package:com.google.android.healthconnect.controller
+    label:Write skin temperature
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_SORE_THROAT
+    package:com.google.android.healthconnect.controller
+    label:Write sore throat
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_RUNNY_NOSE
+    package:com.google.android.healthconnect.controller
+    label:Write runny nose
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_NICOTINE_INTAKE
+    package:com.google.android.healthconnect.controller
+    label:Write nicotine intake
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_MINDFULNESS
+    package:com.google.android.healthconnect.controller
+    label:Write mindfulness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MENSTRUAL_CYCLE_PHASE
+    package:com.google.android.healthconnect.controller
+    label:Read menstrual cycle phase
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_SLEEP_CHANGES
+    package:com.google.android.healthconnect.controller
+    label:Read sleep changes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_HYDRATION
+    package:com.google.android.healthconnect.controller
+    label:Read hydration
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_DEHYDRATION
+    package:com.google.android.healthconnect.controller
+    label:Read dehydration
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_HEALTH_DATA_HISTORY
+    package:com.google.android.healthconnect.controller
+    label:Allow this app to access all past Health┬áConnect data
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_WHEELCHAIR_PUSHES
+    package:com.google.android.healthconnect.controller
+    label:Write wheelchair pushes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_LOSS_OF_CONSCIOUSNESS
+    package:com.google.android.healthconnect.controller
+    label:Read loss of consciousness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_PELVIC_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Read pelvic pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_LABORATORY_RESULTS
+    package:com.google.android.healthconnect.controller
+    label:Read lab results
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_HOT_FLASHES
+    package:com.google.android.healthconnect.controller
+    label:Write hot flashes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_CHEST_TIGHTNESS
+    package:com.google.android.healthconnect.controller
+    label:Write chest tightness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_LOSS_OF_APPETITE
+    package:com.google.android.healthconnect.controller
+    label:Write loss of appetite
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_WHEELCHAIR_PUSHES
+    package:com.google.android.healthconnect.controller
+    label:Read wheelchair pushes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MINDFULNESS
+    package:com.google.android.healthconnect.controller
+    label:Read mindfulness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_SNEEZING
+    package:com.google.android.healthconnect.controller
+    label:Write sneezing
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_HEADACHE
+    package:com.google.android.healthconnect.controller
+    label:Read headache
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_JOINT_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Read joint pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_DIZZINESS
+    package:com.google.android.healthconnect.controller
+    label:Write dizziness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_CERVICAL_MUCUS
+    package:com.google.android.healthconnect.controller
+    label:Write cervical mucus
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_LOWER_BACK_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Write lower back pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_RAPID_POUNDING_OR_FLUTTERING_HEARTBEAT
+    package:com.google.android.healthconnect.controller
+    label:Read rapid, pounding or fluttering heartbeat
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_INSOMNIA
+    package:com.google.android.healthconnect.controller
+    label:Write insomnia
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_DISTANCE
+    package:com.google.android.healthconnect.controller
+    label:Write distance
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SEXUAL_ACTIVITY
+    package:com.google.android.healthconnect.controller
+    label:Read sexual activity
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_PROCEDURES
+    package:com.google.android.healthconnect.controller
+    label:Read procedures
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_DIFFICULTY_SWALLOWING
+    package:com.google.android.healthconnect.controller
+    label:Write difficulty swallowing
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_DIZZINESS
+    package:com.google.android.healthconnect.controller
+    label:Read dizziness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_DISTANCE
+    package:com.google.android.healthconnect.controller
+    label:Read distance
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_BLOOD_GLUCOSE
+    package:com.google.android.healthconnect.controller
+    label:Write blood glucose
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_SLEEPINESS
+    package:com.google.android.healthconnect.controller
+    label:Write sleepiness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_VACCINES
+    package:com.google.android.healthconnect.controller
+    label:Read vaccines
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_FLOORS_CLIMBED
+    package:com.google.android.healthconnect.controller
+    label:Write floors climbed
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_EARACHES
+    package:com.google.android.healthconnect.controller
+    label:Read earaches
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_BRITTLE_NAILS
+    package:com.google.android.healthconnect.controller
+    label:Read brittle nails
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_HEIGHT
+    package:com.google.android.healthconnect.controller
+    label:Write height
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_TOTAL_CALORIES_BURNED
+    package:com.google.android.healthconnect.controller
+    label:Read total calories burned
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_ACNE
+    package:com.google.android.healthconnect.controller
+    label:Read acne
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_BODY_WATER_MASS
+    package:com.google.android.healthconnect.controller
+    label:Read body water mass
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_MENSTRUATION
+    package:com.google.android.healthconnect.controller
+    label:Write menstruation
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_NUTRITION
+    package:com.google.android.healthconnect.controller
+    label:Read nutrition
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_WATER_RETENTION
+    package:com.google.android.healthconnect.controller
+    label:Write water retention
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_BLOOD_PRESSURE
+    package:com.google.android.healthconnect.controller
+    label:Write blood pressure
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_BLOATING
+    package:com.google.android.healthconnect.controller
+    label:Read bloating
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_UNEXPLAINED_WEIGHT_CHANGES
+    package:com.google.android.healthconnect.controller
+    label:Read unexplained weight changes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_MOOD_CHANGE
+    package:com.google.android.healthconnect.controller
+    label:Write mood change
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_BODY_TEMPERATURE
+    package:com.google.android.healthconnect.controller
+    label:Write body temperature
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_PLANNED_EXERCISE
+    package:com.google.android.healthconnect.controller
+    label:Write training plans
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_MENSTRUAL_CYCLE_PHASE
+    package:com.google.android.healthconnect.controller
+    label:Write menstrual cycle phase
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_SLEEP_CHANGES
+    package:com.google.android.healthconnect.controller
+    label:Write sleep changes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_JOINT_STIFFNESS
+    package:com.google.android.healthconnect.controller
+    label:Read joint stiffness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_WEIGHT
+    package:com.google.android.healthconnect.controller
+    label:Write weight
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_RUNNY_NOSE
+    package:com.google.android.healthconnect.controller
+    label:Read runny nose
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_CHILLS
+    package:com.google.android.healthconnect.controller
+    label:Write chills
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_CRAMPS
+    package:com.google.android.healthconnect.controller
+    label:Write cramps
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_VO2_MAX
+    package:com.google.android.healthconnect.controller
+    label:Read VO2 max
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_GENERALIZED_BODY_ACHE
+    package:com.google.android.healthconnect.controller
+    label:Write generalised body ache
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_LEAN_BODY_MASS
+    package:com.google.android.healthconnect.controller
+    label:Write lean body mass
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SEXUAL_ACTIVITY
+    package:com.google.android.healthconnect.controller
+    label:Write sexual activity
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_ALLERGIES_INTOLERANCES
+    package:com.google.android.healthconnect.controller
+    label:Read allergies
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_DIARRHEA
+    package:com.google.android.healthconnect.controller
+    label:Read diarrhoea
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_PREGNANCY
+    package:com.google.android.healthconnect.controller
+    label:Read pregnancy
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_ALCOHOL_CONSUMPTION
+    package:com.google.android.healthconnect.controller
+    label:Write alcohol consumption
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_NIGHT_SWEATS
+    package:com.google.android.healthconnect.controller
+    label:Write night sweats
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_COUGH
+    package:com.google.android.healthconnect.controller
+    label:Write symptoms
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_FEVER
+    package:com.google.android.healthconnect.controller
+    label:Write fever
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_SNORE
+    package:com.google.android.healthconnect.controller
+    label:Write snore
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_HYDRATION
+    package:com.google.android.healthconnect.controller
+    label:Write hydration
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_BODY_WATER_MASS
+    package:com.google.android.healthconnect.controller
+    label:Write body water mass
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_BRAIN_FOG
+    package:com.google.android.healthconnect.controller
+    label:Write brain fog
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_DRY_SKIN
+    package:com.google.android.healthconnect.controller
+    label:Read dry skin
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SKIN_TEMPERATURE
+    package:com.google.android.healthconnect.controller
+    label:Read skin temperature
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_NAUSEA
+    package:com.google.android.healthconnect.controller
+    label:Write nausea
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_OVULATION_TEST
+    package:com.google.android.healthconnect.controller
+    label:Read ovulation test
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_VAGINAL_ITCHINESS
+    package:com.google.android.healthconnect.controller
+    label:Read vaginal itchiness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_STUFFY_NOSE
+    package:com.google.android.healthconnect.controller
+    label:Read stuffy nose
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_PRACTITIONER_DETAILS
+    package:com.google.android.healthconnect.controller
+    label:Read practitioner details
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_BRAIN_FOG
+    package:com.google.android.healthconnect.controller
+    label:Read brain fog
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_MEDICAL_DATA
+    package:com.google.android.healthconnect.controller
+    label:Write all medical records
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_MEMORY_LAPSE
+    package:com.google.android.healthconnect.controller
+    label:Read memory lapse
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_CRAVINGS
+    package:com.google.android.healthconnect.controller
+    label:Write cravings
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_ACTIVITY_INTENSITY
+    package:com.google.android.healthconnect.controller
+    label:Write activity intensity
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_BRITTLE_NAILS
+    package:com.google.android.healthconnect.controller
+    label:Write brittle nails
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_TOTAL_CALORIES_BURNED
+    package:com.google.android.healthconnect.controller
+    label:Write total calories burned
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_RESPIRATORY_RATE
+    package:com.google.android.healthconnect.controller
+    label:Write respiratory rate
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_BASAL_METABOLIC_RATE
+    package:com.google.android.healthconnect.controller
+    label:Read basal metabolic rate
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_SKIPPED_HEARTBEAT
+    package:com.google.android.healthconnect.controller
+    label:Read skipped heartbeat
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_UNEXPLAINED_WEIGHT_CHANGES
+    package:com.google.android.healthconnect.controller
+    label:Write unexplained weight changes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_SLEEPINESS
+    package:com.google.android.healthconnect.controller
+    label:Read sleepiness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_DEHYDRATION
+    package:com.google.android.healthconnect.controller
+    label:Write dehydration
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_SNEEZING
+    package:com.google.android.healthconnect.controller
+    label:Read sneezing
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_VAGINAL_DRYNESS
+    package:com.google.android.healthconnect.controller
+    label:Read vaginal dryness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_HEART_PALPITATIONS
+    package:com.google.android.healthconnect.controller
+    label:Read heart palpitations
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_PELVIC_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Write pelvic pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_STOMACH_ACHE
+    package:com.google.android.healthconnect.controller
+    label:Read stomach ache
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_BODY_FAT
+    package:com.google.android.healthconnect.controller
+    label:Write body fat
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND
+    package:com.google.android.healthconnect.controller
+    label:Allow this app to access Health┬áConnect data when you're not using the app
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_EXERCISE_ROUTE
+    package:com.google.android.healthconnect.controller
+    label:Write exercise route
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_ELEVATION_GAINED
+    package:com.google.android.healthconnect.controller
+    label:Write elevation gained
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_WHEEZING
+    package:com.google.android.healthconnect.controller
+    label:Write wheezing
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_VAGINAL_ITCHINESS
+    package:com.google.android.healthconnect.controller
+    label:Write vaginal itchiness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_RAPID_POUNDING_OR_FLUTTERING_HEARTBEAT
+    package:com.google.android.healthconnect.controller
+    label:Write rapid, pounding or fluttering heartbeat
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_ABDOMINAL_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Write abdominal pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_NUTRITION
+    package:com.google.android.healthconnect.controller
+    label:Write nutrition
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_BONE_MASS
+    package:com.google.android.healthconnect.controller
+    label:Read bone mass
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_ACTIVE_CALORIES_BURNED
+    package:com.google.android.healthconnect.controller
+    label:Write active calories burned
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_BASAL_BODY_TEMPERATURE
+    package:com.google.android.healthconnect.controller
+    label:Write basal body temperature
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_BODY_FAT
+    package:com.google.android.healthconnect.controller
+    label:Read body fat
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_HEART_RATE_VARIABILITY
+    package:com.google.android.healthconnect.controller
+    label:Write heart rate variability
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_INSOMNIA
+    package:com.google.android.healthconnect.controller
+    label:Read insomnia
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_DIFFICULTY_SWALLOWING
+    package:com.google.android.healthconnect.controller
+    label:Read difficulty swallowing
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_CHEST_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Write chest pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_BREAST_TENDERNESS
+    package:com.google.android.healthconnect.controller
+    label:Read breast tenderness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_RESTING_HEART_RATE
+    package:com.google.android.healthconnect.controller
+    label:Write resting heart rate
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_SKIPPED_HEARTBEAT
+    package:com.google.android.healthconnect.controller
+    label:Write skipped heartbeat
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_EXERCISE
+    package:com.google.android.healthconnect.controller
+    label:Write exercise
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_FATIGUE
+    package:com.google.android.healthconnect.controller
+    label:Read fatigue
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_MUSCLE_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Read muscle pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_SHORTNESS_OF_BREATH
+    package:com.google.android.healthconnect.controller
+    label:Write shortness of breath
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_JOINT_STIFFNESS
+    package:com.google.android.healthconnect.controller
+    label:Write joint stiffness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_EXERCISE
+    package:com.google.android.healthconnect.controller
+    label:Read exercise
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_VOMITING
+    package:com.google.android.healthconnect.controller
+    label:Write vomiting
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_SORE_THROAT
+    package:com.google.android.healthconnect.controller
+    label:Read sore throat
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_INTERMENSTRUAL_BLEEDING
+    package:com.google.android.healthconnect.controller
+    label:Read intermenstrual bleeding
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_POWER
+    package:com.google.android.healthconnect.controller
+    label:Read power
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_HEARTBURN
+    package:com.google.android.healthconnect.controller
+    label:Write heartburn
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SLEEP
+    package:com.google.android.healthconnect.controller
+    label:Read sleep
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SPEED
+    package:com.google.android.healthconnect.controller
+    label:Read speed
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_STEPS
+    package:com.google.android.healthconnect.controller
+    label:Read steps
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_CONSTIPATION
+    package:com.google.android.healthconnect.controller
+    label:Read constipation
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_BODY_TEMPERATURE
+    package:com.google.android.healthconnect.controller
+    label:Read body temperature
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_PLANNED_EXERCISE
+    package:com.google.android.healthconnect.controller
+    label:Read training plans
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_MEDICATIONS
+    package:com.google.android.healthconnect.controller
+    label:Read lab results
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_VISITS
+    package:com.google.android.healthconnect.controller
+    label:Read visits
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_BREAST_TENDERNESS
+    package:com.google.android.healthconnect.controller
+    label:Write breast tenderness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_HAIR_LOSS
+    package:com.google.android.healthconnect.controller
+    label:Write hair loss
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_BURNING_MOUTH
+    package:com.google.android.healthconnect.controller
+    label:Read burning mouth
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_HEARTBURN
+    package:com.google.android.healthconnect.controller
+    label:Read heartburn
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_GENERALIZED_BODY_ACHE
+    package:com.google.android.healthconnect.controller
+    label:Read generalised body ache
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_ACNE
+    package:com.google.android.healthconnect.controller
+    label:Write acne
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_HEIGHT
+    package:com.google.android.healthconnect.controller
+    label:Read height
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_HAIR_LOSS
+    package:com.google.android.healthconnect.controller
+    label:Read hair loss
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_HOT_FLASHES
+    package:com.google.android.healthconnect.controller
+    label:Read hot flashes
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_VO2_MAX
+    package:com.google.android.healthconnect.controller
+    label:Write VO2 max
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_ACTIVITY_INTENSITY
+    package:com.google.android.healthconnect.controller
+    label:Read activity intensity
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_CERVICAL_MUCUS
+    package:com.google.android.healthconnect.controller
+    label:Read cervical mucus
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_BLOOD_GLUCOSE
+    package:com.google.android.healthconnect.controller
+    label:Read blood glucose
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_FATIGUE
+    package:com.google.android.healthconnect.controller
+    label:Write fatigue
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_REDUCED_CAPACITY_FOR_EXERCISE
+    package:com.google.android.healthconnect.controller
+    label:Write reduced capacity for exercise
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_LOSS_OF_CONSCIOUSNESS
+    package:com.google.android.healthconnect.controller
+    label:Write loss of consciousness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MENSTRUATION
+    package:com.google.android.healthconnect.controller
+    label:Read menstruation
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_MEDICAL_DATA_VITAL_SIGNS
+    package:com.google.android.healthconnect.controller
+    label:Read vital signs
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_FLOORS_CLIMBED
+    package:com.google.android.healthconnect.controller
+    label:Read floors climbed
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_WEIGHT
+    package:com.google.android.healthconnect.controller
+    label:Read weight
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_HEADACHE
+    package:com.google.android.healthconnect.controller
+    label:Write headache
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_VAGINAL_DRYNESS
+    package:com.google.android.healthconnect.controller
+    label:Write vaginal dryness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_CRAVINGS
+    package:com.google.android.healthconnect.controller
+    label:Read cravings
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_MEMORY_LAPSE
+    package:com.google.android.healthconnect.controller
+    label:Write memory lapse
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_SYMPTOM_STUFFY_NOSE
+    package:com.google.android.healthconnect.controller
+    label:Write stuffy nose
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_BLOOD_PRESSURE
+    package:com.google.android.healthconnect.controller
+    label:Read blood pressure
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_HEART_RATE
+    package:com.google.android.healthconnect.controller
+    label:Read heart rate
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_BONE_MASS
+    package:com.google.android.healthconnect.controller
+    label:Write bone mass
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_RESPIRATORY_RATE
+    package:com.google.android.healthconnect.controller
+    label:Read respiratory rate
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_CHEST_PAIN
+    package:com.google.android.healthconnect.controller
+    label:Read chest pain
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_CHEST_TIGHTNESS
+    package:com.google.android.healthconnect.controller
+    label:Read chest tightness
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.READ_SYMPTOM_SHORTNESS_OF_BREATH
+    package:com.google.android.healthconnect.controller
+    label:Read shortness of breath
+    description:null
+    protectionLevel:dangerous
+  + permission:android.permission.health.WRITE_OVULATION_TEST
+    package:com.google.android.healthconnect.controller
+    label:Write ovulation test
+    description:null
+    protectionLevel:dangerous
+
++ group:android.permission-group.READ_MEDIA_VISUAL
+  package:android
+  label:Photos and videos
+  description:access photos and videos on your device
+
++ group:cn.wps.moffice_eng.permission-group.AppIpcService
+  package:cn.wps.moffice_eng
+  label:null
+  description:get data
+
++ group:android.permission-group.READ_MEDIA_AURAL
+  package:android
+  label:Music and audio
+  description:access music and audio on your device
+
++ group:android.permission-group.UNDEFINED
+  package:android
+  label:null
+  description:null
+  + permission:android.permission.READ_SMS
+    package:android
+    label:read your text messages (SMS or MMS)
+    description:This app can read all SMS (text) messages stored on your phone.
+    protectionLevel:dangerous
+  + permission:android.permission.READ_CALENDAR
+    package:android
+    label:Read calendar events and details
+    description:This app can read all calendar events stored on your phone and share or save your calendar data.
+    protectionLevel:dangerous
+  + permission:android.permission.POST_NOTIFICATIONS
+    package:android
+    label:show notifications
+    description:Allows the app to show notifications
+    protectionLevel:dangerous|instant
+  + permission:android.permission.READ_CALL_LOG
+    package:android
+    label:read call log
+    description:This app can read your call history.
+    protectionLevel:dangerous
+  + permission:android.permission.ACCESS_FINE_LOCATION
+    package:android
+    label:access precise location only in the foreground
+    description:This app can get your precise location from Location Services while the app is in use. Location Services for your device must be turned on for the app to get location. This may increase battery usage.
+    protectionLevel:dangerous|instant
+  + permission:android.permission.ANSWER_PHONE_CALLS
+    package:android
+    label:answer phone calls
+    description:Allows the app to answer an incoming phone call.
+    protectionLevel:dangerous|runtime
+  + permission:android.permission.RECEIVE_WAP_PUSH
+    package:android
+    label:receive text messages (WAP)
+    description:Allows the app to receive and process WAP messages. This permission includes the ability to monitor or delete messages sent to you without showing them to you.
+    protectionLevel:dangerous
+  + permission:android.permission.BODY_SENSORS
+    package:android
+    label:Access body sensor data, like heart rate, while in use
+    description:Allows the app to access body sensor data, such as heart rate, temperature and blood oxygen percentage, while the app is in use.
+    protectionLevel:dangerous
+  + permission:android.permission.READ_PHONE_NUMBERS
+    package:android
+    label:read phone numbers
+    description:Allows the app to access the phone numbers of the device.
+    protectionLevel:dangerous|instant
+  + permission:android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+    package:android
+    label:read user selected image and video files from shared storage
+    description:Allows the app to read image and video files that you select from your shared storage.
+    protectionLevel:dangerous
+  + permission:android.permission.NEARBY_WIFI_DEVICES
+    package:android
+    label:interact with nearby WiΓÇæFi devices
+    description:Allows the app to advertise, connect and determine the relative position of nearby WiΓÇæFi devices
+    protectionLevel:dangerous
+  + permission:android.permission.RECEIVE_MMS
+    package:android
+    label:receive text messages (MMS)
+    description:Allows the app to receive and process MMS messages. This means that the app could monitor or delete messages sent to your device without showing them to you.
+    protectionLevel:dangerous
+  + permission:android.permission.RECEIVE_SMS
+    package:android
+    label:receive text messages (SMS)
+    description:Allows the app to receive and process SMS messages. This means that the app could monitor or delete messages sent to your device without showing them to you.
+    protectionLevel:dangerous
+  + permission:android.permission.BLUETOOTH_CONNECT
+    package:android
+    label:connect to paired Bluetooth devices
+    description:Allows the app to connect to paired Bluetooth devices
+    protectionLevel:dangerous
+  + permission:android.permission.READ_EXTERNAL_STORAGE
+    package:android
+    label:read the contents of your shared storage
+    description:Allows the app to read the contents of your shared storage.
+    protectionLevel:dangerous
+  + permission:android.permission.ACCESS_COARSE_LOCATION
+    package:android
+    label:access approximate location only in the foreground
+    description:This app can get your approximate location from Location Services while the app is in use. Location Services for your device must be turned on for the app to get location.
+    protectionLevel:dangerous|instant
+  + permission:android.permission.READ_PHONE_STATE
+    package:android
+    label:read phone status and identity
+    description:Allows the app to access the phone features of the device. This permission allows the app to determine the phone number and device IDs, whether a call is active and the remote number connected by a call.
+    protectionLevel:dangerous
+  + permission:android.permission.SEND_SMS
+    package:android
+    label:send and view SMS messages
+    description:Allows the app to send SMS messages. This may result in unexpected charges. Malicious apps may cost you money by sending messages without your confirmation.
+    protectionLevel:dangerous
+  + permission:android.permission.CALL_PHONE
+    package:android
+    label:directly call phone numbers
+    description:Allows the app to call phone numbers without your intervention. This may result in unexpected charges or calls. Note that this doesn't allow the app to call emergency numbers. Malicious apps may cost you money by making calls without your confirmation, or dial carrier codes which cause incoming calls to be automatically forwarded to another number.
+    protectionLevel:dangerous
+  + permission:android.permission.READ_MEDIA_IMAGES
+    package:android
+    label:read image files from shared storage
+    description:Allows the app to read image files from your shared storage.
+    protectionLevel:dangerous
+  + permission:android.permission.WRITE_CONTACTS
+    package:android
+    label:modify your contacts
+    description:Allows the app to modify the data about your contacts stored on your phone. This permission allows apps to delete contact data.
+    protectionLevel:dangerous
+  + permission:android.permission.BODY_SENSORS_BACKGROUND
+    package:android
+    label:Access body sensor data, like heart rate, while in the background
+    description:Allows the app to access body sensor data, such as heart rate, temperature and blood oxygen percentage, while the app is in the background.
+    protectionLevel:dangerous
+  + permission:android.permission.ACCEPT_HANDOVER
+    package:android
+    label:null
+    description:Allows the app to continue a call which was started in another app.
+    protectionLevel:dangerous
+  + permission:android.permission.CAMERA
+    package:android
+    label:take pictures and videos
+    description:This app can take pictures and record videos using the camera while the app is in use.
+    protectionLevel:dangerous|instant
+  + permission:android.permission.WRITE_CALENDAR
+    package:android
+    label:add or modify calendar events and send emails to guests without owners' knowledge
+    description:This app can add, remove or change calendar events on your phone. This app can send messages that may appear to come from calendar owners or change events without notifying their owners.
+    protectionLevel:dangerous
+  + permission:android.permission.WRITE_CALL_LOG
+    package:android
+    label:write call log
+    description:Allows the app to modify your phone's call log, including data about incoming and outgoing calls. Malicious apps may use this to erase or modify your call log.
+    protectionLevel:dangerous
+  + permission:android.permission.READ_MEDIA_AUDIO
+    package:android
+    label:read audio files from shared storage
+    description:Allows the app to read audio files from your shared storage.
+    protectionLevel:dangerous
+  + permission:android.permission.READ_MEDIA_VIDEO
+    package:android
+    label:read video files from shared storage
+    description:Allows the app to read video files from your shared storage.
+    protectionLevel:dangerous
+  + permission:android.permission.USE_SIP
+    package:android
+    label:make/receive SIP calls
+    description:Allows the app to make and receive SIP calls.
+    protectionLevel:dangerous
+  + permission:android.permission.PROCESS_OUTGOING_CALLS
+    package:android
+    label:reroute outgoing calls
+    description:Allows the app to see the number being dialled during an outgoing call with the option to redirect the call to a different number or abort the call altogether.
+    protectionLevel:dangerous
+  + permission:android.permission.READ_CELL_BROADCASTS
+    package:android
+    label:read mobile broadcast messages
+    description:Allows the app to read mobile broadcast messages received by your device. Cell broadcast alerts are delivered in some locations to warn you of emergency situations. Malicious apps may interfere with the performance or operation of your device when an emergency mobile broadcast is received.
+    protectionLevel:dangerous
+  + permission:android.permission.BLUETOOTH_ADVERTISE
+    package:android
+    label:advertise to nearby Bluetooth devices
+    description:Allows the app to advertise to nearby Bluetooth devices
+    protectionLevel:dangerous
+  + permission:android.permission.GET_ACCOUNTS
+    package:android
+    label:find accounts on the device
+    description:Allows the app to get the list of accounts known by the phone. This may include any accounts created by applications that you have installed.
+    protectionLevel:dangerous
+  + permission:android.permission.WRITE_EXTERNAL_STORAGE
+    package:android
+    label:modify or delete the contents of your shared storage
+    description:Allows the app to write the contents of your shared storage.
+    protectionLevel:dangerous
+  + permission:android.permission.UWB_RANGING
+    package:android
+    label:determine relative position between nearby ultra-wideband devices
+    description:Allow the app to determine relative position between nearby ultra-wideband devices
+    protectionLevel:dangerous
+  + permission:android.permission.ACTIVITY_RECOGNITION
+    package:android
+    label:recognise physical activity
+    description:This app can recognise your physical activity.
+    protectionLevel:dangerous|instant
+  + permission:android.permission.RECORD_AUDIO
+    package:android
+    label:record audio
+    description:This app can record audio using the microphone while the app is in use.
+    protectionLevel:dangerous|instant
+  + permission:android.permission.READ_CONTACTS
+    package:android
+    label:read your contacts
+    description:Allows the app to read data about your contacts stored on your phone. Apps will also have access to the accounts on your phone that have created contacts. This may include any accounts created by apps that you have installed. This permission allows any apps to save your contact data, and malicious apps may share contact data without your knowledge.
+    protectionLevel:dangerous
+  + permission:android.permission.ACCESS_BACKGROUND_LOCATION
+    package:android
+    label:access location in the background
+    description:This app can access location at any time, even while the app is not in use.
+    protectionLevel:dangerous|instant
+  + permission:android.permission.BLUETOOTH_SCAN
+    package:android
+    label:discover and pair nearby Bluetooth devices
+    description:Allows the app to discover and pair nearby Bluetooth devices
+    protectionLevel:dangerous
+  + permission:android.permission.ACCESS_MEDIA_LOCATION
+    package:android
+    label:read locations from your media collection
+    description:Allows the app to read locations from your media collection.
+    protectionLevel:dangerous
+  + permission:com.android.voicemail.permission.ADD_VOICEMAIL
+    package:android
+    label:add voicemail
+    description:Allows the app to add messages to your voicemail inbox.
+    protectionLevel:dangerous
+
++ group:android.permission-group.ACTIVITY_RECOGNITION
+  package:android
+  label:Physical activity
+  description:access your physical activity
+
++ group:com.mediatek.permission-group.EMAIL
+  package:com.mediatek
+  label:Email
+  description:send emails
+  + permission:com.mediatek.permission.CTA_SEND_EMAIL
+    package:com.mediatek
+    label:send emails
+    description:Allows the app to send emails. This may result in unexpected cellular data consuming. Malicious apps may cost you money by sending emails without your confirmation.
+    protectionLevel:dangerous
+
++ group:android.permission-group.SENSORS
+  package:android
+  label:Body sensors
+  description:access sensor data about your vital signs
+  + permission:com.mediatek.permission.WAKE_DEVICE_SENSORHUB
+    package:com.mediatek
+    label:Wake up the phone
+    description:Allows the app to wake the phone from suspend mode using the sensor hub.
+    protectionLevel:dangerous
+
++ group:android.permission-group.LOCATION
+  package:android
+  label:Location
+  description:access this device's location
+  + permission:com.google.android.gms.permission.CAR_SPEED
+    package:com.google.android.gms
+    label:car speed
+    description:Access your car's speed
+    protectionLevel:dangerous
+
++ group:android.permission-group.STORAGE
+  package:android
+  label:Files
+  description:access files on your device
+
++ group:android.permission-group.SYSTEM_TOOLS
+  package:com.miui.home
+  label:null
+  description:null
+
++ group:moe.shizuku.manager.permission-group.API
+  package:moe.shizuku.privileged.api
+  label:Shizuku
+  description:access Shizuku
+  + permission:moe.shizuku.manager.permission.API_V23
+    package:moe.shizuku.privileged.api
+    label:access Shizuku
+    description:Allow the app to use Shizuku.
+    protectionLevel:dangerous
+
++ group:android.permission-group.NOTIFICATIONS
+  package:android
+  label:Notifications
+  description:show notifications
+
++ group:android.permission-group.MICROPHONE
+  package:android
+  label:Microphone
+  description:record audio
+
++ group:android.permission-group.NEARBY_DEVICES
+  package:android
+  label:Nearby devices
+  description:discover and connect to nearby devices
+
++ group:android.permission-group.SMS
+  package:android
+  label:SMS
+  description:send and view SMS messages
+  + permission:com.mediatek.permission.CTA_SEND_MMS
+    package:com.mediatek
+    label:send MMS
+    description:Allows the app to send MMS messages. This may result in unexpected charges. Malicious apps may cost you money by sending messages without your confirmation.
+    protectionLevel:dangerous
+  + permission:com.google.android.apps.messaging.EXTERNAL_MESSAGING_API
+    package:com.google.android.apps.messaging
+    label:Permission to send SMS/MMS/RCS messages using Android Messages API
+    description:With this permission the app will be allowed to send SMS/MMS/RCS using Android Messages. It will have an access to send messages without any extra approvals.
+    protectionLevel:dangerous
+
++ ungrouped:
+  + permission:com.miui.cit.permission.LAUNCH_AUTO_TEST
+    package:com.miui.cit
+    label:null
+    description:null
+    protectionLevel:dangerous
+  + permission:com.dergoogler.mmrl.permission.WEBUI_LEGACY
+    package:vtebo2.rezdpneqo9vt.d2wjkhzv77ptrycwv
+    label:this use of WebUI Legacy in WebUI X: Portable
+    description:Allows the app to use WebUI Legacy in WebUI X: Portable
+    protectionLevel:dangerous
+  + permission:com.dergoogler.mmrl.permission.WEBUI_X
+    package:vtebo2.rezdpneqo9vt.d2wjkhzv77ptrycwv
+    label:the use of WebUI X in WebUI X: Portable
+    description:Allows the app to use WebUI X in WebUI X: Portable
+    protectionLevel:dangerous
+  + permission:com.dergoogler.mmrl.permission.MODCONF
+    package:vtebo2.rezdpneqo9vt.d2wjkhzv77ptrycwv
+    label:the use of ModConf X in WebUI X: Portable
+    description:Allows the app to use ModConf in WebUI X: Portable
+    protectionLevel:dangerous
+  + permission:com.google.android.providers.talk.permission.WRITE_ONLY
+    package:com.google.android.gsf
+    label:Write instant messages
+    description:write data to the Google Talk content provider.
+    protectionLevel:dangerous
+  + permission:com.miui.securitycenter.permission.modem_location
+    package:com.lbe.security.miui
+    label:Access to your location
+    description:null
+    protectionLevel:dangerous
+  + permission:com.google.android.gm.permission.READ_CONTENT_PROVIDER
+    package:com.google.android.gm
+    label:access mail information
+    description:Allows the app to access information about your mail.
+    protectionLevel:dangerous
+  + permission:com.termux.permission.RUN_COMMAND
+    package:com.termux
+    label:Run commands in Termux environment
+    description:execute arbitrary commands within Termux environment and access files
+    protectionLevel:dangerous
+  + permission:com.google.android.providers.talk.permission.READ_ONLY
+    package:com.google.android.gsf
+    label:Read instant messages
+    description:read data from the Google Talk content provider.
+    protectionLevel:dangerous
+  + permission:miui.permission.ACCESS_BLE_SETTINGS
+    package:com.xiaomi.bluetooth
+    label:Access BLE settings
+    description:Access BLE settings
+    protectionLevel:dangerous
+  + permission:miui.modemsmart.permission.ACCESS_MSE
+    package:com.android.phone
+    label:null
+    description:null
+    protectionLevel:dangerous
