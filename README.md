@@ -10,19 +10,23 @@ A comprehensive, production-grade reverse engineering knowledge base, subsystem 
 
 All data, partition maps, package manifests, and HAL registries were extracted **non-destructively** directly from an active device running official Xiaomi HyperOS (`OS2.0.15.0.UMOIDXM`).
 
+> 🌐 **Interactive Cyberpunk Showcase Website**: [https://official-arvind.github.io/redmi-note-12-pro-5g-ruby/](https://official-arvind.github.io/redmi-note-12-pro-5g-ruby/)  
+> Features interactive 3D hardware teardown, live 341-package search, terminal emulator, bootflow timeline, and forensic deadlock autopsy.
+
 ---
 
 ## 📑 Table of Contents
-1. [Repository Structure](#-repository-structure)
-2. [Hardware & Platform Architecture](#-hardware--platform-architecture)
-3. [Storage & Partition Layout](#-storage--partition-layout)
-4. [Boot Flow & AVB 2.0](#-boot-flow--avb-20)
-5. [HyperOS Framework Internals](#-hyperos-framework-internals)
-6. [Hardware Abstraction Layer (HAL)](#-hardware-abstraction-layer-hal)
-7. [Preinstalled Packages & Subsystems](#-preinstalled-packages--subsystems)
-8. [Root & Xposed Hook Architecture](#-root--xposed-hook-architecture)
-9. [AOSP / LineageOS Device Tree](#-aosp--lineageos-device-tree)
-10. [Forensic Case Study: The F2FS Deadlock Incident](#-forensic-case-study-the-f2fs-deadlock-incident)
+1. [Interactive Showcase Website](#-interactive-showcase-website)
+2. [Repository Structure](#-repository-structure)
+3. [Hardware & Platform Architecture](#-hardware--platform-architecture)
+4. [Storage & Partition Layout](#-storage--partition-layout)
+5. [Boot Flow & AVB 2.0](#-boot-flow--avb-20)
+6. [HyperOS Framework Internals](#-hyperos-framework-internals)
+7. [Hardware Abstraction Layer (HAL)](#-hardware-abstraction-layer-hal)
+8. [Preinstalled Packages & Subsystems](#-preinstalled-packages--subsystems)
+9. [Root & Xposed Hook Architecture](#-root--xposed-hook-architecture)
+10. [AOSP / LineageOS Device Tree](#-aosp--lineageos-device-tree)
+11. [Forensic Case Study: The F2FS Deadlock Incident](#-forensic-case-study-the-f2fs-deadlock-incident)
 
 ---
 
@@ -62,6 +66,13 @@ redmi_note_12_pro_5g_ruby/
 │   ├── configs/                        # Audio policy, camera configs, media profiles
 │   ├── sepolicy/                       # SELinux security policy declarations
 │   └── overlay/                        # AOSP resource overlays & status bar geometry
+├── dump/                               # Real extracted firmware artifacts from phone
+│   ├── permissions/                    # 114 System & vendor permission XMLs (privapp-permissions)
+│   ├── sysconfig/                      # 32 System configuration XMLs
+│   ├── hardware/                       # Camera models (54MB), thermal profiles, audio policies
+│   └── core_apks/                      # Joyose & PowerKeeper APKs with extracted ruby profiles
+├── site/                               # Web showcase client assets (CSS, JS, 341-pkg JSON database)
+├── *.html                              # Interactive portal pages (index, packages, deadlock, etc.)
 ├── raw_dump/                           # Sanitized raw dumps (getprop, lshal, dumpsys 15MB, etc.)
 └── scripts/                            # Extraction and parsing automation scripts
 ```

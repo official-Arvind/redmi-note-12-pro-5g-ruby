@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redmi Note 12 Pro 5G (ruby) — Reverse Engineering Knowledge Base</title>
+  <meta name="description" content="Production-grade reverse engineering knowledge base, 341-package subsystem breakdown, and LineageOS 21 device tree for Xiaomi Redmi Note 12 Pro 5G (MT6877 Dimensity 1080).">
+  <link rel="stylesheet" href="site/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23FF334B'/><text x='50%' y='65%' font-size='50' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>R</text></svg>">
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Cyber Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">RUBY<span style="color:var(--neon-crimson);">.RE</span></span>
+          <span class="brand-subtitle">REDMI NOTE 12 PRO 5G</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Overview</a></li>
+        <li><a href="packages.html" class="nav-link">Packages (341)</a></li>
+        <li><a href="architecture.html" class="nav-link">SoC & Hardware</a></li>
+        <li><a href="partitions.html" class="nav-link">Partitions</a></li>
+        <li><a href="bootflow.html" class="nav-link">Boot Flow</a></li>
+        <li><a href="deadlock.html" class="nav-link">Deadlock Autopsy</a></li>
+        <li><a href="devicetree.html" class="nav-link">Device Tree</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="badge-live" title="Active Rooted Extraction">TARGET: jv5ldujvww7tpfqo</span>
+        <button id="soundToggle" class="btn btn-secondary" style="padding: 6px 10px;" title="Toggle Cyber Audio">🔊</button>
+        <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="container">
+    <section class="hero-section">
+      <canvas id="heroCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+      <div style="position:relative;z-index:1;">
+        <div class="hero-tag">
+          <span style="color:var(--neon-emerald);font-weight:700;">● LIVE KERNEL EXTRACTION</span>
+          <span>HYPEROS 2.0 & ANDROID 14</span>
+        </div>
+        <h1 class="hero-title">
+          REVERSE ENGINEERING<br>
+          <span class="text-gradient">REDMI NOTE 12 PRO 5G</span>
+        </h1>
+        <p class="hero-description">
+          A forensic teardown, full-stack subsystem documentation, and complete LineageOS 21.0 device tree for the 
+          <strong>Xiaomi Redmi Note 12 Pro 5G</strong> (<code>ruby</code> / <code>ruby_id</code>, MT6877 Dimensity 1080). 
+          Every single preinstalled package, HAL, boot phase, and kernel lock decomposed with zero placeholders.
+        </p>
+
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:3.5rem;">
+          <a href="packages.html" class="btn btn-primary" style="padding:12px 26px;font-size:1rem;">
+            Explore All 341 Packages
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="deadlock.html" class="btn btn-cyber" style="padding:12px 26px;font-size:1rem;">
+            F2FS Deadlock Case Study
+          </a>
+          <a href="devicetree.html" class="btn btn-secondary" style="padding:12px 26px;font-size:1rem;">
+            LineageOS Device Tree
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Counter Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--neon-cyan);">341</div>
+          <div class="stat-lbl">Documented Packages</div>
+          <div class="stat-sub">100% of preinstalled OS apps</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--neon-crimson);">914</div>
+          <div class="stat-lbl">HAL Interfaces</div>
+          <div class="stat-sub">Binderized & passthrough services</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--neon-amber);">302,768</div>
+          <div class="stat-lbl">Lines of Engineering Data</div>
+          <div class="stat-sub">527 Git-tracked artifacts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--neon-emerald);">TSMC 6nm</div>
+          <div class="stat-lbl">Dimensity 1080 MT6877</div>
+          <div class="stat-sub">2x A78 2.6GHz + 6x A55 2.0GHz</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Hardware Teardown Section -->
+    <section style="margin-bottom: 5rem;">
+      <div class="section-header">
+        <h2 class="section-title">Interactive Silicon & Hardware Teardown</h2>
+        <p class="section-desc">Click any interactive probe on the motherboard blueprint to inspect hardware specifications and drivers.</p>
+      </div>
+
+      <div class="teardown-container">
+        <!-- Interactive Blueprint SVG -->
+        <div class="teardown-visual">
+          <div class="phone-svg-container">
+            <svg width="260" height="440" viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Phone Chassis -->
+              <rect x="10" y="10" width="240" height="420" rx="32" fill="#0A0D15" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.5"/>
+              <rect x="22" y="22" width="216" height="396" rx="22" fill="#101524" stroke="#ffffff" stroke-opacity="0.08"/>
+              
+              <!-- Motherboard outline -->
+              <rect x="35" y="35" width="190" height="150" rx="12" fill="#161E33" stroke="#00F0FF" stroke-width="1.2" stroke-dasharray="4 3"/>
+              
+              <!-- Battery Outline -->
+              <rect x="35" y="195" width="190" height="180" rx="10" fill="#121829" stroke="#ffffff" stroke-opacity="0.1"/>
+              <text x="130" y="290" fill="#475569" font-family="monospace" font-size="12" text-anchor="middle">5000 mAh Li-Po Dual Cell</text>
+              
+              <!-- Camera bump -->
+              <rect x="35" y="45" width="65" height="110" rx="12" fill="#0E1320" stroke="#FF334B" stroke-width="1.5"/>
+              <circle cx="67" cy="80" r="18" fill="#1B243B" stroke="#00F0FF" stroke-width="1.5"/>
+              <circle cx="67" cy="125" r="12" fill="#1B243B" stroke="#64748B" stroke-width="1.2"/>
+
+              <!-- Sub-board bottom -->
+              <rect x="35" y="385" width="190" height="25" rx="6" fill="#161E33" stroke="#ffffff" stroke-opacity="0.1"/>
+
+              <!-- Interactive Hotspots -->
+              <foreignObject x="118" y="90" width="30" height="30">
+                <div class="hotspot active" data-chip="soc" title="MediaTek Dimensity 1080 SoC"></div>
+              </foreignObject>
+
+              <foreignObject x="55" y="68" width="30" height="30">
+                <div class="hotspot" data-chip="camera" title="Sony IMX766 50MP OIS Camera"></div>
+              </foreignObject>
+
+              <foreignObject x="175" y="105" width="30" height="30">
+                <div class="hotspot" data-chip="memory" title="6GB LPDDR4X Memory"></div>
+              </foreignObject>
+
+              <foreignObject x="118" y="140" width="30" height="30">
+                <div class="hotspot" data-chip="storage" title="128GB UFS 2.2 Storage"></div>
+              </foreignObject>
+
+              <foreignObject x="118" y="270" width="30" height="30">
+                <div class="hotspot" data-chip="power" title="5000mAh Battery + 67W Turbo IC"></div>
+              </foreignObject>
+
+              <foreignObject x="185" y="380" width="30" height="30">
+                <div class="hotspot" data-chip="audio" title="Stereo Dual Speakers & Hi-Res DAC"></div>
+              </foreignObject>
+
+              <foreignObject x="50" y="380" width="30" height="30">
+                <div class="hotspot" data-chip="haptics" title="X-Axis Linear Vibration Motor"></div>
+              </foreignObject>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dynamic Teardown Card -->
+        <div class="teardown-details">
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--neon-emerald);font-weight:700;margin-bottom:6px;">PROBE DETECTED</div>
+          <h3 id="chipTitle" class="teardown-chip-title">MediaTek Dimensity 1080 SoC</h3>
+          <div id="chipSub" class="teardown-chip-sub">MT6877V/TTZA • TSMC 6nm N6 FinFET</div>
+          <p id="chipDesc" class="teardown-chip-desc">
+            TSMC 6nm FinFET silicon packing 2x Cortex-A78 @ 2.60 GHz, 6x Cortex-A55 @ 2.00 GHz, and Mali-G68 MC4 GPU with MediaTek HyperEngine 3.0 and APU 550 NeuroPilot accelerator.
+          </p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.8rem;">
+            <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid var(--border-subtle);">
+              <div style="font-size:0.75rem;color:var(--text-muted);">CPU CORES</div>
+              <div style="font-family:var(--font-mono);font-weight:700;color:var(--text-primary);">2x A78 + 6x A55</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid var(--border-subtle);">
+              <div style="font-size:0.75rem;color:var(--text-muted);">GPU ENGINE</div>
+              <div style="font-family:var(--font-mono);font-weight:700;color:var(--neon-cyan);">Mali-G68 MC4</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid var(--border-subtle);">
+              <div style="font-size:0.75rem;color:var(--text-muted);">CAMERA SENSOR</div>
+              <div style="font-family:var(--font-mono);font-weight:700;color:var(--neon-crimson);">Sony IMX766 OIS</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid var(--border-subtle);">
+              <div style="font-size:0.75rem;color:var(--text-muted);">FAST CHARGE</div>
+              <div style="font-family:var(--font-mono);font-weight:700;color:var(--neon-amber);">67W Turbo IC</div>
+            </div>
+          </div>
+
+          <div>
+            <a href="architecture.html" class="btn btn-secondary">
+              Read Deep SoC Architecture Teardown →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep-Dive Knowledge Areas -->
+    <section style="margin-bottom: 5rem;">
+      <div class="section-header">
+        <h2 class="section-title">Architectural Deep Dives</h2>
+        <p class="section-desc">Explore the reverse-engineered subsystems of HyperOS and MediaTek MT6877.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <a href="packages.html" class="cyber-card">
+          <div>
+            <div class="card-icon">📦</div>
+            <h3 class="card-title">All 341 Package Dossiers</h3>
+            <p class="card-desc">
+              Every single preinstalled MIUI / HyperOS and MediaTek package cataloged with App ID, SharedUser, Exported Activities, Services, Receivers, and Debloat ratings.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>341 PACKAGES</span>
+            <span>VIEW DATABASE →</span>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="deadlock.html" class="cyber-card">
+          <div>
+            <div class="card-icon" style="color:var(--neon-crimson);border-color:rgba(255,51,75,0.3);">⚠️</div>
+            <h3 class="card-title">F2FS Deadlock Forensic Autopsy</h3>
+            <p class="card-desc">
+              A comprehensive technical case study on the screen freeze incident: Thread 9006 in system_server, kernel D-state in f2fs_fill_dentries, and the permanent VM fix.
+            </p>
+          </div>
+          <div class="card-footer" style="color:var(--neon-crimson);">
+            <span>CASE STUDY</span>
+            <span>READ AUTOPSY →</span>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="bootflow.html" class="cyber-card">
+          <div>
+            <div class="card-icon" style="color:var(--neon-amber);border-color:rgba(255,184,0,0.3);">⚡</div>
+            <h3 class="card-title">10-Stage Boot Flow</h3>
+            <p class="card-desc">
+              Execution chain tracing cold silicon BootROM, MT6877 Preloader, ARM Trusted Firmware BL31, Little Kernel (LK), AVB 2.0, GKI 5.10, and HyperOS OverlayFS.
+            </p>
+          </div>
+          <div class="card-footer" style="color:var(--neon-amber);">
+            <span>AVB 2.0 & LK</span>
+            <span>VIEW TIMELINE →</span>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="partitions.html" class="cyber-card">
+          <div>
+            <div class="card-icon" style="color:var(--neon-purple);border-color:rgba(168,85,247,0.3);">🗄</div>
+            <h3 class="card-title">Dynamic Super & Partitions</h3>
+            <p class="card-desc">
+              9.12 GB dynamic super container (dm-6 to dm-9), Xiaomi proprietary OverlayFS injection (mi_ext & pangu), and F2FS /data block architecture.
+            </p>
+          </div>
+          <div class="card-footer" style="color:var(--neon-purple);">
+            <span>UFS 2.2 MAP</span>
+            <span>EXPLORE MAP →</span>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="architecture.html" class="cyber-card">
+          <div>
+            <div class="card-icon" style="color:var(--neon-emerald);border-color:rgba(16,185,129,0.3);">🔬</div>
+            <h3 class="card-title">Dimensity 1080 Silicon</h3>
+            <p class="card-desc">
+              TSMC 6nm architecture, Mali-G68 GPU, APU 550 NeuroPilot, Sony IMX766 50MP OIS imaging pipeline, and Joyose dynamic FPS governor.
+            </p>
+          </div>
+          <div class="card-footer" style="color:var(--neon-emerald);">
+            <span>MT6877 SOC</span>
+            <span>VIEW SPECS →</span>
+          </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="devicetree.html" class="cyber-card">
+          <div>
+            <div class="card-icon" style="color:var(--neon-cyan);border-color:rgba(0,240,255,0.3);">🛠</div>
+            <h3 class="card-title">LineageOS 21 Device Tree</h3>
+            <p class="card-desc">
+              Complete production device tree for AOSP / LineageOS 21 (Android 14) with BoardConfig.mk, device.mk, 90KB proprietary blobs manifest, and audio/camera configs.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>AOSP / LINEAGEOS</span>
+            <span>BROWSE SOURCES →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Embedded Cyberpunk Terminal Emulator -->
+    <section style="margin-bottom: 4rem;">
+      <div class="section-header">
+        <h2 class="section-title">Live Reverse-Engineering Console</h2>
+        <p class="section-desc">Execute diagnostic commands directly in the simulated live kernel shell.</p>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">arvind@ruby: /system/bin/sh (Dimensity 1080)</div>
+          <div style="font-size:0.7rem;color:var(--neon-emerald);">SECURE_ACTIVE</div>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
+        <div style="padding: 10px 16px; background:#0B0E17; border-top:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:8px;">
+          <span class="terminal-prompt">arvind@ruby:~$</span>
+          <input type="text" id="terminalInput" class="terminal-input" placeholder="Type 'help', 'specs', 'packages', 'deadlock', 'partitions'..." autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          </div>
+          <div>
+            <span class="brand-title">RUBY<span style="color:var(--neon-crimson);">.RE</span></span>
+            <span class="brand-subtitle">REDMI NOTE 12 PRO 5G</span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+          <a href="packages.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.9rem;">Packages</a>
+          <a href="architecture.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.9rem;">SoC Architecture</a>
+          <a href="partitions.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.9rem;">Partitions</a>
+          <a href="deadlock.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.9rem;">Deadlock Autopsy</a>
+          <a href="devicetree.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.9rem;">Device Tree</a>
+          <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" style="color:var(--neon-cyan);text-decoration:none;font-size:0.9rem;">GitHub Repository ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>Developed by <strong>Arvind Ji</strong>. Non-destructive forensic extraction on active device <code>jv5ldujvww7tpfqo</code>.</div>
+        <div>HyperOS 2.0 • MediaTek Dimensity 1080 MT6877 • Android 14</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site/specs_data.js"></script>
+  <script src="site/packages_data.js"></script>
+  <script src="site/main.js"></script>
+</body>
+</html>

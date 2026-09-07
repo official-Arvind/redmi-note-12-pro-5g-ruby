@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadlock Forensic Autopsy — Redmi Note 12 Pro 5G</title>
+  <link rel="stylesheet" href="site/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23FF334B'/><text x='50%' y='65%' font-size='50' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>!</text></svg>">
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" style="background:linear-gradient(135deg, var(--neon-crimson), #FF8800);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
+        <div>
+          <span class="brand-title">RUBY<span style="color:var(--neon-crimson);">.AUTOPSY</span></span>
+          <span class="brand-subtitle">F2FS DEADLOCK FORENSICS</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Overview</a></li>
+        <li><a href="packages.html" class="nav-link">Packages (341)</a></li>
+        <li><a href="architecture.html" class="nav-link">SoC & Hardware</a></li>
+        <li><a href="partitions.html" class="nav-link">Partitions</a></li>
+        <li><a href="bootflow.html" class="nav-link">Boot Flow</a></li>
+        <li><a href="deadlock.html" class="nav-link active">Deadlock Autopsy</a></li>
+        <li><a href="devicetree.html" class="nav-link">Device Tree</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="badge-live">TARGET: jv5ldujvww7tpfqo</span>
+        <button id="soundToggle" class="btn btn-secondary" style="padding: 6px 10px;">🔊</button>
+        <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" class="btn btn-primary">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div style="margin-bottom: 3rem;">
+      <div class="hero-tag" style="background:rgba(255,51,75,0.08);border-color:rgba(255,51,75,0.3);color:var(--neon-crimson);">
+        <span style="font-weight:700;">● FORENSIC KERNEL CRASH CASE STUDY</span>
+        <span>THREAD 9006 & VFS INODE CONTENTION</span>
+      </div>
+      <h1 class="hero-title" style="text-align:left;font-size:2.8rem;margin-bottom:0.5rem;">
+        The F2FS Kernel Deadlock Autopsy
+      </h1>
+      <p class="section-desc">
+        A deep technical investigation into the real-world screen freeze incident that occurred on the active device, decomposing the VFS directory lock contention, memory thrashing, and the permanent hardware finetuning that solved it.
+      </p>
+    </div>
+
+    <!-- Forensic Incident Card -->
+    <div style="background:var(--bg-card);border:1px solid rgba(255,51,75,0.3);border-radius:var(--radius-lg);padding:2.5rem;margin-bottom:3rem;backdrop-filter:blur(20px);">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;">
+        <div style="width:42px;height:42px;background:rgba(255,51,75,0.15);border:1px solid rgba(255,51,75,0.4);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--neon-crimson);font-size:1.4rem;">⚠️</div>
+        <div>
+          <h2 style="font-family:var(--font-headline);font-size:1.5rem;font-weight:700;">Incident Summary: Uninterruptible SystemUI Freeze</h2>
+          <div style="font-family:var(--font-mono);font-size:0.82rem;color:var(--neon-crimson);">KERNEL CRASH LOG • WATCHDOG TRIGGER: reboot,hang_detect</div>
+        </div>
+      </div>
+
+      <p style="color:var(--text-secondary);font-size:1rem;line-height:1.7;margin-bottom:2rem;">
+        While running under high memory pressure (98% RAM utilization across 40+ background processes), the active device experienced a sudden, unrecoverable display freeze. Physical buttons failed to respond, the display remained permanently static, and after 180 seconds, the MediaTek silicon hardware watchdog <code>[hang_detect]</code> forcibly rebooted the phone.
+      </p>
+
+      <!-- Forensic Breakdown Columns -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:1.5rem;">
+        <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1.5rem;">
+          <h3 style="font-family:var(--font-headline);color:var(--neon-cyan);font-size:1.1rem;margin-bottom:8px;">1. The Culprit Trigger</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6;">
+            A silent background package update for <code>com.xiaomi.simactivate.service</code> was triggered by Xiaomi store daemons. <code>installd</code> invoked <code>rmPackageDir</code> to delete old temporary staging directories in <code>/data/app/~~...</code>.
+          </p>
+        </div>
+
+        <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1.5rem;">
+          <h3 style="font-family:var(--font-headline);color:var(--neon-crimson);font-size:1.1rem;margin-bottom:8px;">2. The Victim Thread (9006)</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6;">
+            In <code>system_server</code>, Thread 9006 held the global <code>WindowManagerGlobalLock</code>. It attempted to scan application assets on the F2FS filesystem and called into <code>walk_component</code> / <code>f2fs_fill_dentries</code>.
+          </p>
+        </div>
+
+        <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1.5rem;">
+          <h3 style="font-family:var(--font-headline);color:var(--neon-amber);font-size:1.1rem;margin-bottom:8px;">3. The Kernel Lock Deadlock</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6;">
+            The directory inode was locked by <code>installd</code> for unlinking. Thread 9006 entered Linux Kernel <strong>'D' state (uninterruptible sleep)</strong>. Because it held <code>WindowManagerGlobalLock</code>, Choreographer and SurfaceFlinger froze permanently.
+          </p>
+        </div>
+
+        <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1.5rem;">
+          <h3 style="font-family:var(--font-headline);color:var(--neon-purple);font-size:1.1rem;margin-bottom:8px;">4. Aggravating Memory Thrashing</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.6;">
+            The Linux kernel parameter <code>vm.swappiness=100</code> forced extreme page swapping into ZRAM. The kernel thread <code>kswapd0</code> was caught thrashing at 17% continuous CPU, preventing dirty inodes from flushing.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forensic Exoneration -->
+    <section style="margin-bottom: 3.5rem;">
+      <div class="section-header">
+        <h2 class="section-title">Forensic Exoneration of Ban Uninstall</h2>
+        <p class="section-desc">Decompilation of suspect Magisk/Xposed modules to prove innocence.</p>
+      </div>
+
+      <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:2rem;backdrop-filter:blur(16px);">
+        <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.7;margin-bottom:1.2rem;">
+          Initial suspicion fell on the active Xposed module <strong>Ban Uninstall (<code>cn.tinyhai.ban_uninstall</code>)</strong>. To eliminate speculation, the APK was pulled directly from <code>/data/app/~~.../base.apk</code> and decompiled with <code>jadx</code>:
+        </p>
+        <div class="code-box" style="margin-bottom:1.2rem;">
+          <pre style="margin:0;font-family:var(--font-mono);font-size:0.82rem;color:#A5F3FC;">
+// cn.tinyhai.ban_uninstall.hook.BanUninstallHook.java
+if (this.banned_pkg_list.contains(pkgName)) {
+    param.setResult(null); // Abort uninstall
+} else {
+    XposedBridge.log("BanUninstall: Allowing unbanned package " + pkgName);
+}
+          </pre>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.7;">
+          <strong>Verdict: Exonerated.</strong> <code>com.xiaomi.simactivate.service</code> was not in <code>banned_pkg_list</code>. The module executed a simple non-blocking <code>HashSet.contains()</code> lookup and returned immediately. The deadlock occurred purely inside the Linux F2FS VFS driver.
+        </p>
+      </div>
+    </section>
+
+    <!-- The Permanent Fix Applied -->
+    <section style="margin-bottom: 4rem;">
+      <div class="section-header">
+        <h2 class="section-title">The Permanent Hardware & Kernel Finetuning</h2>
+        <p class="section-desc">Sysctl and daemon tuning deployed to permanently eliminate freeze recurrence.</p>
+      </div>
+
+      <div style="background:var(--bg-card);border:1px solid rgba(16,185,129,0.3);border-radius:var(--radius-md);padding:2rem;backdrop-filter:blur(16px);">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;">
+          <span class="badge-tag badge-safe">ACTIVE DEPLOYMENT</span>
+          <span style="font-family:var(--font-mono);font-size:0.85rem;color:var(--neon-emerald);">/data/adb/service.d/99-hardware-finetune.sh</span>
+        </div>
+
+        <div class="code-box" style="margin-bottom:1.5rem;">
+          <pre style="margin:0;font-family:var(--font-mono);font-size:0.82rem;color:#A5F3FC;">
+#!/system/bin/sh
+# Redmi Note 12 Pro 5G (ruby) - Permanent Hardware & VM Finetune
+
+# 1. Eliminate Swap Thrashing: lower swappiness from 100 to 60
+sysctl -w vm.swappiness=60
+
+# 2. Prevent Direct-Reclaim Stalls in VFS
+sysctl -w vm.min_free_kbytes=32768
+
+# 3. Protect Cached Directory Inodes and Dentries from eviction
+sysctl -w vm.vfs_cache_pressure=70
+
+# 4. Smooth asynchronous background writeback
+sysctl -w vm.dirty_background_ratio=5
+sysctl -w vm.dirty_ratio=15
+
+# 5. Disable Silent Background Auto-Updaters
+pm disable-user --user 0 com.xiaomi.discover
+pm disable-user --user 0 com.xiaomi.mipicks
+
+# 6. Remove SIM activation service from Vector Xposed scope
+vector-cli scope rm com.xiaomi.simactivate.service
+          </pre>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:12px;font-size:0.85rem;">
+          <div style="background:#090C15;padding:12px;border-radius:6px;border:1px solid var(--border-subtle);">
+            <div style="color:var(--neon-emerald);font-weight:700;">swappiness = 60</div>
+            <div style="color:var(--text-secondary);margin-top:2px;">Eliminates kswapd0 thrashing under heavy RAM load.</div>
+          </div>
+          <div style="background:#090C15;padding:12px;border-radius:6px;border:1px solid var(--border-subtle);">
+            <div style="color:var(--neon-cyan);font-weight:700;">min_free_kbytes = 32MB</div>
+            <div style="color:var(--text-secondary);margin-top:2px;">Guarantees atomic memory reserves for kernel file I/O.</div>
+          </div>
+          <div style="background:#090C15;padding:12px;border-radius:6px;border:1px solid var(--border-subtle);">
+            <div style="color:var(--neon-amber);font-weight:700;">vfs_cache_pressure = 70</div>
+            <div style="color:var(--text-secondary);margin-top:2px;">Retains directory dentries, preventing D-state lookups.</div>
+          </div>
+          <div style="background:#090C15;padding:12px;border-radius:6px;border:1px solid var(--border-subtle);">
+            <div style="color:var(--neon-crimson);font-weight:700;">Updaters Disabled</div>
+            <div style="color:var(--text-secondary);margin-top:2px;">Stops unwanted background unlinking and file locks.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <div>Developed by <strong>Arvind Ji</strong> • Redmi Note 12 Pro 5G (ruby) HyperOS Reverse Engineering</div>
+        <div>Forensic Autopsy Documented on Active Device <code>jv5ldujvww7tpfqo</code></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site/specs_data.js"></script>
+  <script src="site/main.js"></script>
+</body>
+</html>

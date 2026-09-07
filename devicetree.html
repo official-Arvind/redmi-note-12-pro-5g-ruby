@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LineageOS 21 Device Tree — Redmi Note 12 Pro 5G</title>
+  <link rel="stylesheet" href="site/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300F0FF'/><text x='50%' y='65%' font-size='50' text-anchor='middle' fill='black' font-family='sans-serif' font-weight='bold'>T</text></svg>">
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" style="background:linear-gradient(135deg, #00F0FF, #0066FF);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+        </div>
+        <div>
+          <span class="brand-title">RUBY<span style="color:var(--neon-cyan);">.TREE</span></span>
+          <span class="brand-subtitle">AOSP / LINEAGEOS 21.0</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Overview</a></li>
+        <li><a href="packages.html" class="nav-link">Packages (341)</a></li>
+        <li><a href="architecture.html" class="nav-link">SoC & Hardware</a></li>
+        <li><a href="partitions.html" class="nav-link">Partitions</a></li>
+        <li><a href="bootflow.html" class="nav-link">Boot Flow</a></li>
+        <li><a href="deadlock.html" class="nav-link">Deadlock Autopsy</a></li>
+        <li><a href="devicetree.html" class="nav-link active">Device Tree</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="badge-live">TARGET: jv5ldujvww7tpfqo</span>
+        <button id="soundToggle" class="btn btn-secondary" style="padding: 6px 10px;">🔊</button>
+        <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" class="btn btn-primary">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div style="margin-bottom: 2.5rem;">
+      <div class="hero-tag" style="color:var(--neon-cyan);border-color:rgba(0,240,255,0.3);">
+        <span style="font-weight:700;">● LINEAGEOS 21.0 (ANDROID 14)</span>
+        <span>AOSP DEVICE TREE REPOSITORY</span>
+      </div>
+      <h1 class="hero-title" style="text-align:left;font-size:2.8rem;margin-bottom:0.5rem;">
+        Device Tree Source Browser
+      </h1>
+      <p class="section-desc">
+        Production-ready device configuration makefiles, vendor proprietary blobs list, VINTF hardware manifest, and kernel init scripts for compiling LineageOS 21 or custom AOSP ROMs on the Redmi Note 12 Pro 5G.
+      </p>
+    </div>
+
+    <!-- Tree Code Viewer -->
+    <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,0.6);backdrop-filter:blur(20px);margin-bottom:4rem;">
+      <!-- Tab Header -->
+      <div style="background:#0B0E17;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;padding:8px 16px;overflow-x:auto;">
+        <div style="display:flex;gap:6px;" id="dtTabs">
+          <button class="pill-btn active" data-file="boardconfig">BoardConfig.mk</button>
+          <button class="pill-btn" data-file="devicemk">device.mk</button>
+          <button class="pill-btn" data-file="proprietary">proprietary-files.txt</button>
+          <button class="pill-btn" data-file="manifest">manifest.xml</button>
+          <button class="pill-btn" data-file="initrc">init.mt6877.rc</button>
+          <button class="pill-btn" data-file="fstab">fstab.mt6877</button>
+        </div>
+
+        <button id="copyCodeBtn" class="btn btn-secondary" style="padding:4px 12px;font-size:0.75rem;">COPY FILE</button>
+      </div>
+
+      <!-- File Content Container -->
+      <div style="padding:1.5rem;background:#06080F;max-height:600px;overflow-y:auto;">
+        <pre id="codeDisplay" style="font-family:var(--font-mono);font-size:0.85rem;color:#A5F3FC;line-height:1.6;white-space:pre-wrap;word-break:break-word;"></pre>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <div>Developed by <strong>Arvind Ji</strong> • Redmi Note 12 Pro 5G (ruby) HyperOS Reverse Engineering</div>
+        <div>Device Tree Compatible with LineageOS 21.0 & AOSP Android 14</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site/specs_data.js"></script>
+  <script src="site/main.js"></script>
+  <script>
+    // Embedded sample snippets for immediate client-side rendering
+    const SNIPPETS = {
+      boardconfig: `# SPDX-FileCopyrightText: 2023-2024 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Device: Xiaomi Redmi Note 12 Pro 5G (ruby / rubyx)
+
+DEVICE_PATH := device/xiaomi/rubyx
+
+# A/B System Updates
+AB_OTA_UPDATER := true
+BOARD_USES_RECOVERY_AS_BOOT := true
+
+AB_OTA_PARTITIONS := \\
+    boot \\
+    dtbo \\
+    system \\
+    system_ext \\
+    product \\
+    vendor \\
+    vbmeta \\
+    vbmeta_system \\
+    vbmeta_vendor
+
+# Architecture - ARM64-v8a (EAS)
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-2a-dotprod
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT_RUNTIME := cortex-a76
+
+TARGET_2ND_ARCH := arm
+TARGET_2ND_ARCH_VARIANT := armv8-2a
+TARGET_2ND_CPU_ABI := armeabi-v7a
+TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
+
+# Boot Image & GKI
+BOARD_KERNEL_BASE := 0x40078000
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_KERNEL_TAGS_OFFSET := 0x07c08000
+BOARD_RAMDISK_OFFSET := 0x11088000
+BOARD_DTB_OFFSET := 0x07c08000
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+
+# Dynamic Partitions (super container)
+BOARD_SUPER_PARTITION_SIZE := 9126805504
+BOARD_SUPER_PARTITION_GROUPS := main
+BOARD_MAIN_SIZE := 9122611200
+BOARD_MAIN_PARTITION_LIST := system system_ext product vendor`,
+
+      devicemk: `# Product packages for Xiaomi Redmi Note 12 Pro 5G (ruby)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
+
+# Inherit from vendor proprietary blobs
+$(call inherit-product, vendor/xiaomi/rubyx/rubyx-vendor.mk)
+
+# Audio & Media HAL
+PRODUCT_PACKAGES += \\
+    android.hardware.audio.service \\
+    android.hardware.audio@7.1-impl \\
+    android.hardware.audio.effect@7.0-impl \\
+    android.hardware.bluetooth.audio-impl
+
+# Camera Provider MTK HAL3
+PRODUCT_PACKAGES += \\
+    android.hardware.camera.provider@2.6-service-mediatek \\
+    libcamera_metadata \\
+    libcamera_client
+
+# Display & SurfaceFlinger
+PRODUCT_PACKAGES += \\
+    android.hardware.graphics.allocator-service.mediatek \\
+    android.hardware.graphics.composer@2.3-service`,
+
+      proprietary: `# 90 KB Proprietary Vendor Blobs Manifest for ruby / rubyx
+# Extracted from official HyperOS OS2.0.15.0.UMOIDXM
+
+vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-fpc
+vendor/bin/hw/android.hardware.camera.provider@2.6-service-mediatek
+vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+vendor/bin/hw/android.hardware.gnss-service.mediatek
+vendor/bin/hw/android.hardware.graphics.allocator-service.mediatek
+vendor/bin/hw/android.hardware.keymaster@4.0-service.trustonic
+vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk
+vendor/bin/hw/android.hardware.sensors@2.0-service.multihal
+vendor/lib64/libarcsoft_beautyshot.so
+vendor/lib64/libarcsoft_dualcam_refocus_video.so
+vendor/lib64/libcam.halsensor.so
+vendor/lib64/libcam3a.imgo.so
+vendor/lib64/libcamera_isp_adapter.so`,
+
+      manifest: `<!-- VINTF Compatibility Manifest for ruby -->
+<manifest version="5.0" type="device" target-level="8">
+    <hal format="hidl">
+        <name>android.hardware.camera.provider</name>
+        <transport>hwbinder</transport>
+        <version>2.6</version>
+        <interface>
+            <name>ICameraProvider</name>
+            <instance>internal/0</instance>
+        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.biometrics.fingerprint</name>
+        <version>3</version>
+        <interface>
+            <name>IFingerprint</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>`,
+
+      initrc: `# MediaTek MT6877 Init Configuration
+on early-init
+    mount debugfs debugfs /sys/kernel/debug
+    chmod 0755 /sys/kernel/debug
+
+on init
+    # EAS CPU Stune configuration
+    write /dev/stune/foreground/schedtune.prefer_idle 1
+    write /dev/stune/top-app/schedtune.boost 10
+    write /dev/stune/top-app/schedtune.prefer_idle 1
+
+on fs
+    mount_all /vendor/etc/fstab.mt6877 --early
+
+on post-fs-data
+    # MediaTek NVRAM and Telephony
+    mkdir /data/vendor/nvram 0771 root system
+    mkdir /data/vendor/camera 0770 media camera`,
+
+      fstab: `# Android fstab for MediaTek MT6877 (ruby)
+system       /system       erofs  ro  wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+vendor       /vendor       erofs  ro  wait,slotselect,avb=vbmeta_vendor,logical,first_stage_mount
+product      /product      erofs  ro  wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+system_ext   /system_ext   erofs  ro  wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+
+/dev/block/by-name/userdata  /data  f2fs  noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,inlinecrypt,checkpoint=fs,fsync_mode=nobarrier  latemount,wait,check,quota,formattable,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption`
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const codeDisplay = document.getElementById('codeDisplay');
+      const tabs = document.querySelectorAll('#dtTabs .pill-btn');
+      const copyBtn = document.getElementById('copyCodeBtn');
+
+      function loadTab(key) {
+        codeDisplay.textContent = SNIPPETS[key] || '// File not found';
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          const file = tab.getAttribute('data-file');
+          loadTab(file);
+        });
+      });
+
+      copyBtn.addEventListener('click', () => {
+        copyToClipboard(codeDisplay.textContent, copyBtn);
+      });
+
+      loadTab('boardconfig');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subsystem Packages Explorer — Redmi Note 12 Pro 5G</title>
+  <link rel="stylesheet" href="site/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300F0FF'/><text x='50%' y='65%' font-size='50' text-anchor='middle' fill='black' font-family='sans-serif' font-weight='bold'>P</text></svg>">
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Cyber Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" style="background:linear-gradient(135deg, var(--neon-cyan), #0066FF);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <div>
+          <span class="brand-title">RUBY<span style="color:var(--neon-cyan);">.PACKAGES</span></span>
+          <span class="brand-subtitle">341 SUBSYSTEMS CATALOG</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Overview</a></li>
+        <li><a href="packages.html" class="nav-link active">Packages (341)</a></li>
+        <li><a href="architecture.html" class="nav-link">SoC & Hardware</a></li>
+        <li><a href="partitions.html" class="nav-link">Partitions</a></li>
+        <li><a href="bootflow.html" class="nav-link">Boot Flow</a></li>
+        <li><a href="deadlock.html" class="nav-link">Deadlock Autopsy</a></li>
+        <li><a href="devicetree.html" class="nav-link">Device Tree</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="badge-live">TARGET: jv5ldujvww7tpfqo</span>
+        <button id="soundToggle" class="btn btn-secondary" style="padding: 6px 10px;">🔊</button>
+        <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" class="btn btn-primary">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div style="margin-bottom: 2rem;">
+      <div class="hero-tag">
+        <span style="color:var(--neon-cyan);font-weight:700;">● COMPLETE SUBSYSTEM INVENTORY</span>
+        <span>PARSED VIA DUMPSYS PACKAGE (15.3 MB)</span>
+      </div>
+      <h1 class="hero-title" style="text-align:left;font-size:2.8rem;margin-bottom:0.5rem;">
+        HyperOS & System Packages
+      </h1>
+      <p class="section-desc">
+        Explore, search, and analyze all 341 reverse-engineered preinstalled packages running on the Redmi Note 12 Pro 5G. Click any package to inspect its full manifest components, declared permissions, and ADB modding commands.
+      </p>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="filter-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="pkgSearchInput" class="search-input" placeholder="Search by package name (e.g. securitycenter, joyose, camera, ims)..." autocomplete="off">
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <!-- Category Filter Pills -->
+        <div class="filter-pills" id="categoryPills">
+          <button class="pill-btn active" data-cat="all">All Packages (341)</button>
+          <button class="pill-btn" data-cat="miui_core">MIUI Core (94)</button>
+          <button class="pill-btn" data-cat="hardware_vendor">MediaTek Hardware (26)</button>
+          <button class="pill-btn" data-cat="system_framework">System Framework (117)</button>
+          <button class="pill-btn" data-cat="multimedia">Multimedia (7)</button>
+          <button class="pill-btn" data-cat="hyperos_apps">HyperOS Apps (9)</button>
+          <button class="pill-btn" data-cat="google_services">Google Stack (60)</button>
+          <button class="pill-btn" data-cat="apex_modules">APEX (28)</button>
+        </div>
+
+        <!-- Debloat Filter -->
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:0.75rem;color:var(--text-muted);font-family:var(--font-headline);">SAFETY:</span>
+          <select id="debloatSelect" style="background:#111522;color:var(--text-primary);border:1px solid var(--border-subtle);padding:6px 12px;border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:0.8rem;outline:none;">
+            <option value="all">All Safety Ratings</option>
+            <option value="SAFE_TO_DEBLOAT">Safe to Debloat</option>
+            <option value="RISKY_ADVANCED_ONLY">Risky / Advanced</option>
+            <option value="CRITICAL_DO_NOT_REMOVE">Critical (Do Not Touch)</option>
+            <option value="MODERATE_DEPENDENCY">Moderate Dependency</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Counter -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);">
+      <span id="resultsCount">Showing 341 packages</span>
+      <span style="color:var(--neon-cyan);">Click any row to open inspector</span>
+    </div>
+
+    <!-- Packages Table -->
+    <div class="packages-table-container">
+      <table class="packages-table">
+        <thead>
+          <tr>
+            <th>Package Name</th>
+            <th>Category</th>
+            <th>App ID</th>
+            <th>Target SDK</th>
+            <th>Version</th>
+            <th>Debloat Safety</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="packagesTbody">
+          <!-- Populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Inspector Modal Drawer -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-drawer" id="modalDrawer">
+      <div class="modal-header">
+        <div>
+          <span id="mCategoryBadge" class="badge-tag" style="background:rgba(0,240,255,0.15);color:var(--neon-cyan);margin-bottom:8px;">CATEGORY</span>
+          <h2 id="mPkgName" style="font-family:var(--font-mono);font-size:1.3rem;font-weight:700;color:var(--text-primary);word-break:break-all;">com.miui.securitycenter</h2>
+          <div id="mPkgRole" style="color:var(--text-secondary);font-size:0.88rem;margin-top:4px;">Master HyperOS security center and game turbo daemon.</div>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Specs Table -->
+        <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:0.82rem;">
+          <div><span style="color:var(--text-muted);">UID / AppID:</span> <strong id="mAppId" style="color:var(--neon-cyan);font-family:var(--font-mono);">1000</strong></div>
+          <div><span style="color:var(--text-muted);">Target SDK:</span> <strong id="mTargetSdk" style="font-family:var(--font-mono);">36</strong></div>
+          <div><span style="color:var(--text-muted);">Version:</span> <span id="mVersion" style="font-family:var(--font-mono);">13.5.3</span></div>
+          <div><span style="color:var(--text-muted);">Partition:</span> <span id="mPartition" style="font-family:var(--font-mono);">data</span></div>
+          <div style="grid-column:1 / -1;"><span style="color:var(--text-muted);">Code Path:</span> <div id="mCodePath" style="font-family:var(--font-mono);color:#94A3B8;font-size:0.75rem;word-break:break-all;margin-top:2px;">/data/app/...</div></div>
+        </div>
+
+        <!-- Debloat Safety Box -->
+        <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:14px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span style="font-size:0.75rem;color:var(--text-muted);font-family:var(--font-headline);">SAFETY ASSESSMENT:</span>
+            <span id="mDebloatBadge" class="badge-tag badge-risky">RISKY_ADVANCED_ONLY</span>
+          </div>
+          <div id="mDebloatDesc" style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5;"></div>
+        </div>
+
+        <!-- ADB One-Click Commands -->
+        <div>
+          <div style="font-family:var(--font-headline);font-size:0.85rem;font-weight:700;text-transform:uppercase;color:var(--neon-cyan);margin-bottom:8px;">Safe Disable Command (User 0)</div>
+          <div class="code-box">
+            <span id="mDisableCmd">adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.example</span>
+            <button class="code-copy-btn" onclick="copyToClipboard(document.getElementById('mDisableCmd').textContent, this)">COPY</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:var(--font-headline);font-size:0.85rem;font-weight:700;text-transform:uppercase;color:var(--neon-emerald);margin-bottom:8px;">Re-Enable Command</div>
+          <div class="code-box">
+            <span id="mEnableCmd">adb -s jv5ldujvww7tpfqo shell pm enable com.example</span>
+            <button class="code-copy-btn" onclick="copyToClipboard(document.getElementById('mEnableCmd').textContent, this)">COPY</button>
+          </div>
+        </div>
+
+        <!-- Components Breakdown -->
+        <div>
+          <div style="font-family:var(--font-headline);font-size:0.85rem;font-weight:700;text-transform:uppercase;color:var(--text-primary);margin-bottom:8px;">Declared Components</div>
+          <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:8px;margin-bottom:12px;">
+            <div style="background:#090C15;padding:8px;border-radius:6px;text-align:center;border:1px solid var(--border-subtle);">
+              <div id="mActCount" style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--neon-cyan);">0</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">ACTIVITIES</div>
+            </div>
+            <div style="background:#090C15;padding:8px;border-radius:6px;text-align:center;border:1px solid var(--border-subtle);">
+              <div id="mSrvCount" style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--neon-amber);">0</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">SERVICES</div>
+            </div>
+            <div style="background:#090C15;padding:8px;border-radius:6px;text-align:center;border:1px solid var(--border-subtle);">
+              <div id="mRcvCount" style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--neon-purple);">0</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">RECEIVERS</div>
+            </div>
+            <div style="background:#090C15;padding:8px;border-radius:6px;text-align:center;border:1px solid var(--border-subtle);">
+              <div id="mPrvCount" style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--neon-emerald);">0</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">PROVIDERS</div>
+            </div>
+          </div>
+
+          <div id="mComponentsList" style="max-height:180px;overflow-y:auto;background:#090C15;border:1px solid var(--border-subtle);border-radius:6px;padding:10px;font-family:var(--font-mono);font-size:0.75rem;color:#94A3B8;line-height:1.6;">
+            <!-- Populated -->
+          </div>
+        </div>
+
+        <!-- Permissions -->
+        <div>
+          <div style="font-family:var(--font-headline);font-size:0.85rem;font-weight:700;text-transform:uppercase;color:var(--text-primary);margin-bottom:8px;">Declared Permissions</div>
+          <div id="mPermissionsList" style="max-height:150px;overflow-y:auto;background:#090C15;border:1px solid var(--border-subtle);border-radius:6px;padding:10px;font-family:var(--font-mono);font-size:0.75rem;color:#94A3B8;">
+            <!-- Populated -->
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <a id="mGithubDocLink" href="#" target="_blank" class="btn btn-secondary" style="width:100%;">
+            View Full Markdown Dossier on GitHub ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <div>Developed by <strong>Arvind Ji</strong> • Redmi Note 12 Pro 5G (ruby) HyperOS Reverse Engineering</div>
+        <div>All 341 package manifests verified on active device <code>jv5ldujvww7tpfqo</code></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site/packages_data.js"></script>
+  <script src="site/main.js"></script>
+  <script>
+    // Packages Explorer Engine
+    document.addEventListener('DOMContentLoaded', () => {
+      const pkgs = window.RUBY_PACKAGES || [];
+      const tbody = document.getElementById('packagesTbody');
+      const searchInput = document.getElementById('pkgSearchInput');
+      const categoryPills = document.querySelectorAll('#categoryPills .pill-btn');
+      const debloatSelect = document.getElementById('debloatSelect');
+      const resultsCount = document.getElementById('resultsCount');
+
+      let currentCategory = 'all';
+      let currentDebloat = 'all';
+      let currentQuery = '';
+
+      function getDebloatBadgeClass(rating) {
+        if (rating === 'SAFE_TO_DEBLOAT') return 'badge-safe';
+        if (rating === 'RISKY_ADVANCED_ONLY') return 'badge-risky';
+        if (rating === 'CRITICAL_DO_NOT_REMOVE') return 'badge-critical';
+        return 'badge-tag';
+      }
+
+      function renderTable() {
+        const filtered = pkgs.filter(p => {
+          if (currentCategory !== 'all' && p.category !== currentCategory) return false;
+          if (currentDebloat !== 'all' && p.debloat !== currentDebloat) return false;
+          if (currentQuery) {
+            const q = currentQuery.toLowerCase();
+            return p.pkg.toLowerCase().includes(q) || p.role.toLowerCase().includes(q) || p.name.toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        resultsCount.textContent = `Showing ${filtered.length} of ${pkgs.length} packages`;
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:3rem;color:var(--text-muted);font-family:var(--font-mono);">No packages found matching criteria.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.slice(0, 150).map(p => `
+          <tr onclick="openInspector('${p.pkg}')" style="cursor:pointer;">
+            <td>
+              <div class="pkg-name-cell">${p.pkg}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">${p.name}</div>
+            </td>
+            <td><span class="badge-tag" style="background:rgba(255,255,255,0.05);">${p.category}</span></td>
+            <td style="font-family:var(--font-mono);font-size:0.8rem;color:var(--neon-cyan);">${p.appId}</td>
+            <td style="font-family:var(--font-mono);font-size:0.8rem;">${p.targetSdk}</td>
+            <td style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-secondary);">${p.versionName || p.versionCode}</td>
+            <td><span class="badge-tag ${getDebloatBadgeClass(p.debloat)}">${p.debloat}</span></td>
+            <td style="text-align:right;">
+              <button class="btn btn-secondary" style="padding:4px 10px;font-size:0.75rem;">Inspect</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Search listeners
+      searchInput.addEventListener('input', (e) => {
+        currentQuery = e.target.value.trim();
+        renderTable();
+      });
+
+      categoryPills.forEach(btn => {
+        btn.addEventListener('click', () => {
+          categoryPills.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCategory = btn.getAttribute('data-cat');
+          renderTable();
+        });
+      });
+
+      debloatSelect.addEventListener('change', (e) => {
+        currentDebloat = e.target.value;
+        renderTable();
+      });
+
+      renderTable();
+    });
+
+    // Modal Inspector Functions
+    function openInspector(pkgName) {
+      const p = (window.RUBY_PACKAGES || []).find(item => item.pkg === pkgName);
+      if (!p) return;
+
+      document.getElementById('mPkgName').textContent = p.pkg;
+      document.getElementById('mPkgRole').textContent = p.role;
+      document.getElementById('mCategoryBadge').textContent = p.category.toUpperCase();
+      document.getElementById('mAppId').textContent = p.appId;
+      document.getElementById('mTargetSdk').textContent = p.targetSdk;
+      document.getElementById('mVersion').textContent = `${p.versionName} (${p.versionCode})`;
+      document.getElementById('mPartition').textContent = p.partition;
+      document.getElementById('mCodePath').textContent = p.codePath;
+
+      const debloatBadge = document.getElementById('mDebloatBadge');
+      debloatBadge.textContent = p.debloat;
+      debloatBadge.className = `badge-tag ${p.debloat === 'SAFE_TO_DEBLOAT' ? 'badge-safe' : p.debloat === 'RISKY_ADVANCED_ONLY' ? 'badge-risky' : 'badge-critical'}`;
+      document.getElementById('mDebloatDesc').textContent = p.debloatDesc;
+
+      document.getElementById('mDisableCmd').textContent = p.disableCmd;
+      document.getElementById('mEnableCmd').textContent = p.enableCmd;
+
+      document.getElementById('mActCount').textContent = p.activities.length;
+      document.getElementById('mSrvCount').textContent = p.services.length;
+      document.getElementById('mRcvCount').textContent = p.receivers.length;
+      document.getElementById('mPrvCount').textContent = p.providers.length;
+
+      const compList = document.getElementById('mComponentsList');
+      const allComps = [
+        ...p.activities.map(a => `[Activity] ${a}`),
+        ...p.services.map(s => `[Service] ${s}`),
+        ...p.receivers.map(r => `[Receiver] ${r}`),
+        ...p.providers.map(pr => `[Provider] ${pr}`)
+      ];
+      compList.innerHTML = allComps.length > 0 ? allComps.map(c => `<div>${c}</div>`).join('') : '<div style="color:var(--text-muted)">No exported components.</div>';
+
+      const permList = document.getElementById('mPermissionsList');
+      const perms = Object.entries(p.declaredPermissions || {});
+      permList.innerHTML = perms.length > 0 ? perms.map(([perm, prot]) => `<div>${perm} <span style="color:var(--neon-crimson)">(${prot})</span></div>`).join('') : '<div style="color:var(--text-muted)">No declared permissions.</div>';
+
+      document.getElementById('mGithubDocLink').href = `https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby/tree/main/${p.docUrl}`;
+
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    document.getElementById('modalCloseBtn').addEventListener('click', () => {
+      document.getElementById('modalOverlay').classList.remove('active');
+    });
+
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modalOverlay')) {
+        document.getElementById('modalOverlay').classList.remove('active');
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('modalOverlay').classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storage & Dynamic Super Partitions — Redmi Note 12 Pro 5G</title>
+  <link rel="stylesheet" href="site/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23A855F7'/><text x='50%' y='65%' font-size='50' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>M</text></svg>">
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" style="background:linear-gradient(135deg, var(--neon-purple), #00F0FF);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2z"></path><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+        </div>
+        <div>
+          <span class="brand-title">RUBY<span style="color:var(--neon-purple);">.STORAGE</span></span>
+          <span class="brand-subtitle">PARTITION ARCHITECTURE</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Overview</a></li>
+        <li><a href="packages.html" class="nav-link">Packages (341)</a></li>
+        <li><a href="architecture.html" class="nav-link">SoC & Hardware</a></li>
+        <li><a href="partitions.html" class="nav-link active">Partitions</a></li>
+        <li><a href="bootflow.html" class="nav-link">Boot Flow</a></li>
+        <li><a href="deadlock.html" class="nav-link">Deadlock Autopsy</a></li>
+        <li><a href="devicetree.html" class="nav-link">Device Tree</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="badge-live">TARGET: jv5ldujvww7tpfqo</span>
+        <button id="soundToggle" class="btn btn-secondary" style="padding: 6px 10px;">🔊</button>
+        <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" class="btn btn-primary">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div style="margin-bottom: 3rem;">
+      <div class="hero-tag" style="color:var(--neon-purple);border-color:rgba(168,85,247,0.3);">
+        <span style="font-weight:700;">● DYNAMIC SUPER CONTAINER</span>
+        <span>UFS 2.2 DUAL-LUN & OVERLAYFS INJECTION</span>
+      </div>
+      <h1 class="hero-title" style="text-align:left;font-size:2.8rem;margin-bottom:0.5rem;">
+        Storage & Partition Architecture
+      </h1>
+      <p class="section-desc">
+        Complete block-level mapping of the UFS 2.2 storage geometry, the 9.12 GB dynamic super container, and Xiaomi's proprietary OverlayFS dynamic injection layer.
+      </p>
+    </div>
+
+    <!-- Storage Geometry Visualizer -->
+    <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:2rem;margin-bottom:3rem;backdrop-filter:blur(20px);">
+      <h2 style="font-family:var(--font-headline);font-size:1.4rem;font-weight:700;margin-bottom:1.5rem;">Physical UFS 2.2 LUN Layout</h2>
+      
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.5rem;margin-bottom:2rem;">
+        <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1.5rem;">
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--neon-cyan);">LUN 0 • 4 MB</div>
+          <h3 style="font-family:var(--font-mono);font-size:1.1rem;color:var(--text-primary);margin:4px 0 8px 0;">/dev/block/sda</h3>
+          <p style="color:var(--text-secondary);font-size:0.85rem;">Hardware boot partition 0. Hosts <code>preloader_a</code> for cold BootROM execution.</p>
+        </div>
+
+        <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1.5rem;">
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--neon-crimson);">LUN 1 • 4 MB</div>
+          <h3 style="font-family:var(--font-mono);font-size:1.1rem;color:var(--text-primary);margin:4px 0 8px 0;">/dev/block/sdb</h3>
+          <p style="color:var(--text-secondary);font-size:0.85rem;">Hardware boot partition 1. Hosts <code>preloader_b</code> backup image for A/B failover.</p>
+        </div>
+
+        <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1.5rem;">
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--neon-emerald);">LUN 2 • 115 GB</div>
+          <h3 style="font-family:var(--font-mono);font-size:1.1rem;color:var(--text-primary);margin:4px 0 8px 0;">/dev/block/sdc</h3>
+          <p style="color:var(--text-secondary);font-size:0.85rem;">Main user storage LUN. Contains GPT with 60+ partitions, 9.12GB super, and F2FS <code>userdata</code>.</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Super Partition Container Layout -->
+      <h2 style="font-family:var(--font-headline);font-size:1.4rem;font-weight:700;margin-bottom:1rem;">Dynamic Super Container (9.12 GB)</h2>
+      <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6;margin-bottom:1.5rem;">
+        The MediaTek Dimensity 1080 utilizes Android Dynamic Partitions implemented via <code>dm-linear</code> inside a single contiguous 9,126,805,504-byte container:
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:0.85rem;">
+        <div style="display:flex;align-items:center;background:#090C15;border:1px solid var(--border-subtle);border-radius:6px;padding:10px 14px;justify-content:space-between;">
+          <span style="color:var(--neon-cyan);font-weight:700;">system_a (/dev/block/dm-6)</span>
+          <span style="color:var(--text-muted);">Size: 3,596 MB • EROFS / Ext4 Read-Only</span>
+          <span class="badge-tag" style="background:rgba(0,240,255,0.15);color:var(--neon-cyan);">AOSP Core Framework</span>
+        </div>
+        <div style="display:flex;align-items:center;background:#090C15;border:1px solid var(--border-subtle);border-radius:6px;padding:10px 14px;justify-content:space-between;">
+          <span style="color:var(--neon-crimson);font-weight:700;">product_a (/dev/block/dm-9)</span>
+          <span style="color:var(--text-muted);">Size: 3,842 MB • EROFS Read-Only</span>
+          <span class="badge-tag" style="background:rgba(255,51,75,0.15);color:var(--neon-crimson);">HyperOS Apps & GMS</span>
+        </div>
+        <div style="display:flex;align-items:center;background:#090C15;border:1px solid var(--border-subtle);border-radius:6px;padding:10px 14px;justify-content:space-between;">
+          <span style="color:var(--neon-amber);font-weight:700;">vendor_a (/dev/block/dm-7)</span>
+          <span style="color:var(--text-muted);">Size: 1,228 MB • EROFS Read-Only</span>
+          <span class="badge-tag" style="background:rgba(255,184,0,0.15);color:var(--neon-amber);">MT6877 HALs & Drivers</span>
+        </div>
+        <div style="display:flex;align-items:center;background:#090C15;border:1px solid var(--border-subtle);border-radius:6px;padding:10px 14px;justify-content:space-between;">
+          <span style="color:var(--neon-purple);font-weight:700;">system_ext_a (/dev/block/dm-8)</span>
+          <span style="color:var(--text-muted);">Size: 460 MB • EROFS Read-Only</span>
+          <span class="badge-tag" style="background:rgba(168,85,247,0.15);color:var(--neon-purple);">Extended Telephony</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Xiaomi OverlayFS Architecture -->
+    <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:2rem;margin-bottom:3rem;backdrop-filter:blur(20px);">
+      <h2 style="font-family:var(--font-headline);font-size:1.4rem;font-weight:700;margin-bottom:1rem;">Xiaomi OverlayFS Architecture (`mi_ext` & `pangu`)</h2>
+      <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem;">
+        Instead of modifying base AOSP partitions directly, Xiaomi utilizes Linux kernel <code>overlayfs</code> to layer custom HyperOS framework components over read-only system images dynamically during boot:
+      </p>
+
+      <div style="background:#090C15;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:14px;font-family:var(--font-mono);font-size:0.82rem;color:#A5F3FC;margin-bottom:1.5rem;line-height:1.6;">
+        # Kernel mount entries extracted from live device:<br>
+        /dev/block/dm-10 on /mnt/vendor/mi_ext type ext4 (ro,seclabel)<br>
+        overlay on /product/app type overlay (ro,lowerdir=/mnt/vendor/mi_ext/product/app:/product/app)<br>
+        overlay on /system/framework type overlay (ro,lowerdir=/mnt/vendor/mi_ext/system/framework:/system/framework)
+      </div>
+
+      <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6;">
+        This architecture enables Xiaomi to inject <code>miui-services.jar</code> and stock apps into standard paths while maintaining clean AOSP separation. However, it creates multi-tier VFS lock contention when combined with F2FS user data writes, as observed during our forensic deadlock autopsy.
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <div>Developed by <strong>Arvind Ji</strong> • Redmi Note 12 Pro 5G (ruby) HyperOS Reverse Engineering</div>
+        <div>Partition Map Extracted Non-Destructively on Active Device <code>jv5ldujvww7tpfqo</code></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site/specs_data.js"></script>
+  <script src="site/main.js"></script>
+</body>
+</html>

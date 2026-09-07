@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boot Flow & AVB 2.0 Chain — Redmi Note 12 Pro 5G</title>
+  <link rel="stylesheet" href="site/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23FFB800'/><text x='50%' y='65%' font-size='50' text-anchor='middle' fill='black' font-family='sans-serif' font-weight='bold'>B</text></svg>">
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" style="background:linear-gradient(135deg, var(--neon-amber), #FF334B);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </div>
+        <div>
+          <span class="brand-title">RUBY<span style="color:var(--neon-amber);">.BOOT</span></span>
+          <span class="brand-subtitle">EXECUTION CHAIN</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Overview</a></li>
+        <li><a href="packages.html" class="nav-link">Packages (341)</a></li>
+        <li><a href="architecture.html" class="nav-link">SoC & Hardware</a></li>
+        <li><a href="partitions.html" class="nav-link">Partitions</a></li>
+        <li><a href="bootflow.html" class="nav-link active">Boot Flow</a></li>
+        <li><a href="deadlock.html" class="nav-link">Deadlock Autopsy</a></li>
+        <li><a href="devicetree.html" class="nav-link">Device Tree</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="badge-live">TARGET: jv5ldujvww7tpfqo</span>
+        <button id="soundToggle" class="btn btn-secondary" style="padding: 6px 10px;">🔊</button>
+        <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" class="btn btn-primary">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div style="margin-bottom: 3rem;">
+      <div class="hero-tag" style="color:var(--neon-amber);border-color:rgba(255,184,0,0.3);">
+        <span style="font-weight:700;">● COMPLETE BOOT SEQUENCE</span>
+        <span>COLD SILICON TO SYSTEMSERVER & ZYGOTE</span>
+      </div>
+      <h1 class="hero-title" style="text-align:left;font-size:2.8rem;margin-bottom:0.5rem;">
+        10-Stage Secure Boot Chain
+      </h1>
+      <p class="section-desc">
+        Tracing the execution pipeline of the MediaTek Dimensity 1080 from cold silicon power-on to Android 14 / HyperOS user interface rendering.
+      </p>
+    </div>
+
+    <!-- Interactive Boot Timeline -->
+    <div style="display:flex;flex-direction:column;gap:1.5rem;position:relative;margin-bottom:4rem;">
+      <div style="position:absolute;left:24px;top:20px;bottom:20px;width:2px;background:linear-gradient(to bottom, var(--neon-cyan), var(--neon-amber), var(--neon-crimson));z-index:0;"></div>
+
+      <div id="bootStagesList">
+        <!-- Rendered by JS or static fallback -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <div>Developed by <strong>Arvind Ji</strong> • Redmi Note 12 Pro 5G (ruby) HyperOS Reverse Engineering</div>
+        <div>Boot Flow Decomposed from GKI 5.10 Kernel Logs & Preloader Disassembly</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site/specs_data.js"></script>
+  <script src="site/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const stages = (window.RUBY_SPECS && window.RUBY_SPECS.bootFlow) || [];
+      const container = document.getElementById('bootStagesList');
+
+      container.innerHTML = stages.map(s => `
+        <div style="display:flex;gap:20px;align-items:flex-start;position:relative;z-index:1;margin-bottom:1.5rem;">
+          <div style="width:48px;height:48px;background:#090C15;border:2px solid var(--neon-cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;color:var(--neon-cyan);flex-shrink:0;box-shadow:0 0 15px rgba(0,240,255,0.3);">
+            ${s.step}
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1.5rem;flex:1;backdrop-filter:blur(16px);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-family:var(--font-headline);font-size:1.2rem;font-weight:700;color:var(--text-primary);">${s.stage}</h3>
+              <span class="badge-tag" style="background:rgba(255,184,0,0.15);color:var(--neon-amber);">${s.cpu}</span>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6;">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
