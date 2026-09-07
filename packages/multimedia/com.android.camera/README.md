@@ -1,33 +1,130 @@
-# MiuiCamera (Xiaomi Leica / Imagiq Camera)
+# `com.android.camera`
 
-- **Package Name**: `com.android.camera`
-- **Category**: `multimedia`
-- **APK Location**: `/product/priv-app/MiuiCamera/MiuiCamera.apk`
+> **Category**: `multimedia` | **Partition**: `product` | **Target SDK**: `34` | **Debloat Rating**: `MODERATE_DEPENDENCY`
 
----
+## 1. Overview
 
-## 1. Overview & Architectural Role
-Proprietary camera application optimized specifically for the Sony IMX766 50MP sensor with OIS and MediaTek Imagiq ISP.
+Xiaomi stock Leica/AI camera application engineered specifically for the Sony IMX766 50MP sensor with OIS and MTK Imagiq 760 ISP.
 
----
+- **Package Identifier**: `com.android.camera`
+- **Application UID / AppID**: `10148`
+- **Installation Path**: `/product/priv-app/MiuiCamera/MiuiCamera.apk`
+- **Primary CPU Architecture**: `arm64-v8a`
+- **Version String**: `5.1.001370.1` (`510013701`)
+- **SDK Compatibility**: Min SDK `29` / Target SDK `34` (Android 14 / Upside Down Cake)
 
-## 2. Key Components & Activities
+## 2. Package Flags & System Integration
 
-| Type | Component Name | Description |
+```ini
+Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP ]
+PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVILEGED PRODUCT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+```
+
+- **Privileged Status**: `Yes (System Priv-App)`
+- **System Flag**: `Yes`
+- **Direct Boot Aware**: `Yes (Runs before User 0 decrypts credential-encrypted storage)`
+- **Declared Queries (Android 11+ Package Visibility)**: `com.android.contacts, com.xiaomi.scanner, com.android.htmlviewer, com.miui.gallery, com.xiaomi.wearable`
+
+## 3. Declared Components Breakdown
+
+| Component Type | Count | Status |
 | :--- | :--- | :--- |
-| `Activity` | `com.android.camera.Camera` | Primary camera viewfinder activity |
-| `Service` | `com.android.camera.snap.SnapService` | Quick snapshot service triggered by double-clicking Volume Down with screen off |
+| **Activities** | `7` | `Exported/Internal UI` |
+| **Services** | `3` | `Background AIDL/Binder Services` |
+| **Broadcast Receivers** | `8` | `System Event Listeners` |
+| **Content Providers** | `7` | `IPC Data/Authority Endpoints` |
 
----
+### Key Activities
+```
+- .AssistantCamera
+- .Camera
+- .CameraPreferenceActivity
+- .OneShotCamera
+- .VideoCamera
+- .VoiceCamera
+- .fragment.settings.PreferenceExtraActivity
+```
 
-## 3. IPC & System Interfaces
-Communicates with MTK HAL3 via `ICameraService` and loads Xiaomi proprietary post-processing libraries (`libmiai_image.so`, `libmorpho_motion_blur.so`).
+### Background & IPC Services
+```
+- com.iqiyi.android.qigsaw.core.splitinstall.remote.SplitInstallService
+- com.xiaomi.camera.rcs.service.RemoteControlService
+- com.xiaomi.camera.videocast.VideoCastTileService
+```
 
----
+### Broadcast Receivers
+```
+- .CameraButtonIntentReceiver
+- .PreloadReceiver
+- .preferences.ResetPreferenceBroadcastReceiver
+- .snap.SnapKeyReceiver
+- .storage.PriorityStorageBroadcastReceiver
+- com.android.camera2.compat.theme.custom.cv.widget.CameraFiltersWidgetProvider
+- com.android.camera2.compat.theme.custom.cv.widget.CameraLens2WidgetProvider
+- com.android.camera2.compat.theme.custom.cv.widget.CameraLensWidgetProvider
+```
 
-## 4. Reverse Engineering & Modification Notes
-Ported into custom ROMs as 'ANXCamera' or 'Leica Camera Port' due to superior image quality over open-source AOSP camera apps.
+### Content Providers
+```
+- .external.mivi.MiviInfoContentProvider
+- .provider.SplashProvider
+- .settings.CameraSettingsSearchProvider
+- androidx.core.content.FileProvider
+- com.google.firebase.provider.FirebaseInitProvider
+- com.miui.bugreport.logprovider.DumpLogProvider
+- com.xiaomi.camera.parallelservice.provider.ParallelProcessProvider
+```
 
-### Developer Recommendations:
-- When building custom ROMs (AOSP / LineageOS), verify whether this package's backend services can be replaced with standard AOSP implementations or if proprietary vendor blobs are mandatory.
-- For Magisk / Xposed module developers: Always avoid blocking transactions inside `system_server` on this package's lifecycle broadcasts to prevent VFS deadlocks.
+## 4. Permissions Architecture
+
+### Declared Permissions
+
+| Permission Identifier | Protection Level |
+| :--- | :--- |
+| `com.android.camera.permission.RESET_PREF` | `normal` |
+| `com.xiaomi.camera.AUX_CONTROL` | `signature|privileged` |
+| `com.android.camera.permission.SPLASH` | `signature|privileged` |
+| `com.android.camera.permission.CAMERA_STATUS` | `signature|privileged` |
+
+### Granted Runtime Permissions
+```
+- android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ GRANTED_BY_DEFAULT|REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.CAMERA: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.RECORD_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- disabledComponents:
+- com.android.camera2.compat.theme.custom.cv.widget.CameraLensWidgetProvider
+- com.android.camera2.compat.theme.custom.cv.widget.CameraLens2WidgetProvider
+- com.google.mlkit.common.internal.MlKitComponentDiscoveryService
+- com.android.camera2.compat.theme.custom.cv.widget.CameraFiltersWidgetProvider
+```
+
+## 5. Shared Libraries & Native Linkage
+
+- **Optional Shared Libraries**: `miui-cameraopt`
+- **Library File Dependencies**: `/system_ext/framework/miui-cameraopt.jar`, `libOpenCL.so`, `libmialgo_ai_vision.so`, `libmialgo_utils.so`, `libneuron_adapter.so`, `libneuronusdk_adapter.mtk.so`
+
+## 6. Debloat & Modding Assessment
+
+- **Safety Rating**: `MODERATE_DEPENDENCY`
+- **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
+- **Safe Disable Command**:
+```bash
+adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.camera
+```
+- **Re-enable Command**:
+```bash
+adb -s jv5ldujvww7tpfqo shell pm enable com.android.camera
+```
+
+## 7. Reverse Engineering Notes
+
+- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/MiuiCamera/MiuiCamera.apk .` and decompile using `jadx -d out com.android.camera.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.camera` or shared UID `10148`.
+- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s camera:V`

@@ -44,17 +44,25 @@ redmi_note_12_pro_5g_ruby/
 │   │   └── hyperos_internals.md        # miui-services, miui-framework, and custom IPC
 │   └── security/
 │       └── root_and_hooks.md           # Zygisk Next, Vector, and deadlock case study
-├── packages/
-│   ├── miui_core/                      # SecurityCenter, PowerKeeper, Joyose, MiuiHome, etc.
-│   ├── system/                         # SystemUI, Settings, PackageInstaller
-│   ├── multimedia/                     # MiuiCamera (IMX766), Gallery, MediaEditor
-│   └── vendor_daemons/                 # MediaTek EngineerMode, IMS, RIL daemons
-├── device_tree/
-│   ├── BoardConfig.mk                  # LineageOS / AOSP board build configuration
-│   ├── ruby.mk                         # Product definition and prop overrides
-│   ├── AndroidProducts.mk              # Lunch target declarations
-│   └── proprietary-files.txt           # Required vendor blobs for custom ROM builds
-├── raw_dump/                           # Sanitized raw dumps (getprop, lshal, services, etc.)
+├── packages/                           # 341 Dedicated per-package reverse-engineered folders
+│   ├── README.md                       # Master 341-package catalog & debloat analysis
+│   ├── miui_core/                      # 94 packages: SecurityCenter, Joyose, PowerKeeper, etc.
+│   ├── hardware_vendor/                # 26 packages: MediaTek MT6877 EngineerMode, IMS, etc.
+│   ├── system_framework/               # 117 packages: SystemUI, Settings, Providers, Telecom
+│   ├── multimedia/                     # 7 packages: Leica IMX766 Camera, Gallery, Dirac Audio
+│   ├── hyperos_apps/                   # 9 packages: Notes, Weather, Themes, Calculator
+│   ├── google_services/                # 60 packages: Google Play Services, Play Store, GSF
+│   └── apex_modules/                   # 28 packages: Android Runtime (ART), Media, Conscrypt
+├── device_tree/                        # Complete LineageOS 21.0 / AOSP device tree
+│   ├── BoardConfig.mk                  # Kernel, GKI, AVB & Dynamic Partition configuration
+│   ├── device.mk                       # Device product makefile & HAL configs
+│   ├── proprietary-files.txt           # 90KB vendor blobs manifest for ruby / rubyx
+│   ├── manifest.xml                    # VINTF HAL AIDL / HIDL compatibility manifest
+│   ├── rootdir/                        # Init scripts: init.mt6877.rc, fstab.mt6877, ueventd
+│   ├── configs/                        # Audio policy, camera configs, media profiles
+│   ├── sepolicy/                       # SELinux security policy declarations
+│   └── overlay/                        # AOSP resource overlays & status bar geometry
+├── raw_dump/                           # Sanitized raw dumps (getprop, lshal, dumpsys 15MB, etc.)
 └── scripts/                            # Extraction and parsing automation scripts
 ```
 
@@ -118,11 +126,16 @@ This repository includes a documented real-world case study of an **F2FS kernel 
 
 ---
 
-## 🛠 AOSP & LineageOS Device Tree Skeleton
-Ready-to-use device tree skeleton for ROM developers targeting the MediaTek Dimensity 1080:
-- [`device_tree/BoardConfig.mk`](device_tree/BoardConfig.mk): Board architecture, GKI kernel parameters, and dynamic partition geometry.
-- [`device_tree/ruby.mk`](device_tree/ruby.mk): Product definitions and stock fingerprint matching.
-- [`device_tree/proprietary-files.txt`](device_tree/proprietary-files.txt): Complete manifest of proprietary vendor blobs required from stock firmware.
+## 🛠 AOSP & LineageOS 21.0 Device Tree
+Complete production device tree for building AOSP / LineageOS 21 (Android 14) targeting the MediaTek Dimensity 1080:
+- [`device_tree/BoardConfig.mk`](device_tree/BoardConfig.mk): Board architecture, GKI kernel parameters, AVB flags, and dynamic partition geometry.
+- [`device_tree/device.mk`](device_tree/device.mk): Core device definitions, product packages, and telephony overlays.
+- [`device_tree/proprietary-files.txt`](device_tree/proprietary-files.txt): 90 KB manifest of proprietary vendor blobs required from stock firmware.
+- [`device_tree/manifest.xml`](device_tree/manifest.xml): VINTF AIDL & HIDL hardware interfaces manifest.
+- [`device_tree/rootdir/`](device_tree/rootdir): Init configuration scripts (`init.mt6877.rc`, `fstab.mt6877`, `ueventd.mt6877.rc`).
+- [`device_tree/configs/`](device_tree/configs): Audio policy configuration, media codecs, camera provider XMLs, GPS, and sensors.
+- [`device_tree/sepolicy/`](device_tree/sepolicy): SELinux vendor type definitions and domain transitions.
+- [`device_tree/overlay/`](device_tree/overlay): Framework and status bar display cut-out resource overlays.
 
 ---
 
