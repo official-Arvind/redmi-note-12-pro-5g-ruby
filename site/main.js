@@ -1,8 +1,9 @@
-// Cyberpunk Web Audio Synthesizer (Zero External Dependencies)
+// Cyberpunk Web Audio Synthesizer (Strict Browser Autoplay & Permission Compliant)
 class CyberAudio {
   constructor() {
     this.ctx = null;
-    this.muted = false;
+    this.muted = true; // MUST BE MUTED BY DEFAULT UNTIL EXPLICIT USER CONSENT
+    this.ambientNodes = null;
   }
 
   init() {
@@ -12,6 +13,95 @@ class CyberAudio {
     }
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume();
+    }
+  }
+
+  startAmbient() {
+    if (this.muted || this.ambientNodes || !this.ctx) return;
+    try {
+      // Gentle cybernetic background ambient drone (sub-bass detuned sine pad)
+      const osc1 = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const filter = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
+
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(55, this.ctx.currentTime); // A1 note
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(55.4, this.ctx.currentTime); // Detuned beating
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(220, this.ctx.currentTime);
+
+      gain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.012, this.ctx.currentTime + 3); // Soft ambient fade-in
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+
+      osc1.start();
+      osc2.start();
+      this.ambientNodes = { osc1, osc2, gain };
+    } catch (e) {}
+  }
+
+  stopAmbient() {
+    if (!this.ambientNodes || !this.ctx) return;
+    try {
+      const { osc1, osc2, gain } = this.ambientNodes;
+      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.8);
+      setTimeout(() => {
+        try {
+          osc1.stop();
+          osc2.stop();
+        } catch(e) {}
+        this.ambientNodes = null;
+      }, 900);
+    } catch(e) {
+      this.ambientNodes = null;
+    }
+  }
+
+  enable(userInitiated = true) {
+    this.init();
+    this.muted = false;
+    this.startAmbient();
+    if (userInitiated) this.success();
+    localStorage.setItem('ruby_audio_consent', 'allowed');
+    this.updateUI();
+  }
+
+  disable() {
+    this.stopAmbient();
+    this.muted = true;
+    localStorage.setItem('ruby_audio_consent', 'denied');
+    this.updateUI();
+  }
+
+  toggle() {
+    if (this.muted) {
+      this.enable(true);
+    } else {
+      this.disable();
+    }
+  }
+
+  updateUI() {
+    const soundToggle = document.getElementById('soundToggle');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundText = document.getElementById('soundText');
+    const banner = document.getElementById('audioConsentBanner');
+
+    if (soundIcon) soundIcon.textContent = this.muted ? '🔇' : '🔊';
+    if (soundText) soundText.textContent = this.muted ? 'SOUND: OFF' : 'SOUND: ON';
+    if (soundToggle) {
+      soundToggle.classList.toggle('active', !this.muted);
+      soundToggle.title = this.muted ? 'Click to enable cyber audio & ambience' : 'Click to mute sound';
+    }
+    if (banner) {
+      banner.classList.add('hidden');
     }
   }
 
@@ -46,6 +136,7 @@ class CyberAudio {
 }
 
 const audio = new CyberAudio();
+window.soundFX = audio;
 
 // Canvas Particle Engine
 function initParticleCanvas(canvasId) {
@@ -306,21 +397,108 @@ document.addEventListener('DOMContentLoaded', () => {
   initParticleCanvas('heroCanvas');
   initTerminal('terminalBody', 'terminalInput');
 
-  // Sound toggle
+  // Audio Consent & Navigation Bar Toggle
   const soundBtn = document.getElementById('soundToggle');
-  if (soundBtn) {
-    soundBtn.addEventListener('click', () => {
-      audio.muted = !audio.muted;
-      soundBtn.innerHTML = audio.muted ? '🔇' : '🔊';
-      soundBtn.title = audio.muted ? 'Audio Muted' : 'Cyber Audio Enabled';
+  let banner = document.getElementById('audioConsentBanner');
+
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'audioConsentBanner';
+    banner.className = 'audio-consent-hud hidden';
+    banner.innerHTML = `
+      <div class="audio-consent-info">
+        <span class="audio-pulse-icon">🔊</span>
+        <div>
+          <div class="audio-hud-title">ENABLE CYBERNETIC SOUND ENGINE?</div>
+          <div class="audio-hud-desc">Experience real-time Web Audio feedback, probe clicks & ambient synth. Browsers require explicit user consent.</div>
+        </div>
+      </div>
+      <div class="audio-hud-buttons">
+        <button id="btnGrantAudio" class="cyber-btn cyber-btn-sm cyber-btn-cyan">ACTIVATE SOUND</button>
+        <button id="btnDismissAudio" class="cyber-btn cyber-btn-sm cyber-btn-secondary">KEEP MUTED</button>
+      </div>
+    `;
+    document.body.appendChild(banner);
+  }
+
+  const grantAudioBtn = document.getElementById('btnGrantAudio');
+  const dismissAudioBtn = document.getElementById('btnDismissAudio');
+
+  const priorConsent = localStorage.getItem('ruby_audio_consent');
+  if (priorConsent === 'allowed') {
+    // If user previously permitted, initialize audio on first user touch/click anywhere
+    const resumeOnInteraction = () => {
+      audio.enable(false);
+      document.removeEventListener('click', resumeOnInteraction);
+      document.removeEventListener('keydown', resumeOnInteraction);
+    };
+    document.addEventListener('click', resumeOnInteraction, { once: true });
+    document.addEventListener('keydown', resumeOnInteraction, { once: true });
+  } else if (priorConsent === 'denied') {
+    audio.disable();
+  } else {
+    // First time visitor: Ask permission via cyberpunk consent HUD banner
+    if (banner) {
+      setTimeout(() => {
+        banner.classList.remove('hidden');
+      }, 700);
+    }
+  }
+
+  if (grantAudioBtn) {
+    grantAudioBtn.addEventListener('click', () => {
+      audio.enable(true);
     });
   }
 
-  // Hotspot interaction for teardown
+  if (dismissAudioBtn) {
+    dismissAudioBtn.addEventListener('click', () => {
+      audio.disable();
+    });
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', () => {
+      audio.toggle();
+    });
+  }
+
+  // Enhanced 2D/3D Teardown View Switcher (X-Ray vs Studio Chassis)
+  const btnViewXray = document.getElementById('btnViewXray');
+  const btnViewStudio = document.getElementById('btnViewStudio');
+  const phoneRenderImg = document.getElementById('phoneRenderImg');
+
+  if (btnViewXray && btnViewStudio && phoneRenderImg) {
+    btnViewXray.addEventListener('click', () => {
+      audio.click();
+      btnViewXray.classList.add('active');
+      btnViewStudio.classList.remove('active');
+      phoneRenderImg.style.opacity = '0.3';
+      setTimeout(() => {
+        phoneRenderImg.src = 'site/assets/ruby_clean_teardown.jpg';
+        phoneRenderImg.style.opacity = '1';
+      }, 150);
+    });
+
+    btnViewStudio.addEventListener('click', () => {
+      audio.click();
+      btnViewStudio.classList.add('active');
+      btnViewXray.classList.remove('active');
+      phoneRenderImg.style.opacity = '0.3';
+      setTimeout(() => {
+        phoneRenderImg.src = 'site/assets/ruby_studio_back.jpg';
+        phoneRenderImg.style.opacity = '1';
+      }, 150);
+    });
+  }
+
+  // Hotspot interaction for teardown & 3D macro component card
   const hotspots = document.querySelectorAll('.hotspot');
   const chipTitle = document.getElementById('chipTitle');
   const chipSub = document.getElementById('chipSub');
   const chipDesc = document.getElementById('chipDesc');
+  const partMacroImg = document.getElementById('partMacroImg');
+  const partMacroTag = document.getElementById('partMacroTag');
 
   hotspots.forEach(spot => {
     spot.addEventListener('click', () => {
@@ -332,10 +510,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const specs = window.RUBY_SPECS && window.RUBY_SPECS.hardwareTeardown;
       if (specs) {
         const item = specs.find(s => s.id === chipId);
-        if (item && chipTitle) {
-          chipTitle.textContent = item.name;
-          chipSub.textContent = item.chip;
-          chipDesc.textContent = item.desc;
+        if (item) {
+          if (chipTitle) chipTitle.textContent = item.name;
+          if (chipSub) chipSub.textContent = item.chip;
+          if (chipDesc) chipDesc.textContent = item.desc;
+          if (partMacroImg && item.image) {
+            partMacroImg.style.opacity = '0.2';
+            setTimeout(() => {
+              partMacroImg.src = item.image;
+              partMacroImg.style.opacity = '1';
+            }, 120);
+          }
+          if (partMacroTag && item.tag) {
+            partMacroTag.textContent = item.tag;
+          }
         }
       }
     });

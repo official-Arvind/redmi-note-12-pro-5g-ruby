@@ -40,7 +40,9 @@
 
       <div class="nav-actions">
         <span class="badge-live" title="Active Rooted Extraction">TARGET: jv5ldujvww7tpfqo</span>
-        <button id="soundToggle" class="btn btn-secondary" style="padding: 6px 10px;" title="Toggle Cyber Audio">🔊</button>
+        <button id="soundToggle" class="btn btn-secondary audio-nav-toggle" style="padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px;" title="Toggle Cyber Audio">
+          <span id="soundIcon">🔇</span> <span id="soundText" style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;">SOUND: OFF</span>
+        </button>
         <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" class="btn btn-primary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub
@@ -115,77 +117,53 @@
       </div>
 
       <div class="teardown-container">
-        <!-- Interactive Blueprint SVG -->
+        <!-- Interactive 2D/3D Teardown Visual with View Switcher -->
         <div class="teardown-visual">
-          <div class="phone-svg-container">
-            <svg width="260" height="440" viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Phone Chassis -->
-              <rect x="10" y="10" width="240" height="420" rx="32" fill="#0A0D15" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.5"/>
-              <rect x="22" y="22" width="216" height="396" rx="22" fill="#101524" stroke="#ffffff" stroke-opacity="0.08"/>
-              
-              <!-- Motherboard outline -->
-              <rect x="35" y="35" width="190" height="150" rx="12" fill="#161E33" stroke="#00F0FF" stroke-width="1.2" stroke-dasharray="4 3"/>
-              
-              <!-- Battery Outline -->
-              <rect x="35" y="195" width="190" height="180" rx="10" fill="#121829" stroke="#ffffff" stroke-opacity="0.1"/>
-              <text x="130" y="290" fill="#475569" font-family="monospace" font-size="12" text-anchor="middle">5000 mAh Li-Po Dual Cell</text>
-              
-              <!-- Camera bump -->
-              <rect x="35" y="45" width="65" height="110" rx="12" fill="#0E1320" stroke="#FF334B" stroke-width="1.5"/>
-              <circle cx="67" cy="80" r="18" fill="#1B243B" stroke="#00F0FF" stroke-width="1.5"/>
-              <circle cx="67" cy="125" r="12" fill="#1B243B" stroke="#64748B" stroke-width="1.2"/>
+          <div class="view-mode-tabs">
+            <button class="view-mode-btn active" data-view="xray" id="btnViewXray">🔬 X-RAY TEARDOWN</button>
+            <button class="view-mode-btn" data-view="studio" id="btnViewStudio">📱 STUDIO CHASSIS</button>
+          </div>
 
-              <!-- Sub-board bottom -->
-              <rect x="35" y="385" width="190" height="25" rx="6" fill="#161E33" stroke="#ffffff" stroke-opacity="0.1"/>
+          <div class="phone-render-container" id="phoneContainer">
+            <img id="phoneRenderImg" src="site/assets/ruby_clean_teardown.jpg" alt="Redmi Note 12 Pro 5G Teardown View" class="phone-render-img">
 
-              <!-- Interactive Hotspots -->
-              <foreignObject x="118" y="90" width="30" height="30">
-                <div class="hotspot active" data-chip="soc" title="MediaTek Dimensity 1080 SoC"></div>
-              </foreignObject>
-
-              <foreignObject x="55" y="68" width="30" height="30">
-                <div class="hotspot" data-chip="camera" title="Sony IMX766 50MP OIS Camera"></div>
-              </foreignObject>
-
-              <foreignObject x="175" y="105" width="30" height="30">
-                <div class="hotspot" data-chip="memory" title="6GB LPDDR4X Memory"></div>
-              </foreignObject>
-
-              <foreignObject x="118" y="140" width="30" height="30">
-                <div class="hotspot" data-chip="storage" title="128GB UFS 2.2 Storage"></div>
-              </foreignObject>
-
-              <foreignObject x="118" y="270" width="30" height="30">
-                <div class="hotspot" data-chip="power" title="5000mAh Battery + 67W Turbo IC"></div>
-              </foreignObject>
-
-              <foreignObject x="185" y="380" width="30" height="30">
-                <div class="hotspot" data-chip="audio" title="Stereo Dual Speakers & Hi-Res DAC"></div>
-              </foreignObject>
-
-              <foreignObject x="50" y="380" width="30" height="30">
-                <div class="hotspot" data-chip="haptics" title="X-Axis Linear Vibration Motor"></div>
-              </foreignObject>
-            </svg>
+            <!-- Interactive Hotspot Probes -->
+            <div class="hotspot active" data-chip="soc" style="top: 24%; left: 62%;" title="MediaTek Dimensity 1080 SoC"></div>
+            <div class="hotspot" data-chip="camera" style="top: 15%; left: 32%;" title="Sony IMX766 50MP OIS Camera"></div>
+            <div class="hotspot" data-chip="cooling" style="top: 28%; left: 45%;" title="Copper Vapor Chamber VC Cooling"></div>
+            <div class="hotspot" data-chip="memory" style="top: 24%; left: 74%;" title="6GB LPDDR4X Memory Stack"></div>
+            <div class="hotspot" data-chip="storage" style="top: 32%; left: 65%;" title="128GB UFS 2.2 Storage & F2FS"></div>
+            <div class="hotspot" data-chip="power" style="top: 55%; left: 50%;" title="5000mAh Dual-Cell Battery & 67W PMIC"></div>
+            <div class="hotspot" data-chip="audio" style="top: 86%; left: 30%;" title="Stereo Dual Speakers & Hi-Res DAC"></div>
+            <div class="hotspot" data-chip="haptics" style="top: 86%; left: 74%;" title="X-Axis Linear Vibration Motor"></div>
           </div>
         </div>
 
-        <!-- Dynamic Teardown Card -->
+        <!-- Dynamic Teardown Card with 3D Component Macro Card -->
         <div class="teardown-details">
+          <!-- 3D Component Macro Viewer Card -->
+          <div class="part-macro-card">
+            <img id="partMacroImg" src="site/assets/ruby_part_soc.jpg" alt="3D Component Teardown" class="part-macro-img">
+            <div class="part-macro-overlay">
+              <span class="part-macro-tag" id="partMacroTag">DIMENSITY 1080 OCTA-CORE SILICON DIE</span>
+              <span style="font-family:var(--font-mono);font-size:0.65rem;color:#00F0FF;background:rgba(0,240,255,0.15);padding:2px 6px;border-radius:3px;">3D EXPLODED</span>
+            </div>
+          </div>
+
           <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--neon-emerald);font-weight:700;margin-bottom:6px;">PROBE DETECTED</div>
           <h3 id="chipTitle" class="teardown-chip-title">MediaTek Dimensity 1080 SoC</h3>
           <div id="chipSub" class="teardown-chip-sub">MT6877V/TTZA • TSMC 6nm N6 FinFET</div>
           <p id="chipDesc" class="teardown-chip-desc">
-            TSMC 6nm FinFET silicon packing 2x Cortex-A78 @ 2.60 GHz, 6x Cortex-A55 @ 2.00 GHz, and Mali-G68 MC4 GPU with MediaTek HyperEngine 3.0 and APU 550 NeuroPilot accelerator.
+            TSMC 6nm FinFET silicon packing 2x Cortex-A78 @ 2.60 GHz, 6x Cortex-A55 @ 2.00 GHz, and Mali-G68 MC4 GPU with MediaTek HyperEngine 3.0 and APU 550 NeuroPilot AI engine.
           </p>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.8rem;">
             <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid var(--border-subtle);">
-              <div style="font-size:0.75rem;color:var(--text-muted);">CPU CORES</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">CPU ARCHITECTURE</div>
               <div style="font-family:var(--font-mono);font-weight:700;color:var(--text-primary);">2x A78 + 6x A55</div>
             </div>
             <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid var(--border-subtle);">
-              <div style="font-size:0.75rem;color:var(--text-muted);">GPU ENGINE</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">GPU PIPELINE</div>
               <div style="font-family:var(--font-mono);font-weight:700;color:var(--neon-cyan);">Mali-G68 MC4</div>
             </div>
             <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid var(--border-subtle);">
@@ -193,8 +171,8 @@
               <div style="font-family:var(--font-mono);font-weight:700;color:var(--neon-crimson);">Sony IMX766 OIS</div>
             </div>
             <div style="background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;border:1px solid var(--border-subtle);">
-              <div style="font-size:0.75rem;color:var(--text-muted);">FAST CHARGE</div>
-              <div style="font-family:var(--font-mono);font-weight:700;color:var(--neon-amber);">67W Turbo IC</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">THERMAL & POWER</div>
+              <div style="font-family:var(--font-mono);font-weight:700;color:var(--neon-amber);">VC + 67W Turbo</div>
             </div>
           </div>
 
@@ -378,6 +356,21 @@
       </div>
     </div>
   </footer>
+
+  <!-- Audio Consent HUD Banner (Respects Web Autoplay & User Permission) -->
+  <div id="audioConsentBanner" class="audio-consent-hud hidden">
+    <div class="audio-consent-info">
+      <span class="audio-pulse-icon">🔊</span>
+      <div>
+        <div class="audio-hud-title">ENABLE CYBERNETIC SOUND ENGINE?</div>
+        <div class="audio-hud-desc">Experience real-time Web Audio feedback, probe clicks & ambient synth. Browsers require explicit user consent.</div>
+      </div>
+    </div>
+    <div class="audio-hud-buttons">
+      <button id="btnGrantAudio" class="cyber-btn cyber-btn-sm cyber-btn-cyan">ACTIVATE SOUND</button>
+      <button id="btnDismissAudio" class="cyber-btn cyber-btn-sm cyber-btn-secondary">KEEP MUTED</button>
+    </div>
+  </div>
 
   <script src="site/specs_data.js"></script>
   <script src="site/packages_data.js"></script>

@@ -41,82 +41,66 @@ window.RUBY_SPECS = {
     {
       "id": "soc",
       "name": "MediaTek Dimensity 1080 SoC",
-      "chip": "MT6877V/TTZA",
-      "coords": {
-        "x": 50,
-        "y": 28
-      },
-      "desc": "TSMC 6nm FinFET silicon packing 2x Cortex-A78 @ 2.6GHz, 6x Cortex-A55 @ 2.0GHz, and Mali-G68 MC4 GPU with MediaTek HyperEngine 3.0."
+      "chip": "MT6877V/TTZA • TSMC 6nm N6 FinFET",
+      "image": "site/assets/ruby_part_soc.jpg",
+      "tag": "DIMENSITY 1080 OCTA-CORE SILICON DIE",
+      "desc": "TSMC 6nm FinFET silicon packing 2x Cortex-A78 @ 2.60 GHz, 6x Cortex-A55 @ 2.00 GHz, and Mali-G68 MC4 GPU with MediaTek HyperEngine 3.0 and APU 550 NeuroPilot AI engine."
     },
     {
       "id": "camera",
-      "name": "Sony IMX766 50MP Primary Camera",
-      "chip": "Sony Exmor RS IMX766 + OIS",
-      "coords": {
-        "x": 26,
-        "y": 18
-      },
-      "desc": "1/1.56\" large format sensor, 1.0\u00b5m native / 2.0\u00b5m 4-in-1 Super Pixel, 6P lens with hardware Optical Image Stabilization and All-Pixel Omni-Directional PDAF."
+      "name": "Sony IMX766 50MP OIS Camera Island",
+      "chip": "Sony Exmor RS IMX766 (Sunny Optical) + OIS",
+      "image": "site/assets/ruby_part_camera.jpg",
+      "tag": "SONY IMX766 50MP OIS 6P LENS MODULE",
+      "desc": "1/1.56\" large format sensor (1.0µm native / 2.0µm 4-in-1 Super Pixel) with hardware Optical Image Stabilization voice coils and 6P glass lens stack. Flanked by 8MP S5K4H7 ultrawide and 2MP OV02B10 macro."
     },
     {
-      "id": "display",
-      "name": "6.67\" 120Hz Flow AMOLED Panel",
-      "chip": "CSOT / Visionox Flexible OLED",
-      "coords": {
-        "x": 50,
-        "y": 60
-      },
-      "desc": "1080 x 2400 FHD+, 10-bit color depth (1.07B colors), 120Hz dynamic refresh rate, 1920Hz high-frequency PWM eye care dimming, 900 nits peak."
+      "id": "cooling",
+      "name": "Ultra-Thin Copper Vapor Chamber",
+      "chip": "Bionic Liquid Cooling System (0.35mm VC)",
+      "image": "site/assets/ruby_part_battery.jpg",
+      "tag": "COPPER VAPOR CHAMBER COOLING SYSTEM",
+      "desc": "Expansive multi-layer copper vapor chamber with internal capillary micro-wick structure and graphite heat dissipation sheets covering 100% of the SoC and battery thermal footprint."
+    },
+    {
+      "id": "power",
+      "name": "5000 mAh Dual-Cell + 67W Turbo IC",
+      "chip": "Dual-Charge Pump Architecture (cp_master / cp_slave)",
+      "image": "site/assets/ruby_part_battery.jpg",
+      "tag": "5000mAh BATTERY & 67W TURBO CHARGE PUMP",
+      "desc": "Dual-cell MMT architecture supporting 67W fast charging (100% in 46 minutes) regulated by dual charge pump PMICs and 10-point temperature sensors for Battery Health 3.0."
     },
     {
       "id": "memory",
       "name": "6GB LPDDR4X + 4GB ZRAM",
-      "chip": "Micron / Samsung LPDDR4X",
-      "coords": {
-        "x": 62,
-        "y": 32
-      },
-      "desc": "Dual-channel 2133 MHz memory delivering 17.0 GB/s bandwidth. Backed by 4GB ZRAM utilizing high-throughput zstd compression."
+      "chip": "Micron / Samsung LPDDR4X (Dual-Channel)",
+      "image": "site/assets/ruby_part_soc.jpg",
+      "tag": "DUAL-CHANNEL LPDDR4X 2133MHz DRAM",
+      "desc": "Dual-channel 2133 MHz memory delivering 17.0 GB/s peak bandwidth. Backed by 4GB ZRAM utilizing high-throughput zstd compression."
     },
     {
       "id": "storage",
       "name": "128GB UFS 2.2 Storage & F2FS",
-      "chip": "Kioxia / Samsung UFS 2.2",
-      "coords": {
-        "x": 38,
-        "y": 36
-      },
-      "desc": "Dual-channel UFS 2.2 NAND with WriteBooster. /data is formatted as F2FS with inline encryption and project quotas."
-    },
-    {
-      "id": "power",
-      "name": "5000 mAh Battery + 67W Turbo IC",
-      "chip": "BQ25970 / SC8551 Dual-Charge Pump",
-      "coords": {
-        "x": 50,
-        "y": 48
-      },
-      "desc": "Dual-cell MMT architecture supporting 67W fast charging (100% in 46 minutes) with 10-point thermal sensors and Battery Health 3.0."
+      "chip": "Kioxia / Samsung UFS 2.2 Dual-LUN",
+      "image": "site/assets/ruby_part_soc.jpg",
+      "tag": "128GB UFS 2.2 HIGH-SPEED NAND & F2FS",
+      "desc": "Dual-channel UFS 2.2 flash with WriteBooster acceleration. /data is formatted as F2FS with inline encryption, optimized with swappiness=60 and min_free_kbytes=32MB."
     },
     {
       "id": "audio",
       "name": "Stereo Dual Speakers & Hi-Res DAC",
-      "chip": "Goodix TFA9874 Smart PA + Dirac",
-      "coords": {
-        "x": 75,
-        "y": 80
-      },
-      "desc": "Dual symmetric speakers tuned by Dolby Atmos and Dirac Sound HD, supporting 24-bit/192kHz Hi-Res Audio and 3.5mm analog headphone output."
+      "chip": "Goodix TFA9874 Smart PA + Dirac Sound HD",
+      "image": "site/assets/ruby_clean_teardown.jpg",
+      "tag": "STEREO LOUDSPEAKER CHAMBER & HI-RES DAC",
+      "desc": "Symmetric dual acoustic speakers tuned by Dolby Atmos and Dirac Sound HD, supporting 24-bit/192kHz Hi-Res Audio and 3.5mm analog headphone jack."
     },
     {
       "id": "haptics",
       "name": "X-Axis Linear Vibration Motor",
-      "chip": "RichTap AAC Technology",
-      "coords": {
-        "x": 25,
-        "y": 82
-      },
-      "desc": "High-transient resonant linear actuator delivering distinct tactile feedback profiles across HyperOS system interactions."
+      "chip": "RichTap AAC Resonant Actuator",
+      "image": "site/assets/ruby_clean_teardown.jpg",
+      "tag": "X-AXIS LINEAR RESONANT HAPTIC MOTOR",
+      "desc": "High-transient resonant linear actuator delivering distinct tactile feedback profiles across HyperOS system interactions (sys.haptic.ignoreWhenCamera: true)."
     }
   ],
   "bootFlow": [
