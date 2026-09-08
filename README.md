@@ -27,6 +27,7 @@ All data, partition maps, package manifests, and HAL registries were extracted *
 9. [Root & Xposed Hook Architecture](#-root--xposed-hook-architecture)
 10. [AOSP / LineageOS Device Tree](#-aosp--lineageos-device-tree)
 11. [Forensic Case Study: The F2FS Deadlock Incident](#-forensic-case-study-the-f2fs-deadlock-incident)
+12. [Reverse Engineering Breakthrough: 4K 60FPS Unlock](#-reverse-engineering-breakthrough-4k-60fps-unlock)
 
 ---
 
@@ -170,8 +171,19 @@ This repository provides developers with authentic, unmodified firmware configur
 
 *Explore all 1,650 dumped files interactively on the [Firmware Dump Explorer](https://official-arvind.github.io/redmi-note-12-pro-5g-ruby/dump.html).*
 
+## ⚡ Reverse Engineering Breakthrough: 4K 60FPS Unlock
+
+Stock MIUI / HyperOS firmware artificially caps `ruby` video recording to **4K @ 30 FPS** and **1080p @ 60 FPS**, despite the Dimensity 1080 VPU (`c2.mtk.hevc.encoder`) and Sony IMX766 sensor having native support for 4K 60FPS encoding up to 160 Mbps.
+
+Through binary reverse engineering of `com.android.camera` (`ComponentConfigVideoQuality` & `ComponentConfigVideoSubFPS`) and MTK Camera HAL3 capabilities, we developed an Xposed runtime hook module and Magisk system overlay that completely unlocks 4K 60FPS in the stock camera application.
+
+- 📖 **Full Research Report**: [`docs/hal/camera_4k60_reverse_engineering.md`](docs/hal/camera_4k60_reverse_engineering.md)
+- 🚀 **Dedicated Module Repository**: [**official-Arvind/ruby-camera-4k60**](https://github.com/official-Arvind/ruby-camera-4k60)
+- 📦 **Releases & Signed APKs**: [ruby-camera-4k60 v1.0.0](https://github.com/official-Arvind/ruby-camera-4k60/releases/tag/v1.0.0)
+
 ---
 
 ## ⚖ Disclaimer
 This repository is created exclusively for educational, development, and architectural research purposes. All reverse engineering procedures were conducted non-destructively on authorized test hardware.
+
 

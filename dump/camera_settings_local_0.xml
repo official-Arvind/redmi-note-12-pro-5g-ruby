@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="pref_camera_gradienter_key">on</string>
+    <string name="pref_qc_camera_iso_key">0</string>
+    <string name="pref_video_quality_key">8,60</string>
+    <int name="pref_qc_manual_whitebalance_k_value_key" value="2000" />
+    <string name="pref_camera_picturesize_key">16x9</string>
+    <string name="pref_camera_whitebalance_key">1</string>
+    <string name="pref_camera_center_mark_key">on</string>
+    <string name="pref_qc_camera_pro_video_exposuretime_key">0</string>
+    <string name="pref_camera_video_whitebalance_key">1</string>
+    <boolean name="pref_qc_focus_mode_switching_key" value="false" />
+    <string name="pref_qc_camera_pro_video_exposure_value_key">0</string>
+    <string name="pref_camera_pro_video_quality">8,60</string>
+    <string name="pref_ultra_wide_status167">OFF</string>
+    <boolean name="pref_play_tone_on_capture_start_key" value="true" />
+    <string name="pref_camera_autoexposure_key">0</string>
+    <string name="pref_camera_manually_lens">wide</string>
+    <int name="171pref_beautify_skin_smooth_ratio_key" value="0" />
+    <string name="pref_pro_video_focus_position_key">1000</string>
+    <string name="pref_camera_jpegquality_key">high</string>
+    <int name="162_backpref_beautify_skin_smooth_ratio_key" value="51" />
+    <string name="pref_qc_camera_manual_exposure_value_key">0</string>
+    <boolean name="pref_motion_detection_state" value="false" />
+    <int name="163pref_beautify_skin_smooth_ratio_key" value="0" />
+    <string name="pref_qc_pro_video_camera_iso_key">0</string>
+    <string name="pref_pro_video_autoexposure_key">2</string>
+    <string name="pref_qc_camera_exposuretime_key">0</string>
+    <string name="pref_focus_position_key">1000</string>
+    <boolean name="pref_camera_from_pro_video_module" value="true" />
+    <boolean name="pref_camera_ai_scene_mode_key" value="true" />
+    <string name="pref_camera_flashmode_key">3</string>
+    <string name="pref_camera_hsr_value_key">60</string>
+</map>

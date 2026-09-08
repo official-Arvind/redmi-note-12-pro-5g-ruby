@@ -2,3 +2,19 @@
 *.log
 .DS_Store
 Thumbs.db
+
+# Sensitive key & signature files
+*.jks
+*.keystore
+*.key
+*.pem
+*.p12
+*.bks
+keystore.properties
+local.properties
+
+# Heavy binaries and raw system APK dumps
+dump/core_apks/
+*.apk
+*.idsig
+bin/

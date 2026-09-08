@@ -29,6 +29,10 @@ The Redmi Note 12 Pro 5G (`ruby`) on Xiaomi HyperOS 2 / Android 14 utilizes a hy
   - Macro (Back Macro): GalaxyCore GC02M1 2MP
   - Front: OmniVision OV16A1Q 16MP
 - **ISP Features**: Imagiq Triple ISP with Hardware HDR, OIS stabilization control (`libfeature.ois.so`), and Face Detection hardware acceleration.
+- **4K 60FPS Capability & Reverse Engineering**:
+  - The MediaTek MT6877 VPU (`c2.mtk.hevc.encoder`) natively supports 4K (3840×2160) up to 240 fps, but the camera HAL publishes `availableHfpsMaxResolutions = [1920 1080 60]`, artificially capping stock camera recording to 4K 30FPS.
+  - Successfully reverse-engineered and bypassed via dynamic Xposed bytecode hooks: see [Camera 4K 60FPS Reverse Engineering Report](camera_4k60_reverse_engineering.md) and [ruby-camera-4k60 module](https://github.com/official-Arvind/ruby-camera-4k60).
+
 
 ### 2.3 Display & Graphics Composer (HWC)
 - **HAL Interface**: `android.hardware.graphics.composer@2.3::IComposer`

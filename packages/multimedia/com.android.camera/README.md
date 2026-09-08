@@ -128,3 +128,24 @@ adb -s jv5ldujvww7tpfqo shell pm enable com.android.camera
 - **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/MiuiCamera/MiuiCamera.apk .` and decompile using `jadx -d out com.android.camera.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.camera` or shared UID `10148`.
 - **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s camera:V`
+
+## 8. Unlocking 4K 60FPS Video Recording
+
+While stock HyperOS limits `ruby` to 4K @ 30 FPS, hardware analysis of `c2.mtk.hevc.encoder` and the Sony IMX766 sensor confirmed native 4K 60FPS capability.
+
+### 8.1 Key Bytecode Classes Intercepted
+- `com.android.camera.data.data.config.ComponentConfigVideoQuality`:
+  - `isSupport60FPS(3840, 2160)` $\rightarrow$ Returns `true`.
+  - `filterInByInitLimitationAndSpecifiedRange(2108)` $\rightarrow$ Returns `true`.
+  - `init4K(...)` $\rightarrow$ Injects quality integer `2108` (`"8,60"`).
+  - `getSupportedVideoQualityList(...)` $\rightarrow$ Appends `2108`.
+- `com.android.camera.data.data.config.ComponentConfigVideoSubFPS`:
+  - `generateFPSItems(...)` $\rightarrow$ Injects 60 FPS toggle button for 4K.
+- `com.android.camera.data.data.config.DataItemConfig`:
+  - `supportVideoSubFPS(...)` $\rightarrow$ Returns `true`.
+
+### 8.2 Dedicated Module & Release
+The complete, signed LSPosed module and Magisk companion overlay are available at:
+👉 **[official-Arvind/ruby-camera-4k60](https://github.com/official-Arvind/ruby-camera-4k60)**  
+Full technical report: [docs/hal/camera_4k60_reverse_engineering.md](../../docs/hal/camera_4k60_reverse_engineering.md)
+
