@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`67,751` classes, `406,005` methods, `0` native libs)
+
 # `com.android.vending`
 
 > **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `37` | **Debloat Rating**: `RISKY_ADVANCED_ONLY`

@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`64` classes, `515` methods, `0` native libs)
+
 # `com.android.hotwordenrollment.okgoogle`
 
 > **Category**: `google_services` | **Partition**: `product` | **Target SDK**: `33` | **Debloat Rating**: `SAFE_TO_DEBLOAT`

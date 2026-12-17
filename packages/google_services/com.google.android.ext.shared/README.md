@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`3` classes, `7` methods, `0` native libs)
+
 # `com.google.android.ext.shared`
 
 > **Category**: `google_services` | **Partition**: `system` | **Target SDK**: `34` | **Debloat Rating**: `SAFE_TO_DEBLOAT`

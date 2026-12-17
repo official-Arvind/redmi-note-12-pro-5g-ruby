@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`3` classes, `4` methods, `0` native libs)
+
 # `com.google.android.gms.location.history`
 
 > **Category**: `google_services` | **Partition**: `product` | **Target SDK**: `33` | **Debloat Rating**: `SAFE_TO_DEBLOAT`

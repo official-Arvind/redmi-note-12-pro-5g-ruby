@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`7,856` classes, `50,729` methods, `2` native libs)
+
 # `com.google.android.setupwizard`
 
 > **Category**: `google_services` | **Partition**: `system_ext` | **Target SDK**: `35` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
