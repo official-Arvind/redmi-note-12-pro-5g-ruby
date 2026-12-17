@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`7` classes, `96` methods, `0` native libs)
+
 # `org.mipay.android.manager`
 
 > **Category**: `system_framework` | **Partition**: `vendor` | **Target SDK**: `32` | **Debloat Rating**: `MODERATE_DEPENDENCY`

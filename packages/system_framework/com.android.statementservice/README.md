@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`1,497` classes, `10,043` methods, `0` native libs)
+
 # `com.android.statementservice`
 
 > **Category**: `system_framework` | **Partition**: `system` | **Target SDK**: `29` | **Debloat Rating**: `MODERATE_DEPENDENCY`

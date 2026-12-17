@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`2,039` classes, `17,060` methods, `0` native libs)
+
 # `com.goodix.gftest`
 
 > **Category**: `system_framework` | **Partition**: `product` | **Target SDK**: `30` | **Debloat Rating**: `MODERATE_DEPENDENCY`

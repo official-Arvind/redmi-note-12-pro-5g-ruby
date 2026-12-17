@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`8` classes, `128` methods, `0` native libs)
+
 # `org.ifaa.aidl.manager`
 
 > **Category**: `system_framework` | **Partition**: `vendor` | **Target SDK**: `32` | **Debloat Rating**: `MODERATE_DEPENDENCY`

@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`2,119` classes, `12,416` methods, `0` native libs)
+
 # `com.facebook.system`
 
 > **Category**: `system_framework` | **Partition**: `data` | **Target SDK**: `37` | **Debloat Rating**: `MODERATE_DEPENDENCY`

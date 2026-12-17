@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`0` classes, `0` methods, `0` native libs)
+
 # `com.android.networkstack.tethering.inprocess.overlay`
 
 > **Category**: `system_framework` | **Partition**: `vendor` | **Target SDK**: `31` | **Debloat Rating**: `MODERATE_DEPENDENCY`

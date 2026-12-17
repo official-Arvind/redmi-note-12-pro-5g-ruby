@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`4,423` classes, `41,122` methods, `0` native libs)
+
 # `com.fido.asm`
 
 > **Category**: `system_framework` | **Partition**: `product` | **Target SDK**: `33` | **Debloat Rating**: `MODERATE_DEPENDENCY`

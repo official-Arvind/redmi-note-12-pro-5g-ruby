@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`145` classes, `1,145` methods, `0` native libs)
+
 # `com.wdstechnology.android.kryten`
 
 > **Category**: `system_framework` | **Partition**: `system_ext` | **Target SDK**: `33` | **Debloat Rating**: `MODERATE_DEPENDENCY`

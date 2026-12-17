@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`201` classes, `1,573` methods, `0` native libs)
+
 # `com.android.wallpaperpicker`
 
 > **Category**: `system_framework` | **Partition**: `product` | **Target SDK**: `28` | **Debloat Rating**: `MODERATE_DEPENDENCY`

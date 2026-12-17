@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`581` classes, `5,270` methods, `0` native libs)
+
 # `com.fingerprints.sensortesttool`
 
 > **Category**: `system_framework` | **Partition**: `vendor` | **Target SDK**: `31` | **Debloat Rating**: `MODERATE_DEPENDENCY`
