@@ -7,7 +7,7 @@
 Updatable Android APEX mainline module providing modular Resources runtime components.
 
 - **Package Identifier**: `com.android.wifi.resources`
-- **Application UID / AppID**: `10243`
+- **Application UID / AppID**: `10256`
 - **Installation Path**: `/apex/com.android.wifi/priv-app/ServiceWifiResources@UP1A.231005.007/ServiceWifiResources.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `R-initial` (`1`)
@@ -50,15 +50,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.wifi.resources
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.wifi.resources
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.wifi.resources
+adb -s <DEVICE_SERIAL> shell pm enable com.android.wifi.resources
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.wifi/priv-app/ServiceWifiResources@UP1A.231005.007/ServiceWifiResources.apk .` and decompile using `jadx -d out com.android.wifi.resources.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.wifi.resources` or shared UID `10243`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s resources:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.wifi/priv-app/ServiceWifiResources@UP1A.231005.007/ServiceWifiResources.apk .` and decompile using `jadx -d out com.android.wifi.resources.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.wifi.resources` or shared UID `10256`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s resources:V`

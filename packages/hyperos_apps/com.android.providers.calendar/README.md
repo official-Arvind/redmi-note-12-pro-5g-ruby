@@ -8,7 +8,7 @@ HyperOS stock user utility application delivering Calendar capabilities.
 
 - **Package Identifier**: `com.android.providers.calendar`
 - **Application UID / AppID**: `10087`
-- **Shared User Setting**: `SharedUserSetting{3448300 android.uid.calendar/10087}`
+- **Shared User Setting**: `SharedUserSetting{724bfe1 android.uid.calendar/10087}`
 - **Installation Path**: `/system/priv-app/CalendarProvider/CalendarProvider.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `13.0.1.2` (`13000102`)
@@ -66,15 +66,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Standalone stock user app. Can be replaced by third-party alternatives without system instability.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.providers.calendar
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.providers.calendar
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.providers.calendar
+adb -s <DEVICE_SERIAL> shell pm enable com.android.providers.calendar
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/CalendarProvider/CalendarProvider.apk .` and decompile using `jadx -d out com.android.providers.calendar.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/CalendarProvider/CalendarProvider.apk .` and decompile using `jadx -d out com.android.providers.calendar.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.providers.calendar` or shared UID `10087`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s calendar:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s calendar:V`

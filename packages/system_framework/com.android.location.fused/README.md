@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Fused support services.
 
 - **Package Identifier**: `com.android.location.fused`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/system/priv-app/FusedLocation/FusedLocation.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14` (`34`)
@@ -51,15 +51,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.location.fused
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.location.fused
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.location.fused
+adb -s <DEVICE_SERIAL> shell pm enable com.android.location.fused
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/FusedLocation/FusedLocation.apk .` and decompile using `jadx -d out com.android.location.fused.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/FusedLocation/FusedLocation.apk .` and decompile using `jadx -d out com.android.location.fused.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.location.fused` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s fused:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s fused:V`

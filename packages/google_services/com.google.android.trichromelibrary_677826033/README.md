@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.trichromelibrary_677826033
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.trichromelibrary_677826033
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.trichromelibrary_677826033
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.trichromelibrary_677826033
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/TrichromeLibrary64 .` and decompile using `jadx -d out com.google.android.trichromelibrary_677826033.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/TrichromeLibrary64 .` and decompile using `jadx -d out com.google.android.trichromelibrary_677826033.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.trichromelibrary_677826033` or shared UID `10198`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s trichromelibrary_677826033:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s trichromelibrary_677826033:V`

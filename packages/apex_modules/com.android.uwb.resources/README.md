@@ -7,7 +7,7 @@
 Updatable Android APEX mainline module providing modular Resources runtime components.
 
 - **Package Identifier**: `com.android.uwb.resources`
-- **Application UID / AppID**: `10262`
+- **Application UID / AppID**: `10246`
 - **Installation Path**: `/apex/com.android.uwb/priv-app/ServiceUwbResources@UP1A.231005.007/ServiceUwbResources.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `T-initial` (`1`)
@@ -50,15 +50,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.uwb.resources
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.uwb.resources
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.uwb.resources
+adb -s <DEVICE_SERIAL> shell pm enable com.android.uwb.resources
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.uwb/priv-app/ServiceUwbResources@UP1A.231005.007/ServiceUwbResources.apk .` and decompile using `jadx -d out com.android.uwb.resources.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.uwb.resources` or shared UID `10262`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s resources:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.uwb/priv-app/ServiceUwbResources@UP1A.231005.007/ServiceUwbResources.apk .` and decompile using `jadx -d out com.android.uwb.resources.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.uwb.resources` or shared UID `10246`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s resources:V`

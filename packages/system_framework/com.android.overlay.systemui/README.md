@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Systemui support services.
 
 - **Package Identifier**: `com.android.overlay.systemui`
-- **Application UID / AppID**: `10021`
+- **Application UID / AppID**: `10020`
 - **Installation Path**: `/product/overlay/GmsSystemUIOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.overlay.systemui
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.overlay.systemui
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.overlay.systemui
+adb -s <DEVICE_SERIAL> shell pm enable com.android.overlay.systemui
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/GmsSystemUIOverlay.apk .` and decompile using `jadx -d out com.android.overlay.systemui.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.overlay.systemui` or shared UID `10021`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s systemui:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/GmsSystemUIOverlay.apk .` and decompile using `jadx -d out com.android.overlay.systemui.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.overlay.systemui` or shared UID `10020`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s systemui:V`

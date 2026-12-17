@@ -1,6 +1,6 @@
 # `com.android.chrome`
 
-> **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `36` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
+> **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `37` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
 
 ## 1. Overview
 
@@ -8,10 +8,10 @@ Google Mobile Services client/service supporting Chrome integration on Android 1
 
 - **Package Identifier**: `com.android.chrome`
 - **Application UID / AppID**: `10176`
-- **Installation Path**: `/data/app/~~X1gliwW1EJ3yf37GbcR5ZA==/com.android.chrome-E60atgiImmjoaG9cnVJGxA==`
+- **Installation Path**: `/data/app/~~nBFoRMMkp7wL18-zfkS4mQ==/com.android.chrome-PS1zdvliK94R5wXyIRM2XQ==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `153.0.8010.5` (`801000514`)
-- **SDK Compatibility**: Min SDK `32` / Target SDK `36` (Android 14 / Upside Down Cake)
+- **Version String**: `160.0.8195.35` (`819503514`)
+- **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -29,10 +29,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `22` | `Exported/Internal UI` |
+| **Activities** | `23` | `Exported/Internal UI` |
 | **Services** | `11` | `Background AIDL/Binder Services` |
 | **Broadcast Receivers** | `16` | `System Event Listeners` |
-| **Content Providers** | `10` | `IPC Data/Authority Endpoints` |
+| **Content Providers** | `11` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -46,12 +46,12 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - org.chromium.chrome.browser.customtabs.CustomTabActivity
 - org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity
 - org.chromium.chrome.browser.devtools.DevToolsActivity
+- org.chromium.chrome.browser.document.PdfLauncherActivityAlias
 - org.chromium.chrome.browser.dragdrop.DragAndDropLauncherActivity
 - org.chromium.chrome.browser.incognito.IncognitoTabLauncher
 - org.chromium.chrome.browser.media.AudioLauncherActivity
 - org.chromium.chrome.browser.media.MediaLauncherActivity
-- org.chromium.chrome.browser.searchwidget.SearchActivity
-... and 7 more activities.
+... and 8 more activities.
 ```
 
 ### Background & IPC Services
@@ -77,7 +77,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.google.android.apps.chrome.webapps.WebApkInstallStatusReceiver
 - com.google.firebase.iid.FirebaseInstanceIdReceiver
 - com.no.real.class.needed.receiver
-- org.chromium.chrome.browser.actor.ActorBroadcastReceiver
+- org.chromium.chrome.browser.actor.notifications.ActorBroadcastReceiver
 - org.chromium.chrome.browser.browserservices.InstalledWebappBroadcastReceiver
 - org.chromium.chrome.browser.notifications.NotificationServiceImpl$Receiver
 - org.chromium.chrome.browser.notifications.channels.LocaleChangedBroadcastReceiver
@@ -100,6 +100,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - org.chromium.chrome.browser.provider.PageContentProvider
 - org.chromium.chrome.browser.screenshotprovider.ScreenshotContentProvider
 - org.chromium.chrome.browser.util.ChromeFileProvider
+- org.chromium.ui.base.ClipboardTextDataProvider
 - org.chromium.ui.dragdrop.DropDataContentProvider
 ```
 
@@ -119,10 +120,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 ### Granted Runtime Permissions
 ```
 - android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
+- android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
 - android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
+- android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.CAMERA: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.BLUETOOTH_ADVERTISE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.GET_ACCOUNTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
@@ -133,7 +134,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - disabledComponents:
 - org.chromium.chrome.browser.media.MediaLauncherActivity
 - org.chromium.chrome.browser.media.AudioLauncherActivity
-... and 4 more runtime permissions.
+... and 5 more runtime permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -146,15 +147,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.chrome
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.chrome
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.chrome
+adb -s <DEVICE_SERIAL> shell pm enable com.android.chrome
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~X1gliwW1EJ3yf37GbcR5ZA==/com.android.chrome-E60atgiImmjoaG9cnVJGxA== .` and decompile using `jadx -d out com.android.chrome.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~nBFoRMMkp7wL18-zfkS4mQ==/com.android.chrome-PS1zdvliK94R5wXyIRM2XQ==/base.apk .` and decompile using `jadx -d out com.android.chrome.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.chrome` or shared UID `10176`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s chrome:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s chrome:V`

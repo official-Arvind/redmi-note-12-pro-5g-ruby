@@ -7,8 +7,8 @@
 Android 14 / HyperOS core framework package providing Userdictionary support services.
 
 - **Package Identifier**: `com.android.providers.userdictionary`
-- **Application UID / AppID**: `10086`
-- **Shared User Setting**: `SharedUserSetting{d4af84c android.uid.shared/10086}`
+- **Application UID / AppID**: `10085`
+- **Shared User Setting**: `SharedUserSetting{8c6d37b android.uid.shared/10085}`
 - **Installation Path**: `/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -51,15 +51,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.providers.userdictionary
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.providers.userdictionary
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.providers.userdictionary
+adb -s <DEVICE_SERIAL> shell pm enable com.android.providers.userdictionary
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk .` and decompile using `jadx -d out com.android.providers.userdictionary.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.providers.userdictionary` or shared UID `10086`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s userdictionary:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk .` and decompile using `jadx -d out com.android.providers.userdictionary.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.providers.userdictionary` or shared UID `10085`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s userdictionary:V`

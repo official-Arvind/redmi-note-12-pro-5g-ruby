@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Model support services.
 
 - **Package Identifier**: `android.autoinstalls.config.Xiaomi.model`
 - **Application UID / AppID**: `10194`
-- **Installation Path**: `/data/app/~~ppRIMBOGMu8bOEjVkCEJAQ==/android.autoinstalls.config.Xiaomi.model-A-MNjZQdPkTtIPFVicjpxg==`
+- **Installation Path**: `/data/app/~~pyJKR5leSEAC6LwEzlVOMg==/android.autoinstalls.config.Xiaomi.model-A4BjVQK8WZ7Q8Tu3CKrz1g==/base.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1001` (`1001`)
 - **SDK Compatibility**: Min SDK `21` / Target SDK `33` (Android 14 / Upside Down Cake)
@@ -50,15 +50,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 android.autoinstalls.config.Xiaomi.model
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 android.autoinstalls.config.Xiaomi.model
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable android.autoinstalls.config.Xiaomi.model
+adb -s <DEVICE_SERIAL> shell pm enable android.autoinstalls.config.Xiaomi.model
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~ppRIMBOGMu8bOEjVkCEJAQ==/android.autoinstalls.config.Xiaomi.model-A-MNjZQdPkTtIPFVicjpxg== .` and decompile using `jadx -d out android.autoinstalls.config.Xiaomi.model.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~pyJKR5leSEAC6LwEzlVOMg==/android.autoinstalls.config.Xiaomi.model-A4BjVQK8WZ7Q8Tu3CKrz1g==/base.apk .` and decompile using `jadx -d out android.autoinstalls.config.Xiaomi.model.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `android.autoinstalls.config.Xiaomi.model` or shared UID `10194`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s model:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s model:V`

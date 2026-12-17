@@ -1,6 +1,6 @@
 import os, re
 
-repo_dir = r"C:\Users\Arvind\.gemini\antigravity\scratch\redmi_note_12_pro_5g_ruby"
+repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 hal_file = os.path.join(repo_dir, "raw_dump", "hal_services.txt")
 
 with open(hal_file, "r", encoding="utf-8", errors="ignore") as f:

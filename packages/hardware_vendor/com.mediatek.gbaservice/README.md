@@ -8,7 +8,7 @@ MediaTek MT6877 chipset hardware abstraction and vendor daemon for Gbaservice co
 
 - **Package Identifier**: `com.mediatek.gbaservice`
 - **Application UID / AppID**: `1001`
-- **Shared User Setting**: `SharedUserSetting{4c057c2 android.uid.phone/1001}`
+- **Shared User Setting**: `SharedUserSetting{7a094f6 android.uid.phone/1001}`
 - **Installation Path**: `/system_ext/priv-app/MtkGbaService/MtkGbaService.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14` (`34`)
@@ -51,15 +51,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: MediaTek hardware interface daemon / HAL service. Removal breaks hardware subsystem.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mediatek.gbaservice
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mediatek.gbaservice
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mediatek.gbaservice
+adb -s <DEVICE_SERIAL> shell pm enable com.mediatek.gbaservice
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/MtkGbaService/MtkGbaService.apk .` and decompile using `jadx -d out com.mediatek.gbaservice.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/MtkGbaService/MtkGbaService.apk .` and decompile using `jadx -d out com.mediatek.gbaservice.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.gbaservice` or shared UID `1001`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s gbaservice:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s gbaservice:V`

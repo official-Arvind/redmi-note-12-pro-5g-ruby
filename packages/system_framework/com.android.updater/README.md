@@ -8,10 +8,10 @@ Android 14 / HyperOS core framework package providing Updater support services.
 
 - **Package Identifier**: `com.android.updater`
 - **Application UID / AppID**: `6102`
-- **Shared User Setting**: `SharedUserSetting{81db252 android.uid.updater/6102}`
-- **Installation Path**: `/data/app/~~x4Jxt5KorZ-r59cHYY-O8g==/com.android.updater-yPJjTsm6rxMfCBI-Xyws7g==`
+- **Shared User Setting**: `SharedUserSetting{43f38b android.uid.updater/6102}`
+- **Installation Path**: `/data/app/~~UHZhq8Q7OEPFEGK_1qo9FQ==/com.android.updater-T8ob7-bFbqDG-XhkiYRQmw==/base.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `9.1.0` (`910`)
+- **Version String**: `8.9.5` (`895`)
 - **SDK Compatibility**: Min SDK `27` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -32,7 +32,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 | **Activities** | `3` | `Exported/Internal UI` |
 | **Services** | `0` | `None` |
 | **Broadcast Receivers** | `8` | `System Event Listeners` |
-| **Content Providers** | `4` | `IPC Data/Authority Endpoints` |
+| **Content Providers** | `3` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -58,7 +58,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .provider.UpdateProvider
 - androidx.startup.InitializationProvider
 - com.miui.bugreport.logprovider.DumpLogProvider
-- com.squareup.picasso.PicassoProvider
 ```
 
 ## 4. Permissions Architecture
@@ -84,15 +83,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.updater
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.updater
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.updater
+adb -s <DEVICE_SERIAL> shell pm enable com.android.updater
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~x4Jxt5KorZ-r59cHYY-O8g==/com.android.updater-yPJjTsm6rxMfCBI-Xyws7g== .` and decompile using `jadx -d out com.android.updater.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~UHZhq8Q7OEPFEGK_1qo9FQ==/com.android.updater-T8ob7-bFbqDG-XhkiYRQmw==/base.apk .` and decompile using `jadx -d out com.android.updater.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.updater` or shared UID `6102`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s updater:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s updater:V`

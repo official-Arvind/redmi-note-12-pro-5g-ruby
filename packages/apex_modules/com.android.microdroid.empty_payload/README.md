@@ -7,7 +7,7 @@
 Updatable Android APEX mainline module providing modular Empty Payload runtime components.
 
 - **Package Identifier**: `com.android.microdroid.empty_payload`
-- **Application UID / AppID**: `10265`
+- **Application UID / AppID**: `10259`
 - **Installation Path**: `/apex/com.android.virt/app/EmptyPayloadApp@UP1A.231005.007/EmptyPayloadApp.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -50,15 +50,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.microdroid.empty_payload
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.microdroid.empty_payload
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.microdroid.empty_payload
+adb -s <DEVICE_SERIAL> shell pm enable com.android.microdroid.empty_payload
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.virt/app/EmptyPayloadApp@UP1A.231005.007/EmptyPayloadApp.apk .` and decompile using `jadx -d out com.android.microdroid.empty_payload.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.microdroid.empty_payload` or shared UID `10265`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s empty_payload:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.virt/app/EmptyPayloadApp@UP1A.231005.007/EmptyPayloadApp.apk .` and decompile using `jadx -d out com.android.microdroid.empty_payload.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.microdroid.empty_payload` or shared UID `10259`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s empty_payload:V`

@@ -48,7 +48,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - disabledComponents:
 - com.android.carrierdefaultapp.URLHandlerActivity
 ```
@@ -63,15 +63,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.carrierdefaultapp
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.carrierdefaultapp
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.carrierdefaultapp
+adb -s <DEVICE_SERIAL> shell pm enable com.android.carrierdefaultapp
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/app/CarrierDefaultApp/CarrierDefaultApp.apk .` and decompile using `jadx -d out com.android.carrierdefaultapp.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/app/CarrierDefaultApp/CarrierDefaultApp.apk .` and decompile using `jadx -d out com.android.carrierdefaultapp.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.carrierdefaultapp` or shared UID `10110`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s carrierdefaultapp:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s carrierdefaultapp:V`

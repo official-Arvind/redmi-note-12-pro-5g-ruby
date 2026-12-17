@@ -7,7 +7,7 @@
 MediaTek MT6877 chipset hardware abstraction and vendor daemon for Cellbroadcastuiresoverlay control.
 
 - **Package Identifier**: `com.mediatek.cellbroadcastuiresoverlay`
-- **Application UID / AppID**: `10078`
+- **Application UID / AppID**: `10075`
 - **Installation Path**: `/vendor/overlay/CellbroadcastUIResOverlay/CellbroadcastUIResOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -50,15 +50,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: MediaTek hardware interface daemon / HAL service. Removal breaks hardware subsystem.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mediatek.cellbroadcastuiresoverlay
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mediatek.cellbroadcastuiresoverlay
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mediatek.cellbroadcastuiresoverlay
+adb -s <DEVICE_SERIAL> shell pm enable com.mediatek.cellbroadcastuiresoverlay
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /vendor/overlay/CellbroadcastUIResOverlay/CellbroadcastUIResOverlay.apk .` and decompile using `jadx -d out com.mediatek.cellbroadcastuiresoverlay.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.cellbroadcastuiresoverlay` or shared UID `10078`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s cellbroadcastuiresoverlay:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /vendor/overlay/CellbroadcastUIResOverlay/CellbroadcastUIResOverlay.apk .` and decompile using `jadx -d out com.mediatek.cellbroadcastuiresoverlay.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.cellbroadcastuiresoverlay` or shared UID `10075`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s cellbroadcastuiresoverlay:V`

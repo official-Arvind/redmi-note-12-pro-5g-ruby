@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Android support services.
 
 - **Package Identifier**: `android`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/system/framework/framework-res.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14` (`34`)
@@ -32,7 +32,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | **Activities** | `7` | `Exported/Internal UI` |
 | **Services** | `4` | `Background AIDL/Binder Services` |
 | **Broadcast Receivers** | `15` | `System Event Listeners` |
-| **Content Providers** | `1` | `IPC Data/Authority Endpoints` |
+| **Content Providers** | `2` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -74,6 +74,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Content Providers
 ```
+- com.android.internal.app.MiuiResolverActivity
 - com.android.server.textclassifier.IconsContentProvider
 ```
 
@@ -115,15 +116,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core Android OS component. Device will fail to boot or SystemUI will continually crash.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 android
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 android
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable android
+adb -s <DEVICE_SERIAL> shell pm enable android
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/framework/framework-res.apk .` and decompile using `jadx -d out android.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/framework/framework-res.apk .` and decompile using `jadx -d out android.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `android` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s android:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s android:V`

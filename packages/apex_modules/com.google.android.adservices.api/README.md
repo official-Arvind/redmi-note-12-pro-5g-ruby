@@ -1,17 +1,17 @@
 # `com.google.android.adservices.api`
 
-> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `37` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
+> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `35` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
 
 ## 1. Overview
 
 Updatable Android APEX mainline module providing modular Api runtime components.
 
 - **Package Identifier**: `com.google.android.adservices.api`
-- **Application UID / AppID**: `10245`
-- **Installation Path**: `/apex/com.android.adservices/priv-app/AdServicesApkGoogle@370547060/AdServicesApkGoogle.apk`
+- **Application UID / AppID**: `10250`
+- **Installation Path**: `/apex/com.android.adservices/priv-app/AdServicesApkGoogle@351524100/AdServicesApkGoogle.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `17` (`37`)
-- **SDK Compatibility**: Min SDK `33` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `15` (`35`)
+- **SDK Compatibility**: Min SDK `33` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -94,9 +94,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
-- enabledComponents:
-- com.android.adservices.service.common.PackageChangedReceiver
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -109,15 +107,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.adservices.api
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.adservices.api
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.adservices.api
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.adservices.api
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.adservices/priv-app/AdServicesApkGoogle@370547060/AdServicesApkGoogle.apk .` and decompile using `jadx -d out com.google.android.adservices.api.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.adservices.api` or shared UID `10245`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s api:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.adservices/priv-app/AdServicesApkGoogle@351524100/AdServicesApkGoogle.apk .` and decompile using `jadx -d out com.google.android.adservices.api.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.adservices.api` or shared UID `10250`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s api:V`

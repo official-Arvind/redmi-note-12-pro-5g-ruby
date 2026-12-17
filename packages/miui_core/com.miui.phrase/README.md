@@ -7,7 +7,7 @@
 HyperOS internal subsystem component responsible for Phrase functionality and Xiaomi cloud/system integration.
 
 - **Package Identifier**: `com.miui.phrase`
-- **Application UID / AppID**: `10182`
+- **Application UID / AppID**: `10180`
 - **Installation Path**: `/product/app/MIUIFrequentPhrase/MIUIFrequentPhrase.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `4.0.9` (`10109`)
@@ -100,15 +100,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.phrase
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.phrase
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.phrase
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.phrase
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/MIUIFrequentPhrase/MIUIFrequentPhrase.apk .` and decompile using `jadx -d out com.miui.phrase.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.phrase` or shared UID `10182`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s phrase:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/MIUIFrequentPhrase/MIUIFrequentPhrase.apk .` and decompile using `jadx -d out com.miui.phrase.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.phrase` or shared UID `10180`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s phrase:V`

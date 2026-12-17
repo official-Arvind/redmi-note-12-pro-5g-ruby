@@ -1,6 +1,6 @@
 # `com.miui.analytics`
 
-> **Category**: `miui_core` | **Partition**: `data` | **Target SDK**: `35` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
+> **Category**: `miui_core` | **Partition**: `data` | **Target SDK**: `36` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
 
 ## 1. Overview
 
@@ -8,10 +8,10 @@ HyperOS internal subsystem component responsible for Analytics functionality and
 
 - **Package Identifier**: `com.miui.analytics`
 - **Application UID / AppID**: `10169`
-- **Installation Path**: `/data/app/~~p8b6Nh7E_qD_gp2sSgotZQ==/com.miui.analytics-ZbhGhwOsVdAZtbUgNbUtfw==`
+- **Installation Path**: `/data/app/~~zm_G-ofl2UJk15pVOOqIkA==/com.miui.analytics-nNk9PqVQ4MGSN1ZfioGLlQ==/base.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `6.29.0` (`2026060800`)
-- **SDK Compatibility**: Min SDK `19` / Target SDK `35` (Android 14 / Upside Down Cake)
+- **Version String**: `6.33.0` (`2026091500`)
+- **SDK Compatibility**: Min SDK `19` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -82,15 +82,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Analytics/Ad/Store daemon. Safe to disable or uninstall for User 0 to save RAM and battery.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.analytics
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.analytics
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.analytics
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.analytics
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~p8b6Nh7E_qD_gp2sSgotZQ==/com.miui.analytics-ZbhGhwOsVdAZtbUgNbUtfw== .` and decompile using `jadx -d out com.miui.analytics.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~zm_G-ofl2UJk15pVOOqIkA==/com.miui.analytics-nNk9PqVQ4MGSN1ZfioGLlQ==/base.apk .` and decompile using `jadx -d out com.miui.analytics.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.analytics` or shared UID `10169`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s analytics:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s analytics:V`

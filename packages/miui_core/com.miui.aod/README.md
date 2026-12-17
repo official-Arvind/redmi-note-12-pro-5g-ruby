@@ -8,7 +8,7 @@ HyperOS internal subsystem component responsible for Aod functionality and Xiaom
 
 - **Package Identifier**: `com.miui.aod`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/product/priv-app/MIUIAod/MIUIAod.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `RELEASE-2232.1.0.0-04282009` (`22232100`)
@@ -92,15 +92,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.aod
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.aod
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.aod
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.aod
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/MIUIAod/MIUIAod.apk .` and decompile using `jadx -d out com.miui.aod.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/priv-app/MIUIAod/MIUIAod.apk .` and decompile using `jadx -d out com.miui.aod.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.aod` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s aod:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s aod:V`

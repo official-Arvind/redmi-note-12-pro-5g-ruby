@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Globalfileexplorer support services.
 
 - **Package Identifier**: `com.mi.android.globalFileexplorer`
-- **Application UID / AppID**: `10183`
+- **Application UID / AppID**: `10182`
 - **Installation Path**: `/product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `V1-240037` (`20240037`)
@@ -109,22 +109,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_MEDIA_AUDIO: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_UPGRADE_EXEMPT]
-- disabledComponents:
-- com.facebook.ads.AudienceNetworkContentProvider
-- com.facebook.ads.AudienceNetworkActivity
-- com.yandex.mobile.ads.common.AdActivity
-- com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider
-- com.google.android.gms.measurement.AppMeasurementJobService
-- com.google.android.gms.ads.AdActivity
-- com.yandex.metrica.ConfigurationJobService
-... and 7 more runtime permissions.
+- enabledComponents:
+- androidx.work.impl.background.systemjob.SystemJobService
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -138,15 +131,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mi.android.globalFileexplorer
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mi.android.globalFileexplorer
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mi.android.globalFileexplorer
+adb -s <DEVICE_SERIAL> shell pm enable com.mi.android.globalFileexplorer
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk .` and decompile using `jadx -d out com.mi.android.globalFileexplorer.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mi.android.globalFileexplorer` or shared UID `10183`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s globalFileexplorer:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/MIUIFileExplorerGlobal/MIUIFileExplorerGlobal.apk .` and decompile using `jadx -d out com.mi.android.globalFileexplorer.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mi.android.globalFileexplorer` or shared UID `10182`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s globalFileexplorer:V`

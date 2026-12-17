@@ -7,8 +7,8 @@
 HyperOS internal subsystem component responsible for Guardprovider functionality and Xiaomi cloud/system integration.
 
 - **Package Identifier**: `com.miui.guardprovider`
-- **Application UID / AppID**: `10181`
-- **Installation Path**: `/data/app/~~U4-F8yftc_sS1w-umCIJ9A==/com.miui.guardprovider--kUAv-Ow61HLPnyz6Tg_Pw==`
+- **Application UID / AppID**: `10183`
+- **Installation Path**: `/data/app/~~3oStey7u0Aj2WB6eTG4IaQ==/com.miui.guardprovider-YnPvDnW7qa2GMSV2ze0mXQ==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `3.0.1-20260708.1` (`301`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `36` (Android 14 / Upside Down Cake)
@@ -92,15 +92,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.guardprovider
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.guardprovider
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.guardprovider
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.guardprovider
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~U4-F8yftc_sS1w-umCIJ9A==/com.miui.guardprovider--kUAv-Ow61HLPnyz6Tg_Pw== .` and decompile using `jadx -d out com.miui.guardprovider.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.guardprovider` or shared UID `10181`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s guardprovider:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~3oStey7u0Aj2WB6eTG4IaQ==/com.miui.guardprovider-YnPvDnW7qa2GMSV2ze0mXQ==/base.apk .` and decompile using `jadx -d out com.miui.guardprovider.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.guardprovider` or shared UID `10183`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s guardprovider:V`

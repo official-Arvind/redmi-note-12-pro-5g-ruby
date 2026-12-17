@@ -35,7 +35,7 @@
       </ul>
 
       <div class="nav-actions">
-        <span class="badge-live">TARGET: jv5ldujvww7tpfqo</span>
+        <span class="badge-live">TARGET: <DEVICE_SERIAL></span>
         <button id="soundToggle" class="btn btn-secondary" style="padding: 6px 10px;">🔊</button>
         <a href="https://github.com/official-Arvind/redmi-note-12-pro-5g-ruby" target="_blank" class="btn btn-primary">GitHub</a>
       </div>
@@ -152,7 +152,7 @@
         <div>
           <div style="font-family:var(--font-headline);font-size:0.85rem;font-weight:700;text-transform:uppercase;color:var(--neon-cyan);margin-bottom:8px;">Safe Disable Command (User 0)</div>
           <div class="code-box">
-            <span id="mDisableCmd">adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.example</span>
+            <span id="mDisableCmd">adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.example</span>
             <button class="code-copy-btn" onclick="copyToClipboard(document.getElementById('mDisableCmd').textContent, this)">COPY</button>
           </div>
         </div>
@@ -160,7 +160,7 @@
         <div>
           <div style="font-family:var(--font-headline);font-size:0.85rem;font-weight:700;text-transform:uppercase;color:var(--neon-emerald);margin-bottom:8px;">Re-Enable Command</div>
           <div class="code-box">
-            <span id="mEnableCmd">adb -s jv5ldujvww7tpfqo shell pm enable com.example</span>
+            <span id="mEnableCmd">adb -s <DEVICE_SERIAL> shell pm enable com.example</span>
             <button class="code-copy-btn" onclick="copyToClipboard(document.getElementById('mEnableCmd').textContent, this)">COPY</button>
           </div>
         </div>
@@ -213,7 +213,7 @@
     <div class="footer-container">
       <div class="footer-bottom">
         <div>Developed by <strong>Arvind Ji</strong> • Redmi Note 12 Pro 5G (ruby) HyperOS Reverse Engineering</div>
-        <div>All 341 package manifests verified on active device <code>jv5ldujvww7tpfqo</code></div>
+        <div>All 341 package manifests verified on active device <code><DEVICE_SERIAL></code></div>
       </div>
     </div>
   </footer>

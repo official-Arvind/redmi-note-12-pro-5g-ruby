@@ -1,17 +1,17 @@
 # `com.google.android.healthconnect.controller`
 
-> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `37` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
+> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `35` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
 
 ## 1. Overview
 
 Updatable Android APEX mainline module providing modular Controller runtime components.
 
 - **Package Identifier**: `com.google.android.healthconnect.controller`
-- **Application UID / AppID**: `10247`
-- **Installation Path**: `/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@372715020/HealthConnectControllerGoogle.apk`
+- **Application UID / AppID**: `10253`
+- **Installation Path**: `/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@351511060/HealthConnectControllerGoogle.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `17` (`37`)
-- **SDK Compatibility**: Min SDK `34` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `15` (`35`)
+- **SDK Compatibility**: Min SDK `34` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -28,7 +28,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `10` | `Exported/Internal UI` |
+| **Activities** | `8` | `Exported/Internal UI` |
 | **Services** | `0` | `None` |
 | **Broadcast Receivers** | `2` | `System Event Listeners` |
 | **Content Providers** | `2` | `IPC Data/Authority Endpoints` |
@@ -36,14 +36,12 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 ### Key Activities
 ```
 - com.android.healthconnect.controller.LegacySettingsEntryPoint
+- com.android.healthconnect.controller.PermissionControllerEntryPoint
 - com.android.healthconnect.controller.exportimport.ExportSetupActivity
 - com.android.healthconnect.controller.exportimport.ImportFlowActivity
-- com.android.healthconnect.controller.matchmaking.MatchmakingActivity
 - com.android.healthconnect.controller.migration.MigrationActivity
 - com.android.healthconnect.controller.navigation.TrampolineActivity
-- com.android.healthconnect.controller.onboarding.ConnectAppsOnboardingActivity
 - com.android.healthconnect.controller.permissions.request.PermissionsActivity
-- com.android.healthconnect.controller.permissions.shared.SettingsActivity
 - com.android.healthconnect.controller.route.RouteRequestActivity
 ```
 
@@ -67,7 +65,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | :--- | :--- |
 | `android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND` | `dangerous` |
 | `android.permission.health.READ_HEALTH_DATA_HISTORY` | `dangerous` |
-| `android.permission.health.WRITE_DEVICE_UDI` | `normal` |
 | `android.permission.health.READ_ACTIVE_CALORIES_BURNED` | `dangerous` |
 | `android.permission.health.READ_ACTIVITY_INTENSITY` | `dangerous` |
 | `android.permission.health.READ_DISTANCE` | `dangerous` |
@@ -85,7 +82,8 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | `android.permission.health.READ_BASAL_METABOLIC_RATE` | `dangerous` |
 | `android.permission.health.READ_BODY_FAT` | `dangerous` |
 | `android.permission.health.READ_BODY_WATER_MASS` | `dangerous` |
-| *... and 206 more* | *...* |
+| `android.permission.health.READ_BONE_MASS` | `dangerous` |
+| *... and 80 more* | *...* |
 
 ### Granted Runtime Permissions
 ```
@@ -98,7 +96,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ## 5. Shared Libraries & Native Linkage
 
-- **Optional Shared Libraries**: `org.apache.http.legacy`, `wear-sdk`, `androidx.window.extensions`, `androidx.window.sidecar`
+- **Optional Shared Libraries**: `org.apache.http.legacy`, `androidx.window.extensions`, `androidx.window.sidecar`, `wear-sdk`
 - **Library File Dependencies**: `/system/framework/org.apache.http.legacy.jar`
 
 ## 6. Debloat & Modding Assessment
@@ -107,15 +105,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.healthconnect.controller
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.healthconnect.controller
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.healthconnect.controller
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.healthconnect.controller
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@372715020/HealthConnectControllerGoogle.apk .` and decompile using `jadx -d out com.google.android.healthconnect.controller.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.healthconnect.controller` or shared UID `10247`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s controller:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@351511060/HealthConnectControllerGoogle.apk .` and decompile using `jadx -d out com.google.android.healthconnect.controller.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.healthconnect.controller` or shared UID `10253`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s controller:V`

@@ -8,7 +8,7 @@ HyperOS internal subsystem component responsible for Qr functionality and Xiaomi
 
 - **Package Identifier**: `com.miui.qr`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/product/app/DeviceInfoQR/DeviceInfoQR.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `2024_12_25_16_22` (`20241225`)
@@ -68,15 +68,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.qr
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.qr
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.qr
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.qr
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/DeviceInfoQR/DeviceInfoQR.apk .` and decompile using `jadx -d out com.miui.qr.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/DeviceInfoQR/DeviceInfoQR.apk .` and decompile using `jadx -d out com.miui.qr.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.qr` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s qr:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s qr:V`

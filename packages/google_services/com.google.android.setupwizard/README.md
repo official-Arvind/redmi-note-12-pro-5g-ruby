@@ -121,21 +121,19 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|SYSTEM_FIXED|GRANTED_BY_DEFAULT]
-- android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+- android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.NEARBY_WIFI_DEVICES: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ GRANTED_BY_DEFAULT]
-- android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.CALL_PHONE: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.WRITE_CONTACTS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.CAMERA: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_CONTACTS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - disabledComponents:
-- com.google.android.setupwizard.predeferred.PreDeferredLifecycleScheduler
 - com.google.android.setupwizard.SetupWizardActivity
 - com.google.android.setupwizard.deferred.ComponentStateMitigationReceiver
-- com.google.android.setupwizard.deferred.DeferredSettingsSuggestionActivity
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -149,15 +147,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.setupwizard
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.setupwizard
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.setupwizard
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.setupwizard
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/SetupWizard/SetupWizard.apk .` and decompile using `jadx -d out com.google.android.setupwizard.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/SetupWizard/SetupWizard.apk .` and decompile using `jadx -d out com.google.android.setupwizard.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.setupwizard` or shared UID `10227`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s setupwizard:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s setupwizard:V`

@@ -1,6 +1,6 @@
 # `com.facebook.services`
 
-> **Category**: `system_framework` | **Partition**: `data` | **Target SDK**: `36` | **Debloat Rating**: `MODERATE_DEPENDENCY`
+> **Category**: `system_framework` | **Partition**: `system` | **Target SDK**: `33` | **Debloat Rating**: `MODERATE_DEPENDENCY`
 
 ## 1. Overview
 
@@ -8,22 +8,22 @@ Android 14 / HyperOS core framework package providing Services support services.
 
 - **Package Identifier**: `com.facebook.services`
 - **Application UID / AppID**: `10105`
-- **Installation Path**: `/data/app/~~Efbmrn_WjbunNkXDj8AMiQ==/com.facebook.services-u2fPzzgqx3X5t2eZXKEMzg==`
-- **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `175.0.36` (`1019454527`)
-- **SDK Compatibility**: Min SDK `23` / Target SDK `36` (Android 14 / Upside Down Cake)
+- **Installation Path**: `/system/priv-app/facebook-services/facebook-services.apk`
+- **Primary CPU Architecture**: `null`
+- **Version String**: `98.0.18` (`508834014`)
+- **SDK Compatibility**: Min SDK `23` / Target SDK `33` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
 ```ini
-Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ]
+Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
 PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVILEGED PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
 ```
 
 - **Privileged Status**: `Yes (System Priv-App)`
 - **System Flag**: `Yes`
 - **Direct Boot Aware**: `No`
-- **Declared Queries (Android 11+ Package Visibility)**: `com.facebook.appmanager, com.facebook.system, com.facebook.services, com.LogiaGroup.LogiaDeck, com.meta.attribution, com.facebook.stub, com.facebook.katana.stub, com.facebook.lite.stub...`
+- **Declared Queries (Android 11+ Package Visibility)**: `com.facebook.appmanager, com.facebook.deviceowner, com.facebook.services, com.facebook.system, com.facebook.stub, com.facebook.katana.stub, com.facebook.lite.stub, com.facebook.mlite.stub...`
 
 ## 3. Declared Components Breakdown
 
@@ -32,7 +32,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | **Activities** | `0` | `Headless Daemon` |
 | **Services** | `1` | `Background AIDL/Binder Services` |
 | **Broadcast Receivers** | `4` | `System Event Listeners` |
-| **Content Providers** | `8` | `IPC Data/Authority Endpoints` |
+| **Content Providers** | `4` | `IPC Data/Authority Endpoints` |
 
 ### Background & IPC Services
 ```
@@ -52,11 +52,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - androidx.startup.InitializationProvider
 - com.facebook.oxygen.services.audit.provider.ServicesAuditDataApiProvider
 - com.facebook.oxygen.services.configuration.ServicesConfigProvider
-- com.facebook.oxygen.services.filestorage.provider.FileStorageProvider
-- com.facebook.oxygen.services.filestorage.provider.SharedFileStorageProvider
 - com.facebook.oxygen.services.identity.feo2.provider.FeO2ClientProvider
-- com.facebook.oxygen.services.storage.provider.SharedStorageProvider
-- com.facebook.oxygen.services.storage.provider.StorageProvider
 ```
 
 ## 4. Permissions Architecture
@@ -89,15 +85,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.facebook.services
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.facebook.services
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.facebook.services
+adb -s <DEVICE_SERIAL> shell pm enable com.facebook.services
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~Efbmrn_WjbunNkXDj8AMiQ==/com.facebook.services-u2fPzzgqx3X5t2eZXKEMzg== .` and decompile using `jadx -d out com.facebook.services.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/facebook-services/facebook-services.apk .` and decompile using `jadx -d out com.facebook.services.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.facebook.services` or shared UID `10105`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s services:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s services:V`

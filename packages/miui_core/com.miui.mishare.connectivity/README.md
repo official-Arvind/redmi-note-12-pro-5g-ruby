@@ -75,7 +75,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.NEARBY_WIFI_DEVICES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.BLUETOOTH_ADVERTISE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
@@ -92,15 +92,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.mishare.connectivity
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.mishare.connectivity
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.mishare.connectivity
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.mishare.connectivity
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/MIShareGlobal/MIShareGlobal.apk .` and decompile using `jadx -d out com.miui.mishare.connectivity.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/priv-app/MIShareGlobal/MIShareGlobal.apk .` and decompile using `jadx -d out com.miui.mishare.connectivity.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.mishare.connectivity` or shared UID `10139`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s connectivity:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s connectivity:V`

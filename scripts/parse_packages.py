@@ -1,7 +1,7 @@
 import os, json, re
 
-raw_dump_dir = r"C:\Users\Arvind\.gemini\antigravity\scratch\redmi_note_12_pro_5g_ruby\raw_dump"
-repo_dir = r"C:\Users\Arvind\.gemini\antigravity\scratch\redmi_note_12_pro_5g_ruby"
+raw_dump_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "raw_dump")
+repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 packages_file = os.path.join(raw_dump_dir, "packages_full.txt")
 
@@ -14,7 +14,7 @@ for line in lines:
     if not line.startswith("package:"):
         continue
     # format: package:/system/priv-app/Settings/Settings.apk=com.android.settings versionCode:34
-    m = re.match(r'package:(.*?)=(.*?)(?:\s+versionCode:(\d+))?$', line)
+    m = re.match(r'package:(.*)=([^=\s]+)(?:\s+versionCode:(\d+))?$', line)
     if m:
         apk_path = m.group(1)
         pkg_name = m.group(2)

@@ -7,7 +7,7 @@
 MediaTek MT6877 chipset hardware abstraction and vendor daemon for Mtksettingsresoverlay control.
 
 - **Package Identifier**: `com.mediatek.MtkSettingsResOverlay`
-- **Application UID / AppID**: `10077`
+- **Application UID / AppID**: `10078`
 - **Installation Path**: `/vendor/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `12` (`31`)
@@ -50,15 +50,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: MediaTek hardware interface daemon / HAL service. Removal breaks hardware subsystem.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mediatek.MtkSettingsResOverlay
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mediatek.MtkSettingsResOverlay
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mediatek.MtkSettingsResOverlay
+adb -s <DEVICE_SERIAL> shell pm enable com.mediatek.MtkSettingsResOverlay
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /vendor/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk .` and decompile using `jadx -d out com.mediatek.MtkSettingsResOverlay.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.MtkSettingsResOverlay` or shared UID `10077`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s MtkSettingsResOverlay:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /vendor/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk .` and decompile using `jadx -d out com.mediatek.MtkSettingsResOverlay.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.MtkSettingsResOverlay` or shared UID `10078`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s MtkSettingsResOverlay:V`

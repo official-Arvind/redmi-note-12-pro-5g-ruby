@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Shell support services.
 
 - **Package Identifier**: `com.android.shell`
 - **Application UID / AppID**: `2000`
-- **Shared User Setting**: `SharedUserSetting{7424139 android.uid.shell/2000}`
+- **Shared User Setting**: `SharedUserSetting{ed757b8 android.uid.shell/2000}`
 - **Installation Path**: `/system/priv-app/Shell/Shell.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -68,15 +68,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.shell
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.shell
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.shell
+adb -s <DEVICE_SERIAL> shell pm enable com.android.shell
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/Shell/Shell.apk .` and decompile using `jadx -d out com.android.shell.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/Shell/Shell.apk .` and decompile using `jadx -d out com.android.shell.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.shell` or shared UID `2000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s shell:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s shell:V`

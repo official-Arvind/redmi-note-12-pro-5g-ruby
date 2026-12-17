@@ -71,7 +71,7 @@
 ---
 
 ## 📊 Extracted Manifests & Raw Dumps
-- [`package_manifest.json`](package_manifest.json) — Complete structured catalog of all 501 preinstalled packages
+- [`package_manifest.json`](package_manifest.json) — Complete structured catalog of all 365 preinstalled/system packages (511 total on device)
 - [`raw_dump/build_props.txt`](raw_dump/build_props.txt) — Full build properties (`getprop`)
 - [`raw_dump/partitions.txt`](raw_dump/partitions.txt) — Complete partition table and active mount points
 - [`raw_dump/services.txt`](raw_dump/services.txt) — Active ServiceManager Binder services list

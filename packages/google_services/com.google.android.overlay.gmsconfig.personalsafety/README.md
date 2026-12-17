@@ -7,7 +7,7 @@
 Google Mobile Services client/service supporting Personalsafety integration on Android 14.
 
 - **Package Identifier**: `com.google.android.overlay.gmsconfig.personalsafety`
-- **Application UID / AppID**: `10017`
+- **Application UID / AppID**: `10018`
 - **Installation Path**: `/product/overlay/GmsConfigOverlayPersonalSafety.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.overlay.gmsconfig.personalsafety
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.overlay.gmsconfig.personalsafety
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.overlay.gmsconfig.personalsafety
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.overlay.gmsconfig.personalsafety
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/GmsConfigOverlayPersonalSafety.apk .` and decompile using `jadx -d out com.google.android.overlay.gmsconfig.personalsafety.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.overlay.gmsconfig.personalsafety` or shared UID `10017`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s personalsafety:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/GmsConfigOverlayPersonalSafety.apk .` and decompile using `jadx -d out com.google.android.overlay.gmsconfig.personalsafety.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.overlay.gmsconfig.personalsafety` or shared UID `10018`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s personalsafety:V`

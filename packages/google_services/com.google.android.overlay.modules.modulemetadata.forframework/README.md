@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.overlay.modules.modulemetadata.forframework
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.overlay.modules.modulemetadata.forframework
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.overlay.modules.modulemetadata.forframework
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.overlay.modules.modulemetadata.forframework
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/ModuleMetadataGoogleOverlay.apk .` and decompile using `jadx -d out com.google.android.overlay.modules.modulemetadata.forframework.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/ModuleMetadataGoogleOverlay.apk .` and decompile using `jadx -d out com.google.android.overlay.modules.modulemetadata.forframework.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.overlay.modules.modulemetadata.forframework` or shared UID `10054`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s forframework:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s forframework:V`

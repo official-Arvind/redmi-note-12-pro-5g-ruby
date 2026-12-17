@@ -1,6 +1,6 @@
 # `com.google.android.cellbroadcastservice`
 
-> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `37` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
+> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `35` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
 
 ## 1. Overview
 
@@ -8,11 +8,11 @@ Updatable Android APEX mainline module providing modular Cellbroadcastservice ru
 
 - **Package Identifier**: `com.google.android.cellbroadcastservice`
 - **Application UID / AppID**: `1073`
-- **Shared User Setting**: `SharedUserSetting{5723137 android.uid.networkstack/1073}`
-- **Installation Path**: `/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule@372733500/GoogleCellBroadcastServiceModule.apk`
+- **Shared User Setting**: `SharedUserSetting{54d2e1b android.uid.networkstack/1073}`
+- **Installation Path**: `/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule@351511000/GoogleCellBroadcastServiceModule.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `R-initial` (`300000000`)
-- **SDK Compatibility**: Min SDK `30` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **SDK Compatibility**: Min SDK `30` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -51,7 +51,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | Permission Identifier | Protection Level |
 | :--- | :--- |
 | `com.android.cellbroadcastservice.FULL_ACCESS_CELL_BROADCAST_HISTORY` | `signature` |
-| `com.android.cellbroadcastservice.CELL_BROADCAST_PRIVILEGE_ACCESS` | `signature` |
 
 ## 5. Shared Libraries & Native Linkage
 
@@ -63,15 +62,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.cellbroadcastservice
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.cellbroadcastservice
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.cellbroadcastservice
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.cellbroadcastservice
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule@372733500/GoogleCellBroadcastServiceModule.apk .` and decompile using `jadx -d out com.google.android.cellbroadcastservice.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule@351511000/GoogleCellBroadcastServiceModule.apk .` and decompile using `jadx -d out com.google.android.cellbroadcastservice.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.cellbroadcastservice` or shared UID `1073`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s cellbroadcastservice:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s cellbroadcastservice:V`

@@ -8,9 +8,9 @@ Google Mobile Services client/service supporting Tts integration on Android 14.
 
 - **Package Identifier**: `com.google.android.tts`
 - **Application UID / AppID**: `10196`
-- **Installation Path**: `/data/app/~~T-QPci5gcvRPwWCyLcgMWg==/com.google.android.tts-p67W-KysbOcqR71IvhQyKA==`
+- **Installation Path**: `/data/app/~~sPT2_ZkSJ6ld_-KGR9NhTQ==/com.google.android.tts-OsTaiNbmwd20mI-2ekjuVQ==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `googletts.google-speech-apk_20260720.02_p4.959104812` (`210665833`)
+- **Version String**: `googletts.google-speech-apk_20261109.02_p0.1017739697` (`210701400`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -28,14 +28,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `11` | `Exported/Internal UI` |
-| **Services** | `5` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `7` | `System Event Listeners` |
+| **Activities** | `13` | `Exported/Internal UI` |
+| **Services** | `7` | `Background AIDL/Binder Services` |
+| **Broadcast Receivers** | `8` | `System Event Listeners` |
 | **Content Providers** | `4` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
 - androidx.media3.session.BluetoothValidationActivity
+- com.android.settingslib.service.CatalystLaunchpadActivity
 - com.google.android.apps.speech.tts.googletts.local.voicepack.ui.VoiceDataInstallActivity
 - com.google.android.apps.speech.tts.googletts.service.GoogleTTSActivity
 - com.google.android.apps.speech.tts.googletts.settings.CheckVoiceData
@@ -46,10 +47,13 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.google.android.libraries.speech.modelmanager.languagepack.legacy.DownloadActivity
 - com.google.android.libraries.speech.modelmanager.languagepack.settings.AddLanguagesActivity
 - com.google.android.libraries.speech.modelmanager.languagepack.settings.SettingsActivity
+- com.google.devtools.compliance.wear.bundledlicense.displaylib.WearLicenseMenuActivityLite
 ```
 
 ### Background & IPC Services
 ```
+- com.android.settingslib.appfunctions.DeviceStateAppFunctionService
+- com.android.settingslib.service.PlatformPreferenceService
 - com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService
 - com.google.android.apps.speech.tts.googletts.service.GoogleTtsService
 - com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
@@ -59,6 +63,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Broadcast Receivers
 ```
+- androidx.profileinstaller.ProfileInstallReceiver
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - androidx.work.impl.diagnostics.DiagnosticsReceiver
 - com.google.android.apps.speech.tts.googletts.local.voicepack.VoicepackUpdater_Receiver
@@ -95,7 +100,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ## 5. Shared Libraries & Native Linkage
 
-- **Optional Shared Libraries**: `androidx.window.extensions`, `androidx.window.sidecar`
+- **Optional Shared Libraries**: `com.android.extensions.appfunctions`, `wear-sdk`, `androidx.window.extensions`, `androidx.window.sidecar`
 
 ## 6. Debloat & Modding Assessment
 
@@ -103,15 +108,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.tts
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.tts
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.tts
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.tts
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~T-QPci5gcvRPwWCyLcgMWg==/com.google.android.tts-p67W-KysbOcqR71IvhQyKA== .` and decompile using `jadx -d out com.google.android.tts.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~sPT2_ZkSJ6ld_-KGR9NhTQ==/com.google.android.tts-OsTaiNbmwd20mI-2ekjuVQ==/base.apk .` and decompile using `jadx -d out com.google.android.tts.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.tts` or shared UID `10196`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s tts:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s tts:V`

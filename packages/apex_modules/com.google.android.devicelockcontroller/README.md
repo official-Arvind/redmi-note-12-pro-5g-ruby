@@ -7,7 +7,7 @@
 Updatable Android APEX mainline module providing modular Devicelockcontroller runtime components.
 
 - **Package Identifier**: `com.google.android.devicelockcontroller`
-- **Application UID / AppID**: `10252`
+- **Application UID / AppID**: `10245`
 - **Installation Path**: `/apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@343201000/DeviceLockControllerGoogle.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `16` (`35`)
@@ -91,9 +91,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 ```
 - android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - disabledComponents:
-- com.google.android.gms.measurement.AppMeasurementJobService
-- com.google.android.gms.measurement.AppMeasurementService
-- com.google.android.gms.measurement.AppMeasurementReceiver
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - enabledComponents:
 - com.android.devicelockcontroller.receivers.FinalizationBootCompletedReceiver
@@ -111,15 +108,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.devicelockcontroller
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.devicelockcontroller
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.devicelockcontroller
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.devicelockcontroller
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@343201000/DeviceLockControllerGoogle.apk .` and decompile using `jadx -d out com.google.android.devicelockcontroller.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.devicelockcontroller` or shared UID `10252`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s devicelockcontroller:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@343201000/DeviceLockControllerGoogle.apk .` and decompile using `jadx -d out com.google.android.devicelockcontroller.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.devicelockcontroller` or shared UID `10245`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s devicelockcontroller:V`

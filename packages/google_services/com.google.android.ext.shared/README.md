@@ -7,7 +7,7 @@
 Google Mobile Services client/service supporting Shared integration on Android 14.
 
 - **Package Identifier**: `com.google.android.ext.shared`
-- **Application UID / AppID**: `10114`
+- **Application UID / AppID**: `10113`
 - **Installation Path**: `/system/app/GoogleExtShared/GoogleExtShared.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1` (`1`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.ext.shared
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.ext.shared
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.ext.shared
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.ext.shared
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/app/GoogleExtShared/GoogleExtShared.apk .` and decompile using `jadx -d out com.google.android.ext.shared.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.ext.shared` or shared UID `10114`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s shared:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/app/GoogleExtShared/GoogleExtShared.apk .` and decompile using `jadx -d out com.google.android.ext.shared.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.ext.shared` or shared UID `10113`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s shared:V`

@@ -2,7 +2,7 @@
 
 ## 1. System Framework Architecture
 
-On the Redmi Note 12 Pro 5G running HyperOS 2.0 (`OS2.0.15.0.UMOIDXM` on Android 14), Xiaomi extends the standard AOSP framework by layering specialized framework libraries into the boot classpath:
+On the Redmi Note 12 Pro 5G running HyperOS 2.0 (`OS2.0.18.0.UMOIDXM` on Android 14), Xiaomi extends the standard AOSP framework by layering specialized framework libraries into the boot classpath:
 
 ```
 +-------------------------------------------------------------------+

@@ -7,10 +7,10 @@
 Google Mobile Services client/service supporting Safetyhub integration on Android 14.
 
 - **Package Identifier**: `com.google.android.apps.safetyhub`
-- **Application UID / AppID**: `10150`
-- **Installation Path**: `/data/app/~~OhFpUW7vHLR_oUGBzH3coQ==/com.google.android.apps.safetyhub-zEvDFnsyTb031ebQyfsrBA==`
+- **Application UID / AppID**: `10148`
+- **Installation Path**: `/data/app/~~ZrNuNOZ5y4v-jWCE_lZ7Vg==/com.google.android.apps.safetyhub-TenHmIEQScX7ukurml7Seg==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `2026.07.23.955891548.2-release_gms` (`100877857`)
+- **Version String**: `2026.10.01.991548865.0-release_gms` (`100918613`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -108,7 +108,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
 - android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.ANSWER_PHONE_CALLS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
@@ -117,13 +117,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_CONTACTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- disabledComponents:
-- com.google.android.apps.safetyhub.crisis.settings.CrisisSettings
-- com.google.android.apps.safetyhub.crisis.settings.CrisisPlatformSettings
-- com.google.android.apps.safetyhub.emergencydialer.ui.ImeiOnLockscreenCapabilityReceiver
 - enabledComponents:
-- android.content.BroadcastReceiver
-... and 2 more runtime permissions.
+- androidx.work.impl.background.systemalarm.RescheduleReceiver
+- androidx.work.impl.background.systemjob.SystemJobService
+- com.google.android.apps.safetyhub.emergencydialer.ui.ImeiOnLockscreenCapabilityReceiver
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -136,15 +133,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.apps.safetyhub
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.apps.safetyhub
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.apps.safetyhub
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.apps.safetyhub
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~OhFpUW7vHLR_oUGBzH3coQ==/com.google.android.apps.safetyhub-zEvDFnsyTb031ebQyfsrBA== .` and decompile using `jadx -d out com.google.android.apps.safetyhub.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.apps.safetyhub` or shared UID `10150`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s safetyhub:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~ZrNuNOZ5y4v-jWCE_lZ7Vg==/com.google.android.apps.safetyhub-TenHmIEQScX7ukurml7Seg==/base.apk .` and decompile using `jadx -d out com.google.android.apps.safetyhub.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.apps.safetyhub` or shared UID `10148`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s safetyhub:V`

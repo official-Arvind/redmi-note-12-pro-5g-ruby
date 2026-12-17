@@ -7,8 +7,8 @@
 HyperOS internal subsystem component responsible for Packageinstaller functionality and Xiaomi cloud/system integration.
 
 - **Package Identifier**: `com.miui.global.packageinstaller`
-- **Application UID / AppID**: `10173`
-- **Installation Path**: `/data/app/~~zk3o-MtdtM3Bp_4D3vshNQ==/com.miui.global.packageinstaller-23p0Wf5OywFLG3qTu0pxAQ==`
+- **Application UID / AppID**: `10175`
+- **Installation Path**: `/data/app/~~VWTwQuzllSkV3_cz5ytVpQ==/com.miui.global.packageinstaller-uHVoOuFcCBzxlR3nFDoUKw==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `3.9.4` (`394`)
 - **SDK Compatibility**: Min SDK `24` / Target SDK `36` (Android 14 / Upside Down Cake)
@@ -99,10 +99,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.miui.systemAdSolution.adSwitch.PROVIDER: granted=true
 - com.xiaomi.permission.ACCESS_SECURITY_DEVICE_CREDENTIAL: granted=true
 - android.permission.WRITE_SECURE_SETTINGS: granted=true
-- com.zeus.gmc.sdk.mobileads.msa.odi.permission.ONDEVICE_INTELLIGENCE_PROVIDER: granted=true
 - com.miui.securitycenter.permission.GLOBAL_PACKAGEINSTALLER: granted=true
 - android.permission.ACCESS_NETWORK_STATE: granted=true
-... and 12 more install permissions.
+- android.permission.INTERACT_ACROSS_USERS: granted=true
+... and 10 more install permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -115,15 +115,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.global.packageinstaller
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.global.packageinstaller
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.global.packageinstaller
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.global.packageinstaller
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~zk3o-MtdtM3Bp_4D3vshNQ==/com.miui.global.packageinstaller-23p0Wf5OywFLG3qTu0pxAQ== .` and decompile using `jadx -d out com.miui.global.packageinstaller.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.global.packageinstaller` or shared UID `10173`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s packageinstaller:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~VWTwQuzllSkV3_cz5ytVpQ==/com.miui.global.packageinstaller-uHVoOuFcCBzxlR3nFDoUKw==/base.apk .` and decompile using `jadx -d out com.miui.global.packageinstaller.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.global.packageinstaller` or shared UID `10175`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s packageinstaller:V`

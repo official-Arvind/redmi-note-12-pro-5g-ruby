@@ -1,3 +1,15 @@
+/*
+ * Ruby Camera 4K 60FPS Unlock Hook (Xposed / Vector / LSPosed)
+ * Verified against live MiuiCamera.apk DEX bytecode on HyperOS 2.0 (OS2.0.18.0.UMOIDXM, 2026-10-01):
+ *   - ComponentConfigVideoQuality.isSupport60FPS(int, int, CameraCapabilities) -> Z
+ *   - ComponentConfigVideoQuality.filterInByInitLimitationAndSpecifiedRange(int, QualityLimitation, List) -> Z
+ *   - ComponentConfigVideoQuality$QualityLimitation.inRegion(int) -> Z & inRegion(int, int) -> Z
+ *   - ComponentConfigVideoQuality.init4K(List, List, QualityLimitation, List, int, CameraCapabilities) -> V
+ *   - ComponentConfigVideoSubFPS.generateFPSItems(SparseBooleanArray, QualityLimitation, int) -> V
+ *   - ComponentConfigVideoQuality.checkValueValid(int, String) -> Z
+ *   - ComponentConfigVideoQuality.isSupportSpecifiedVideoQuality(int, int, String) -> Z
+ *   - o000Oo0.OooO00o.oo0oO0() -> Z (DataItemFeature 4K60 gate)
+ */
 package com.ruby.camera4k60;
 
 import android.util.SparseBooleanArray;
@@ -89,7 +101,24 @@ public class HookMain implements IXposedHookLoadPackage {
                     }
                 }
             );
-            XposedBridge.log(TAG + "Hooked QualityLimitation.inRegion");
+            XposedBridge.log(TAG + "Hooked QualityLimitation.inRegion(int)");
+            XposedHelpers.findAndHookMethod(
+                "com.android.camera.data.data.config.ComponentConfigVideoQuality$QualityLimitation",
+                lpparam.classLoader,
+                "inRegion",
+                int.class,
+                int.class,
+                new XC_MethodHook() {
+                    @Override
+                    protected void afterHookedMethod(MethodHookParam param) throws Throwable {
+                        int key = (Integer) param.args[0];
+                        if (key == QUALITY_4K_60FPS_KEY) {
+                            param.setResult(true);
+                        }
+                    }
+                }
+            );
+            XposedBridge.log(TAG + "Hooked QualityLimitation.inRegion(int, int)");
         } catch (Throwable t) {
             XposedBridge.log(TAG + "Failed to hook QualityLimitation.inRegion: " + t.getMessage());
         }

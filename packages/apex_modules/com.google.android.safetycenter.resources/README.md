@@ -1,17 +1,17 @@
 # `com.google.android.safetycenter.resources`
 
-> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `37` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
+> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `35` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
 
 ## 1. Overview
 
 Updatable Android APEX mainline module providing modular Resources runtime components.
 
 - **Package Identifier**: `com.google.android.safetycenter.resources`
-- **Application UID / AppID**: `10253`
-- **Installation Path**: `/apex/com.android.permission/priv-app/GoogleSafetyCenterResources@372733580/GoogleSafetyCenterResources.apk`
+- **Application UID / AppID**: `10261`
+- **Installation Path**: `/apex/com.android.permission/priv-app/GoogleSafetyCenterResources@351512100/GoogleSafetyCenterResources.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `33 system image` (`339999900`)
-- **SDK Compatibility**: Min SDK `30` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **SDK Compatibility**: Min SDK `30` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -50,15 +50,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.safetycenter.resources
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.safetycenter.resources
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.safetycenter.resources
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.safetycenter.resources
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@372733580/GoogleSafetyCenterResources.apk .` and decompile using `jadx -d out com.google.android.safetycenter.resources.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.safetycenter.resources` or shared UID `10253`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s resources:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@351512100/GoogleSafetyCenterResources.apk .` and decompile using `jadx -d out com.google.android.safetycenter.resources.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.safetycenter.resources` or shared UID `10261`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s resources:V`

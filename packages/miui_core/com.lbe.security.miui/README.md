@@ -7,7 +7,7 @@
 HyperOS internal subsystem component responsible for Miui functionality and Xiaomi cloud/system integration.
 
 - **Package Identifier**: `com.lbe.security.miui`
-- **Application UID / AppID**: `10223`
+- **Application UID / AppID**: `10220`
 - **Installation Path**: `/system_ext/priv-app/AuthManager/AuthManager.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.8.4` (`184`)
@@ -72,7 +72,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - com.miui.securitycenter.permission.modem_location: granted=false, flags=[ USER_FIXED]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
@@ -89,15 +89,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.lbe.security.miui
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.lbe.security.miui
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.lbe.security.miui
+adb -s <DEVICE_SERIAL> shell pm enable com.lbe.security.miui
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/AuthManager/AuthManager.apk .` and decompile using `jadx -d out com.lbe.security.miui.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.lbe.security.miui` or shared UID `10223`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s miui:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/AuthManager/AuthManager.apk .` and decompile using `jadx -d out com.lbe.security.miui.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.lbe.security.miui` or shared UID `10220`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s miui:V`

@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Service support services.
 
 - **Package Identifier**: `com.milink.service`
-- **Application UID / AppID**: `10193`
+- **Application UID / AppID**: `10192`
 - **Installation Path**: `/product/app/MiLinkOS2Global/MiLinkOS2Global.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `16.1.7.0.2509111903-global` (`1516010700`)
@@ -145,7 +145,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.NEARBY_WIFI_DEVICES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
@@ -160,7 +160,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.BLUETOOTH_SCAN: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
 - disabledComponents:
-... and 9 more runtime permissions.
+... and 7 more runtime permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -174,15 +174,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.milink.service
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.milink.service
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.milink.service
+adb -s <DEVICE_SERIAL> shell pm enable com.milink.service
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/MiLinkOS2Global/MiLinkOS2Global.apk .` and decompile using `jadx -d out com.milink.service.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.milink.service` or shared UID `10193`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s service:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/MiLinkOS2Global/MiLinkOS2Global.apk .` and decompile using `jadx -d out com.milink.service.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.milink.service` or shared UID `10192`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s service:V`

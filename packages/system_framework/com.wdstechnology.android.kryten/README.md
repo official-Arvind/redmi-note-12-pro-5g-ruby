@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Kryten support services.
 
 - **Package Identifier**: `com.wdstechnology.android.kryten`
-- **Application UID / AppID**: `10220`
+- **Application UID / AppID**: `10219`
 - **Installation Path**: `/system_ext/priv-app/ConfigurationClient/ConfigurationClient.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0.0` (`1`)
@@ -63,7 +63,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.RECEIVE_WAP_PUSH: granted=true, flags=[ GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.RECEIVE_SMS: granted=true, flags=[ GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
@@ -79,15 +79,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.wdstechnology.android.kryten
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.wdstechnology.android.kryten
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.wdstechnology.android.kryten
+adb -s <DEVICE_SERIAL> shell pm enable com.wdstechnology.android.kryten
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/ConfigurationClient/ConfigurationClient.apk .` and decompile using `jadx -d out com.wdstechnology.android.kryten.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.wdstechnology.android.kryten` or shared UID `10220`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s kryten:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/ConfigurationClient/ConfigurationClient.apk .` and decompile using `jadx -d out com.wdstechnology.android.kryten.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.wdstechnology.android.kryten` or shared UID `10219`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s kryten:V`

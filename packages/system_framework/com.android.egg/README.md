@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Egg support services.
 
 - **Package Identifier**: `com.android.egg`
-- **Application UID / AppID**: `10116`
+- **Application UID / AppID**: `10112`
 - **Installation Path**: `/system/app/EasterEgg/EasterEgg.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`12`)
@@ -71,7 +71,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
 ```
@@ -86,15 +86,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.egg
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.egg
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.egg
+adb -s <DEVICE_SERIAL> shell pm enable com.android.egg
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/app/EasterEgg/EasterEgg.apk .` and decompile using `jadx -d out com.android.egg.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.egg` or shared UID `10116`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s egg:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/app/EasterEgg/EasterEgg.apk .` and decompile using `jadx -d out com.android.egg.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.egg` or shared UID `10112`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s egg:V`

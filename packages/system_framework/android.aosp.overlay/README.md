@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 android.aosp.overlay
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 android.aosp.overlay
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable android.aosp.overlay
+adb -s <DEVICE_SERIAL> shell pm enable android.aosp.overlay
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/AospFrameworkResOverlay.apk .` and decompile using `jadx -d out android.aosp.overlay.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/AospFrameworkResOverlay.apk .` and decompile using `jadx -d out android.aosp.overlay.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `android.aosp.overlay` or shared UID `10000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s overlay:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s overlay:V`

@@ -8,10 +8,10 @@
 
 A comprehensive, production-grade reverse engineering knowledge base, subsystem documentation, and device tree repository for the **Xiaomi Redmi Note 12 Pro 5G** (model `22101316G`, board platform `mt6877`).
 
-All data, partition maps, package manifests, and HAL registries were extracted **non-destructively** directly from an active device running official Xiaomi HyperOS (`OS2.0.15.0.UMOIDXM`).
+All data, partition maps, package manifests, and HAL registries were extracted **non-destructively** directly from an active device running official Xiaomi HyperOS (`OS2.0.18.0.UMOIDXM`).
 
 > 🌐 **Interactive Cyberpunk Showcase Website**: [https://official-arvind.github.io/redmi-note-12-pro-5g-ruby/](https://official-arvind.github.io/redmi-note-12-pro-5g-ruby/)  
-> Features interactive 3D hardware teardown, live 341-package search, terminal emulator, bootflow timeline, and forensic deadlock autopsy.
+> Features interactive 3D hardware teardown, live 365-package search, terminal emulator, bootflow timeline, and forensic deadlock autopsy.
 
 ---
 
@@ -36,7 +36,7 @@ All data, partition maps, package manifests, and HAL registries were extracted *
 ```text
 redmi_note_12_pro_5g_ruby/
 ├── README.md                           # Master documentation & technical overview
-├── package_manifest.json               # Full catalog of 501 preinstalled packages
+├── package_manifest.json               # Full catalog of 365 preinstalled/system packages (511 total on device)
 ├── docs/
 │   ├── architecture/
 │   │   ├── hardware_specs.md           # Full Dimensity 1080 MT6877 & display/camera specs
@@ -49,8 +49,8 @@ redmi_note_12_pro_5g_ruby/
 │   │   └── hyperos_internals.md        # miui-services, miui-framework, and custom IPC
 │   └── security/
 │       └── root_and_hooks.md           # Zygisk Next, Vector, and deadlock case study
-├── packages/                           # 341 Dedicated per-package reverse-engineered folders
-│   ├── README.md                       # Master 341-package catalog & debloat analysis
+├── packages/                           # 365 Dedicated per-package reverse-engineered folders
+│   ├── README.md                       # Master 365-package catalog & debloat analysis
 │   ├── miui_core/                      # 94 packages: SecurityCenter, Joyose, PowerKeeper, etc.
 │   ├── hardware_vendor/                # 26 packages: MediaTek MT6877 EngineerMode, IMS, etc.
 │   ├── system_framework/               # 117 packages: SystemUI, Settings, Providers, Telecom

@@ -8,9 +8,9 @@ Google Mobile Services client/service supporting Healthdata integration on Andro
 
 - **Package Identifier**: `com.google.android.apps.healthdata`
 - **Application UID / AppID**: `10154`
-- **Installation Path**: `/data/app/~~a8sVC1mtpVB3WOsJkBu7ew==/com.google.android.apps.healthdata-bwvHz0BfvcN2bSwibp80Hw==`
+- **Installation Path**: `/data/app/~~_lBv4sT_yKRtEJqDP82qVQ==/com.google.android.apps.healthdata-zyiWCMtoB5zDxdoPX33SpA==/base.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `2026.07.09.00.release` (`268669`)
+- **Version String**: `2026.10.01.00.release` (`283955`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -89,9 +89,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - disabledComponents:
 - com.google.android.apps.healthdata.deeplink.ShowMigrationInfo
-- enabledComponents:
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
-- androidx.work.impl.background.systemjob.SystemJobService
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -104,15 +102,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.apps.healthdata
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.apps.healthdata
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.apps.healthdata
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.apps.healthdata
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~a8sVC1mtpVB3WOsJkBu7ew==/com.google.android.apps.healthdata-bwvHz0BfvcN2bSwibp80Hw== .` and decompile using `jadx -d out com.google.android.apps.healthdata.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~_lBv4sT_yKRtEJqDP82qVQ==/com.google.android.apps.healthdata-zyiWCMtoB5zDxdoPX33SpA==/base.apk .` and decompile using `jadx -d out com.google.android.apps.healthdata.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.apps.healthdata` or shared UID `10154`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s healthdata:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s healthdata:V`

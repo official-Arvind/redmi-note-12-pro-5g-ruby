@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Intelligence support services.
 
 - **Package Identifier**: `com.android.settings.intelligence`
-- **Application UID / AppID**: `10149`
+- **Application UID / AppID**: `10150`
 - **Installation Path**: `/product/priv-app/SettingsIntelligence/SettingsIntelligence.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -58,7 +58,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|GRANTED_BY_ROLE]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|GRANTED_BY_ROLE]
 - android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 ```
 
@@ -73,15 +73,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.settings.intelligence
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.settings.intelligence
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.settings.intelligence
+adb -s <DEVICE_SERIAL> shell pm enable com.android.settings.intelligence
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/SettingsIntelligence/SettingsIntelligence.apk .` and decompile using `jadx -d out com.android.settings.intelligence.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.settings.intelligence` or shared UID `10149`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s intelligence:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/priv-app/SettingsIntelligence/SettingsIntelligence.apk .` and decompile using `jadx -d out com.android.settings.intelligence.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.settings.intelligence` or shared UID `10150`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s intelligence:V`

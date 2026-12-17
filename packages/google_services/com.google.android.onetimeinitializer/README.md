@@ -7,7 +7,7 @@
 Google Mobile Services client/service supporting Onetimeinitializer integration on Android 14.
 
 - **Package Identifier**: `com.google.android.onetimeinitializer`
-- **Application UID / AppID**: `10133`
+- **Application UID / AppID**: `10132`
 - **Installation Path**: `/product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14-10347885` (`34`)
@@ -75,15 +75,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.onetimeinitializer
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.onetimeinitializer
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.onetimeinitializer
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.onetimeinitializer
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk .` and decompile using `jadx -d out com.google.android.onetimeinitializer.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.onetimeinitializer` or shared UID `10133`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s onetimeinitializer:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk .` and decompile using `jadx -d out com.google.android.onetimeinitializer.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.onetimeinitializer` or shared UID `10132`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s onetimeinitializer:V`

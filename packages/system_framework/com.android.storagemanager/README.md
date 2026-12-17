@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Storagemanager support services.
 
 - **Package Identifier**: `com.android.storagemanager`
-- **Application UID / AppID**: `10228`
+- **Application UID / AppID**: `10230`
 - **Installation Path**: `/system_ext/priv-app/StorageManager/StorageManager.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -60,7 +60,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 ```
@@ -76,15 +76,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.storagemanager
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.storagemanager
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.storagemanager
+adb -s <DEVICE_SERIAL> shell pm enable com.android.storagemanager
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/StorageManager/StorageManager.apk .` and decompile using `jadx -d out com.android.storagemanager.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.storagemanager` or shared UID `10228`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s storagemanager:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/StorageManager/StorageManager.apk .` and decompile using `jadx -d out com.android.storagemanager.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.storagemanager` or shared UID `10230`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s storagemanager:V`

@@ -8,9 +8,9 @@ Google Mobile Services client/service supporting Streaming integration on Androi
 
 - **Package Identifier**: `com.google.ambient.streaming`
 - **Application UID / AppID**: `10153`
-- **Installation Path**: `/data/app/~~gJ-gFORz0qf4FgZMWbgdyA==/com.google.ambient.streaming-igmZHJdDcSaGlqk3HcPX3A==`
+- **Installation Path**: `/data/app/~~Hjri80eVF2bcX6Pgfn5LIw==/com.google.ambient.streaming-uFe5uMN8UXmBoxMTqtinnw==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `1.0.1219.947788260` (`100122200`)
+- **Version String**: `1.0.1393.1036324617` (`100144660`)
 - **SDK Compatibility**: Min SDK `33` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -28,23 +28,29 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `2` | `Exported/Internal UI` |
+| **Activities** | `8` | `Exported/Internal UI` |
 | **Services** | `7` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `7` | `System Event Listeners` |
-| **Content Providers** | `1` | `IPC Data/Authority Endpoints` |
+| **Broadcast Receivers** | `16` | `System Event Listeners` |
+| **Content Providers** | `3` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
 - .appstreaming.core.StreamControlActivity
 - .core.CompanionDeviceSetupActivity
+- .multidevicesync.appcast.receiver.RemoteAppListActivity
+- .multidevicesync.appcast.receiver.launcher.AppCastTrampolineActivity
+- .multidevicesync.appcast.receiver.launcher.RemoteAppsLauncherActivity
+- .multidevicesync.debug.ui.DeviceLinkDebugActivity
+- .multidevicesync.devicelink.dtdi.DtdiIncomingConnectionWakeupActivity
+- .multidevicesync.notificationsync.NotificationSyncSettingsActivity
 ```
 
 ### Background & IPC Services
 ```
 - .api.ExoNearbySignalingService
-- .appstreaming.core.api.CastMirroringAppStreamingService
-- .appstreaming.notification.NotificationExtractionService
+- .appstreaming.cast.CastMirroringService
 - .appstreaming.services.ExoCompanionDeviceService
+- .multidevicesync.companion.CrossDeviceServicesCompanionDeviceService
 - .service.CdsNotificationListenerService
 - com.google.android.build.data.PropertiesServiceHolder
 - com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService
@@ -54,15 +60,26 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 ```
 - .appstreaming.core.IncantationReceiver
 - .appstreaming.core.StateRefreshReceiver
+- .multidevicesync.appcast.broadcast.AppCastInitializer
+- .multidevicesync.common.tidepool.InitializerBroadcastReceiver
+- .multidevicesync.debug.broadcast.DebugInitializer
+- .multidevicesync.devicelink.dtdi.broadcast.DeviceLinkBroadcastReceiver
+- .multidevicesync.notificationsync.broadcastreceivers.MirroredNotificationBodyClickReceiver
+- .multidevicesync.notificationsync.broadcastreceivers.NotificationSyncSetupActionReceiver
+- .multidevicesync.notificationsync.broadcastreceivers.OpenRemoteSettingsServiceReceiver
+- .multidevicesync.notificationsync.broadcastreceivers.RemoteNotificationActionBroadcastReceiver
+- .multidevicesync.quickaccess.broadcast.QuickAccessInitializer
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - androidx.work.impl.diagnostics.DiagnosticsReceiver
 - com.google.android.libraries.appdoctor.AppDoctorReceiver
 - com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver
-- com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+... and 1 more receivers.
 ```
 
 ### Content Providers
 ```
+- .multidevicesync.appcast.receiver.search.AppCastFileProvider
+- .multidevicesync.quickaccess.QuickAccessDocumentsProvider
 - androidx.startup.InitializationProvider
 ```
 
@@ -91,6 +108,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - android.permission.READ_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.BLUETOOTH_SCAN: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.ACCESS_MEDIA_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+... and 5 more runtime permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -103,15 +121,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.ambient.streaming
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.ambient.streaming
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.ambient.streaming
+adb -s <DEVICE_SERIAL> shell pm enable com.google.ambient.streaming
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~gJ-gFORz0qf4FgZMWbgdyA==/com.google.ambient.streaming-igmZHJdDcSaGlqk3HcPX3A== .` and decompile using `jadx -d out com.google.ambient.streaming.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~Hjri80eVF2bcX6Pgfn5LIw==/com.google.ambient.streaming-uFe5uMN8UXmBoxMTqtinnw==/base.apk .` and decompile using `jadx -d out com.google.ambient.streaming.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.ambient.streaming` or shared UID `10153`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s streaming:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s streaming:V`

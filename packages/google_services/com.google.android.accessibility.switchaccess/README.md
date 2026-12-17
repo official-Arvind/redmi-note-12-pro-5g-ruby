@@ -7,8 +7,8 @@
 Google Mobile Services client/service supporting Switchaccess integration on Android 14.
 
 - **Package Identifier**: `com.google.android.accessibility.switchaccess`
-- **Application UID / AppID**: `10200`
-- **Installation Path**: `/data/app/~~gAkMRY7WSI2P3n9g22DSaQ==/com.google.android.accessibility.switchaccess-DGuLscuyFdtGV5uYiAo-Fw==`
+- **Application UID / AppID**: `10199`
+- **Installation Path**: `/data/app/~~tdGK5j8OBDv9uxHNsGMT9A==/com.google.android.accessibility.switchaccess-kFdZBAEc5LIeXVJd4mflHg==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `1.17.0.892789133` (`827`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
@@ -86,15 +86,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.accessibility.switchaccess
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.accessibility.switchaccess
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.accessibility.switchaccess
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.accessibility.switchaccess
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~gAkMRY7WSI2P3n9g22DSaQ==/com.google.android.accessibility.switchaccess-DGuLscuyFdtGV5uYiAo-Fw== .` and decompile using `jadx -d out com.google.android.accessibility.switchaccess.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.accessibility.switchaccess` or shared UID `10200`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s switchaccess:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~tdGK5j8OBDv9uxHNsGMT9A==/com.google.android.accessibility.switchaccess-kFdZBAEc5LIeXVJd4mflHg==/base.apk .` and decompile using `jadx -d out com.google.android.accessibility.switchaccess.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.accessibility.switchaccess` or shared UID `10199`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s switchaccess:V`

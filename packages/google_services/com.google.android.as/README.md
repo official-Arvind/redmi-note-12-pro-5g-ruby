@@ -8,7 +8,7 @@ Google Mobile Services client/service supporting As integration on Android 14.
 
 - **Package Identifier**: `com.google.android.as`
 - **Application UID / AppID**: `10152`
-- **Installation Path**: `/data/app/~~jWnTzs6fTn7vrr1hBepETw==/com.google.android.as-_ZMDdd4-S-dym9fkQWTTzQ==`
+- **Installation Path**: `/data/app/~~-PdVV1qIG0qm-J0DTe_I2w==/com.google.android.as-Am2jLuUOt-z8Yr9pjFJZhA==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `U.42.playstore.oemminimal.718292094` (`10860952`)
 - **SDK Compatibility**: Min SDK `34` / Target SDK `34` (Android 14 / Upside Down Cake)
@@ -81,10 +81,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|GRANTED_BY_ROLE]
-- android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT|GRANTED_BY_ROLE]
-- android.permission.RECORD_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT|GRANTED_BY_ROLE]
-- android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ REVOKED_COMPAT|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT|GRANTED_BY_ROLE]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|GRANTED_BY_ROLE]
+- android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT]
+- android.permission.RECORD_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT]
+- android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - enabledComponents:
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - androidx.work.impl.background.systemjob.SystemJobService
@@ -100,15 +100,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.as
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.as
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.as
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.as
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~jWnTzs6fTn7vrr1hBepETw==/com.google.android.as-_ZMDdd4-S-dym9fkQWTTzQ== .` and decompile using `jadx -d out com.google.android.as.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~-PdVV1qIG0qm-J0DTe_I2w==/com.google.android.as-Am2jLuUOt-z8Yr9pjFJZhA==/base.apk .` and decompile using `jadx -d out com.google.android.as.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.as` or shared UID `10152`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s as:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s as:V`

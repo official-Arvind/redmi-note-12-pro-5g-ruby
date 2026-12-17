@@ -8,7 +8,7 @@ HyperOS internal subsystem component responsible for Finddevice functionality an
 
 - **Package Identifier**: `com.xiaomi.finddevice`
 - **Application UID / AppID**: `6110`
-- **Shared User Setting**: `SharedUserSetting{ee617ae android.uid.finddevice/6110}`
+- **Shared User Setting**: `SharedUserSetting{3fd3cc2 android.uid.finddevice/6110}`
 - **Installation Path**: `/system_ext/priv-app/FindDevice/FindDevice.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `20.0.1` (`2001`)
@@ -109,15 +109,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.xiaomi.finddevice
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.xiaomi.finddevice
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.xiaomi.finddevice
+adb -s <DEVICE_SERIAL> shell pm enable com.xiaomi.finddevice
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/FindDevice/FindDevice.apk .` and decompile using `jadx -d out com.xiaomi.finddevice.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/FindDevice/FindDevice.apk .` and decompile using `jadx -d out com.xiaomi.finddevice.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.finddevice` or shared UID `6110`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s finddevice:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s finddevice:V`

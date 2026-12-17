@@ -72,15 +72,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.hotwordenrollment.xgoogle
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.hotwordenrollment.xgoogle
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.hotwordenrollment.xgoogle
+adb -s <DEVICE_SERIAL> shell pm enable com.android.hotwordenrollment.xgoogle
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/HotwordEnrollmentXGoogleRISCV/HotwordEnrollmentXGoogleRISCV.apk .` and decompile using `jadx -d out com.android.hotwordenrollment.xgoogle.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/priv-app/HotwordEnrollmentXGoogleRISCV/HotwordEnrollmentXGoogleRISCV.apk .` and decompile using `jadx -d out com.android.hotwordenrollment.xgoogle.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.hotwordenrollment.xgoogle` or shared UID `10136`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s xgoogle:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s xgoogle:V`

@@ -1,17 +1,17 @@
 # `com.google.android.permissioncontroller`
 
-> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `37` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
+> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `35` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
 
 ## 1. Overview
 
 Updatable Android APEX mainline module providing modular Permissioncontroller runtime components.
 
 - **Package Identifier**: `com.google.android.permissioncontroller`
-- **Application UID / AppID**: `10254`
-- **Installation Path**: `/apex/com.android.permission/priv-app/GooglePermissionController@372733580/GooglePermissionController.apk`
+- **Application UID / AppID**: `10262`
+- **Installation Path**: `/apex/com.android.permission/priv-app/GooglePermissionController@351512100/GooglePermissionController.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `aml_372733580` (`372733580`)
-- **SDK Compatibility**: Min SDK `31` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `aml_per_351512100` (`351512100`)
+- **SDK Compatibility**: Min SDK `30` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -28,17 +28,13 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `24` | `Exported/Internal UI` |
-| **Services** | `5` | `Background AIDL/Binder Services` |
+| **Activities** | `17` | `Exported/Internal UI` |
+| **Services** | `4` | `Background AIDL/Binder Services` |
 | **Broadcast Receivers** | `16` | `System Event Listeners` |
 | **Content Providers** | `6` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
-- com.android.permissioncontroller.appinteraction.ui.AgentAccessActivity
-- com.android.permissioncontroller.appinteraction.ui.AgentListActivity
-- com.android.permissioncontroller.appinteraction.ui.RequestAccessActivity
-- com.android.permissioncontroller.appinteraction.ui.TargetAccessActivity
 - com.android.permissioncontroller.ecm.EnhancedConfirmationDialogActivity
 - com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
 - com.android.permissioncontroller.permission.ui.ManagePermissionsActivity
@@ -47,15 +43,18 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.android.permissioncontroller.permission.ui.ReviewAccessibilityServicesActivity
 - com.android.permissioncontroller.permission.ui.ReviewOngoingUsageActivity
 - com.android.permissioncontroller.permission.ui.ReviewPermissionsActivity
-- com.android.permissioncontroller.permission.ui.v37.RequestLocationButtonPermissionsActivity
 - com.android.permissioncontroller.role.ui.DefaultAppActivity
 - com.android.permissioncontroller.role.ui.DefaultAppListActivity
-... and 9 more activities.
+- com.android.permissioncontroller.role.ui.HomeSettingsActivity
+- com.android.permissioncontroller.role.ui.RequestRoleActivity
+- com.android.permissioncontroller.role.ui.RoleSearchTrampolineActivity
+- com.android.permissioncontroller.role.ui.SpecialAppAccessListActivity
+- com.android.permissioncontroller.role.ui.v35.ChangeDefaultCardEmulationActivity
+... and 2 more activities.
 ```
 
 ### Background & IPC Services
 ```
-- com.android.permissioncontroller.permission.service.DeviceStateAppFunctionService
 - com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl
 - com.android.permissioncontroller.permission.service.RuntimePermissionPresenterServiceLegacyImpl
 - com.android.permissioncontroller.permission.service.v33.SafetyCenterQsTileService
@@ -103,7 +102,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
 - disabledComponents:
 - com.android.permissioncontroller.role.ui.SpecialAppAccessListActivity
 - com.android.permissioncontroller.permission.service.v33.SafetyCenterQsTileService
@@ -120,15 +119,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.permissioncontroller
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.permissioncontroller
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.permissioncontroller
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.permissioncontroller
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.permission/priv-app/GooglePermissionController@372733580/GooglePermissionController.apk .` and decompile using `jadx -d out com.google.android.permissioncontroller.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.permissioncontroller` or shared UID `10254`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s permissioncontroller:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.permission/priv-app/GooglePermissionController@351512100/GooglePermissionController.apk .` and decompile using `jadx -d out com.google.android.permissioncontroller.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.permissioncontroller` or shared UID `10262`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s permissioncontroller:V`

@@ -1,6 +1,6 @@
 # `com.google.android.networkstack`
 
-> **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `37` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
+> **Category**: `google_services` | **Partition**: `system` | **Target SDK**: `35` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
 
 ## 1. Overview
 
@@ -8,16 +8,16 @@ Google Mobile Services client/service supporting Networkstack integration on And
 
 - **Package Identifier**: `com.google.android.networkstack`
 - **Application UID / AppID**: `1073`
-- **Shared User Setting**: `SharedUserSetting{5723137 android.uid.networkstack/1073}`
-- **Installation Path**: `/data/app/~~atMgdAiTHreA2A145hcWOQ==/com.google.android.networkstack-E8Gz64T8O3oEgEYzg72rlQ==`
+- **Shared User Setting**: `SharedUserSetting{54d2e1b android.uid.networkstack/1073}`
+- **Installation Path**: `/system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `17` (`372716000`)
-- **SDK Compatibility**: Min SDK `31` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `15` (`351510020`)
+- **SDK Compatibility**: Min SDK `30` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
 ```ini
-Flags: [ SYSTEM HAS_CODE PERSISTENT ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ALLOW_BACKUP ]
+Flags: [ SYSTEM HAS_CODE PERSISTENT ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
 PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE DEFAULT_TO_DEVICE_PROTECTED_STORAGE DIRECT_BOOT_AWARE PRIVILEGED PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
 ```
 
@@ -58,15 +58,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.networkstack
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.networkstack
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.networkstack
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.networkstack
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~atMgdAiTHreA2A145hcWOQ==/com.google.android.networkstack-E8Gz64T8O3oEgEYzg72rlQ== .` and decompile using `jadx -d out com.google.android.networkstack.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk .` and decompile using `jadx -d out com.google.android.networkstack.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.networkstack` or shared UID `1073`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s networkstack:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s networkstack:V`

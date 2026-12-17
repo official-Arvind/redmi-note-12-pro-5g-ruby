@@ -7,7 +7,7 @@
 Updatable Android APEX mainline module providing modular Osulogin runtime components.
 
 - **Package Identifier**: `com.android.hotspot2.osulogin`
-- **Application UID / AppID**: `10244`
+- **Application UID / AppID**: `10257`
 - **Installation Path**: `/apex/com.android.wifi/app/OsuLogin@UP1A.231005.007/OsuLogin.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -74,15 +74,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.hotspot2.osulogin
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.hotspot2.osulogin
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.hotspot2.osulogin
+adb -s <DEVICE_SERIAL> shell pm enable com.android.hotspot2.osulogin
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.wifi/app/OsuLogin@UP1A.231005.007/OsuLogin.apk .` and decompile using `jadx -d out com.android.hotspot2.osulogin.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.hotspot2.osulogin` or shared UID `10244`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s osulogin:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.wifi/app/OsuLogin@UP1A.231005.007/OsuLogin.apk .` and decompile using `jadx -d out com.android.hotspot2.osulogin.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.hotspot2.osulogin` or shared UID `10257`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s osulogin:V`

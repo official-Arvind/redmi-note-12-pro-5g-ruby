@@ -8,7 +8,7 @@ HyperOS internal subsystem component responsible for Accessibility functionality
 
 - **Package Identifier**: `com.miui.accessibility`
 - **Application UID / AppID**: `10140`
-- **Installation Path**: `/data/app/~~H4E4sCgXdDI3GL33zNf2UA==/com.miui.accessibility-Dp1K6dT71NxxFDnf2XjbFg==`
+- **Installation Path**: `/data/app/~~AuI5LCwFmBO7O9Dy4s_Ynw==/com.miui.accessibility-2N2uzMQRHQyVAGeirowQDw==/base.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `V0.5.1.GL` (`225031420`)
 - **SDK Compatibility**: Min SDK `28` / Target SDK `34` (Android 14 / Upside Down Cake)
@@ -82,15 +82,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.accessibility
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.accessibility
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.accessibility
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.accessibility
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~H4E4sCgXdDI3GL33zNf2UA==/com.miui.accessibility-Dp1K6dT71NxxFDnf2XjbFg== .` and decompile using `jadx -d out com.miui.accessibility.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~AuI5LCwFmBO7O9Dy4s_Ynw==/com.miui.accessibility-2N2uzMQRHQyVAGeirowQDw==/base.apk .` and decompile using `jadx -d out com.miui.accessibility.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.accessibility` or shared UID `10140`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s accessibility:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s accessibility:V`

@@ -144,7 +144,7 @@ The complete implementation has been published as an independent, open-source pr
 
 ## 6. Live Hardware Verification
 
-The module was installed and verified directly on the target device (`jv5ldujvww7tpfqo`):
+The module was installed and verified directly on the target device (`<DEVICE_SERIAL>`):
 1. **LSPosed / Vector Scope**: `com.ruby.camera4k60` bound to `com.android.camera`.
 2. **UI Verification**: Camera app launches $\rightarrow$ Video mode $\rightarrow$ Resolution drawer displays **4K** $\rightarrow$ Frame rate drawer displays **60 FPS**.
 3. **Capture Verification**: Recorded video stream confirmed at **3840×2160 @ 60.000 FPS** encoded via `c2.mtk.hevc.encoder`.

@@ -7,7 +7,7 @@
 HyperOS internal subsystem component responsible for Overlay functionality and Xiaomi cloud/system integration.
 
 - **Package Identifier**: `com.miui.wallpaper.overlay`
-- **Application UID / AppID**: `10043`
+- **Application UID / AppID**: `10042`
 - **Installation Path**: `/product/overlay/MiuiGlobalWallpaperOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.wallpaper.overlay
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.wallpaper.overlay
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.wallpaper.overlay
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.wallpaper.overlay
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/MiuiGlobalWallpaperOverlay.apk .` and decompile using `jadx -d out com.miui.wallpaper.overlay.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.wallpaper.overlay` or shared UID `10043`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s overlay:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/MiuiGlobalWallpaperOverlay.apk .` and decompile using `jadx -d out com.miui.wallpaper.overlay.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.wallpaper.overlay` or shared UID `10042`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s overlay:V`

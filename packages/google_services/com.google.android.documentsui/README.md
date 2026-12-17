@@ -1,22 +1,22 @@
 # `com.google.android.documentsui`
 
-> **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `37` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
+> **Category**: `google_services` | **Partition**: `system` | **Target SDK**: `35` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
 
 ## 1. Overview
 
 Google Mobile Services client/service supporting Documentsui integration on Android 14.
 
 - **Package Identifier**: `com.google.android.documentsui`
-- **Application UID / AppID**: `10096`
-- **Installation Path**: `/data/app/~~jmTbcn3m00xnauUV1GDTxQ==/com.google.android.documentsui-ucRt_dyu1SDhfX3CqBC3pQ==`
+- **Application UID / AppID**: `10094`
+- **Installation Path**: `/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `17` (`372733480`)
-- **SDK Compatibility**: Min SDK `31` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `15` (`351513080`)
+- **SDK Compatibility**: Min SDK `29` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
 ```ini
-Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ALLOW_BACKUP KILL_AFTER_RESTORE ]
+Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
 PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVILEGED PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
 ```
 
@@ -28,33 +28,31 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `7` | `Exported/Internal UI` |
+| **Activities** | `5` | `Exported/Internal UI` |
 | **Services** | `0` | `None` |
-| **Broadcast Receivers** | `5` | `System Event Listeners` |
-| **Content Providers** | `3` | `IPC Data/Authority Endpoints` |
+| **Broadcast Receivers** | `4` | `System Event Listeners` |
+| **Content Providers** | `4` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
 - com.android.documentsui.LauncherActivity
 - com.android.documentsui.ScopedAccessActivity
 - com.android.documentsui.ViewDownloadsActivity
-- com.android.documentsui.ViewTrashActivity
 - com.android.documentsui.files.FilesActivity
 - com.android.documentsui.picker.PickActivity
-- com.android.documentsui.picker.TrampolineActivity
 ```
 
 ### Broadcast Receivers
 ```
 - androidx.profileinstaller.ProfileInstallReceiver
 - com.android.documentsui.PackageReceiver
-- com.android.documentsui.PackageReplacedReceiver
 - com.android.documentsui.PreBootReceiver
 - com.android.documentsui.roots.BootReceiver
 ```
 
 ### Content Providers
 ```
+- androidx.startup.InitializationProvider
 - com.android.documentsui.archives.ArchivesProvider
 - com.android.documentsui.picker.LastAccessedProvider
 - com.android.documentsui.picker.PickCountRecordProvider
@@ -70,7 +68,9 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|GRANTED_BY_ROLE]
+- disabledComponents:
+- com.android.documentsui.LauncherActivity
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -83,15 +83,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.documentsui
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.documentsui
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.documentsui
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.documentsui
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~jmTbcn3m00xnauUV1GDTxQ==/com.google.android.documentsui-ucRt_dyu1SDhfX3CqBC3pQ== .` and decompile using `jadx -d out com.google.android.documentsui.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.documentsui` or shared UID `10096`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s documentsui:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk .` and decompile using `jadx -d out com.google.android.documentsui.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.documentsui` or shared UID `10094`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s documentsui:V`

@@ -8,10 +8,10 @@ Google Play Services core framework providing Google account sync, Firebase push
 
 - **Package Identifier**: `com.google.android.gms`
 - **Application UID / AppID**: `10144`
-- **Shared User Setting**: `SharedUserSetting{e038bb3 com.google.uid.shared/10144}`
-- **Installation Path**: `/data/app/~~t4OvKXhibR4lmd19jY-0Ig==/com.google.android.gms-MH0G4I7_kDSUhwxfc659_Q==`
+- **Shared User Setting**: `SharedUserSetting{8949b67 com.google.uid.shared/10144}`
+- **Installation Path**: `/data/app/~~pW5xWf_AOjXe_LFOPdoavQ==/com.google.android.gms--ggvAy1R9roRFzr0X1l3DA==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `26.34.33 (190400-975859951)` (`263433029`)
+- **Version String**: `26.49.65 (190400-1044527986)` (`264965029`)
 - **SDK Compatibility**: Min SDK `31` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -24,16 +24,16 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Privileged Status**: `Yes (System Priv-App)`
 - **System Flag**: `Yes`
 - **Direct Boot Aware**: `Yes (Runs before User 0 decrypts credential-encrypted storage)`
-- **Declared Queries (Android 11+ Package Visibility)**: `com.android.vending, com.google.android.apps.adm, com.google.android.apps.maps, com.google.android.gms.tflite_dynamite, com.google.commerce.tapandpay.dev, com.google.android.apps.walletnfcrel, com.google.android.apps.docs, com.google.android.safetycore...`
+- **Declared Queries (Android 11+ Package Visibility)**: `com.android.vending, com.google.android.apps.adm, com.google.android.apps.safetyhub, com.google.android.apps.maps, com.google.android.gms.tflite_dynamite, com.google.commerce.tapandpay.dev, com.google.android.apps.walletnfcrel, com.google.android.apps.nbu.paisa.user...`
 
 ## 3. Declared Components Breakdown
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `434` | `Exported/Internal UI` |
+| **Activities** | `444` | `Exported/Internal UI` |
 | **Services** | `280` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `57` | `System Event Listeners` |
-| **Content Providers** | `49` | `IPC Data/Authority Endpoints` |
+| **Broadcast Receivers** | `58` | `System Event Listeners` |
+| **Content Providers** | `48` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -52,7 +52,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - .adsidentity.enrollment.ux.containers.AdServicesEnrollmentActivity
 - .adsidentity.settings.AdsIdentityIaSettingsActivity
 - .adsidentity.settings.AdsIdentitySettingsActivity
-... and 419 more activities.
+... and 429 more activities.
 ```
 
 ### Background & IPC Services
@@ -66,21 +66,20 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - .ads.jams.NegotiationService
 - .ads.measurement.GmpConversionTrackingBrokerService
 - .ads.social.GcmSchedulerWakeupService
-- .analytics.AnalyticsTaskService
-- .analytics.service.AnalyticsService
 - .appinvite.service.AppInviteService
 - .appset.service.AppSetIdProviderService
-- .appstate.service.AppStateAndroidService
-- .appstate.service.AppStateIntentService
+- .audit.upload.AuditGcmTaskService
+- .auth.account.authenticator.GoogleAccountAuthenticatorService
+- .auth.account.authenticator.WorkAccountAuthenticatorService
+- .auth.account.be.accountstate.GcmTaskService
 ... and 265 more services.
 ```
 
 ### Broadcast Receivers
 ```
 - .ads.config.FlagsReceiver
-- .analytics.AnalyticsReceiver
 - .app.receiver.GetRestrictionsReceiver
-- .auth.account.accounttransfer.AccountTransferReceiver
+- .auth.aang.impl.frp.FrpExternalReceiver
 - .auth.account.authenticator.WorkAccountAuthenticatorInitializerReceiver
 - .auth.account.be.accountstate.LoginAccountsChangedWakefulBroadcastReceiver
 - .auth.account.data.WorkAccountStoreReceiver
@@ -92,7 +91,8 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - .backup.GmsBackupStatusChangeReceiver
 - .checkin.CheckinServiceImposeReceiver
 - .checkin.CheckinServiceSecretCodeReceiver
-... and 42 more receivers.
+- .checkin.CheckinServiceTriggerReceiver
+... and 43 more receivers.
 ```
 
 ### Content Providers
@@ -134,7 +134,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - .people.service.PeopleContentProvider
 - .people.service.galprovider.PeopleGalProvider
 - .phenotype.provider.ConfigurationProvider
-- .reminders.provider.RemindersProvider
 - .security.provider.SecurityProvider
 - .subscribedfeeds.GmsSubscribedFeedsProvider
 - .thunderbird.config.EmergencyConfigContentProvider
@@ -174,11 +173,11 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | `com.google.android.gms.trustagent.framework.model.DATA_ACCESS` | `signature` |
 | `com.google.android.gms.trustagent.framework.model.DATA_CHANGE_NOTIFICATION` | `signature` |
 | `com.google.android.gms.fraudprotect.permission.CALL_VALIDATION_SERVICE` | `signature` |
-| *... and 75 more* | *...* |
+| *... and 72 more* | *...* |
 
 ## 5. Shared Libraries & Native Linkage
 
-- **Optional Shared Libraries**: `org.apache.http.legacy`, `android.ext.adservices`, `org.carconnectivity.android.digitalkey.rangingintent`, `org.carconnectivity.android.digitalkey.secureelement`, `org.carconnectivity.android.digitalkey.timesync`, `com.android.location.provider`, `com.android.media.remotedisplay`, `samsung.uwb`, `wear-sdk`, `androidx.window.extensions`, `androidx.window.sidecar`, `com.google.android.wearable`, `android.ext.adservices`
+- **Optional Shared Libraries**: `org.apache.http.legacy`, `android.ext.adservices`, `org.carconnectivity.android.digitalkey.rangingintent`, `org.carconnectivity.android.digitalkey.secureelement`, `org.carconnectivity.android.digitalkey.timesync`, `com.android.location.provider`, `com.android.media.remotedisplay`, `samsung.uwb`, `intelligent_camera_manager`, `wear-sdk`, `androidx.window.extensions`, `androidx.window.sidecar`, `com.google.android.wearable`, `android.ext.adservices`
 - **Library File Dependencies**: `/system/framework/org.apache.http.legacy.jar`, `/system/framework/com.android.location.provider.jar`, `/system/framework/com.android.media.remotedisplay.jar`
 
 ## 6. Debloat & Modding Assessment
@@ -187,15 +186,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google Mobile Services framework. Removing breaks Play Store and push notifications.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.gms
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.gms
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.gms
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.gms
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~t4OvKXhibR4lmd19jY-0Ig==/com.google.android.gms-MH0G4I7_kDSUhwxfc659_Q== .` and decompile using `jadx -d out com.google.android.gms.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~pW5xWf_AOjXe_LFOPdoavQ==/com.google.android.gms--ggvAy1R9roRFzr0X1l3DA==/base.apk .` and decompile using `jadx -d out com.google.android.gms.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.gms` or shared UID `10144`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s gms:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s gms:V`

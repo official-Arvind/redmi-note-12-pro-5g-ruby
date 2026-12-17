@@ -8,10 +8,10 @@ Google Mobile Services client/service supporting Maps integration on Android 14.
 
 - **Package Identifier**: `com.google.android.apps.maps`
 - **Application UID / AppID**: `10197`
-- **Installation Path**: `/data/app/~~WaSwFJodnJlpz_e9_AcEHw==/com.google.android.apps.maps-c2UC3lOn8XStx6N0oI5LwQ==`
+- **Installation Path**: `/data/app/~~FM4nfA8KM65gEJrihmSzjA==/com.google.android.apps.maps-xBO7WYn9FQBLcBAUzreYBw==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `26.34.04.965633971` (`1068739428`)
-- **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `26.44.06.1006895251` (`1068856906`)
+- **SDK Compatibility**: Min SDK `29` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -31,11 +31,12 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | :--- | :--- | :--- |
 | **Activities** | `16` | `Exported/Internal UI` |
 | **Services** | `20` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `43` | `System Event Listeners` |
+| **Broadcast Receivers** | `41` | `System Event Listeners` |
 | **Content Providers** | `10` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
+- .UgcTabActivity
 - androidx.media3.session.BluetoothValidationActivity
 - com.google.android.apps.gmm.ar.glasses.GlassesMapsActivity
 - com.google.android.apps.gmm.car.firstrun.GmmProjectedFirstRunActivity
@@ -50,7 +51,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.google.android.maps.MapsPreviewActivity
 - com.google.android.maps.PlacesActivity
 - com.google.android.maps.driveabout.app.DestinationActivity
-- com.google.android.maps.driveabout.app.NavigationActivity
 ... and 1 more activities.
 ```
 
@@ -60,9 +60,9 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.google.android.apps.gmm.car.GmmCarProjectionService
 - com.google.android.apps.gmm.car.LimitedGmmCarProjectionService
 - com.google.android.apps.gmm.car.WidescreenWidgetLimitedGmmCarProjectionService
-- com.google.android.apps.gmm.car.androidauto.CarNavigationProviderService
 - com.google.android.apps.gmm.car.assistant.service.AssistantEndpointService
 - com.google.android.apps.gmm.car.projected.auxiliarymap.GmmCarAuxiliaryProjectionService
+- com.google.android.apps.gmm.car.projected.service.CarNavigationProviderService
 - com.google.android.apps.gmm.cloudmessage.receiver.FcmService
 - com.google.android.apps.gmm.location.federatedlocation.FederatedLocationResultHandlingService
 - com.google.android.apps.gmm.location.federatedlocation.MoonlanderExampleStoreService
@@ -91,7 +91,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.google.android.apps.gmm.locationsharing.reporting.LsrBroadcastReceiver
 - com.google.android.apps.gmm.locationsharing.reporting.RestartDetectionBroadcastReceiver
 - com.google.android.apps.gmm.locationsharing.usr.LocationAvailabilityChecker$LocationProvidersChangedBroadcastReceiver
-... and 28 more receivers.
+... and 26 more receivers.
 ```
 
 ### Content Providers
@@ -120,22 +120,22 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|524288]
 - com.google.android.gms.permission.CAR_SPEED: granted=true, flags=[ USER_SET]
-- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.ACTIVITY_RECOGNITION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.ACCESS_BACKGROUND_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-... and 12 more runtime permissions.
+... and 9 more runtime permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -149,15 +149,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.apps.maps
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.apps.maps
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.apps.maps
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.apps.maps
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~WaSwFJodnJlpz_e9_AcEHw==/com.google.android.apps.maps-c2UC3lOn8XStx6N0oI5LwQ== .` and decompile using `jadx -d out com.google.android.apps.maps.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~FM4nfA8KM65gEJrihmSzjA==/com.google.android.apps.maps-xBO7WYn9FQBLcBAUzreYBw==/base.apk .` and decompile using `jadx -d out com.google.android.apps.maps.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.apps.maps` or shared UID `10197`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s maps:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s maps:V`

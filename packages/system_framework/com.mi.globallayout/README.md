@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Globallayout support services.
 
 - **Package Identifier**: `com.mi.globallayout`
-- **Application UID / AppID**: `10180`
+- **Application UID / AppID**: `10181`
 - **Installation Path**: `/product/app/MIUIGlobalLayout/MIUIGlobalLayout.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `3.1.0.60` (`3010060`)
@@ -73,15 +73,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mi.globallayout
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mi.globallayout
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mi.globallayout
+adb -s <DEVICE_SERIAL> shell pm enable com.mi.globallayout
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/MIUIGlobalLayout/MIUIGlobalLayout.apk .` and decompile using `jadx -d out com.mi.globallayout.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mi.globallayout` or shared UID `10180`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s globallayout:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/MIUIGlobalLayout/MIUIGlobalLayout.apk .` and decompile using `jadx -d out com.mi.globallayout.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mi.globallayout` or shared UID `10181`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s globallayout:V`

@@ -1,6 +1,6 @@
 import os
 
-repo_dir = r"C:\Users\Arvind\.gemini\antigravity\scratch\redmi_note_12_pro_5g_ruby"
+repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pkg_dir = os.path.join(repo_dir, "packages")
 
 packages_data = [

@@ -8,9 +8,9 @@ Google Mobile Services client/service supporting Wellbeing integration on Androi
 
 - **Package Identifier**: `com.google.android.apps.wellbeing`
 - **Application UID / AppID**: `10155`
-- **Installation Path**: `/data/app/~~Dk8V7kB0czv9uTVXFwtrvw==/com.google.android.apps.wellbeing-32wmIpXu4s6xpBn4nAzHgA==`
+- **Installation Path**: `/data/app/~~qhTM-6cg8I3YRB_u4cIQHQ==/com.google.android.apps.wellbeing-jmtQrZ5zxoHy9ddGobe9vA==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `1.46.949667801 (865347)` (`865347`)
+- **Version String**: `1.51.1038751742 (899817)` (`899817`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -30,8 +30,8 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
 | **Activities** | `37` | `Exported/Internal UI` |
-| **Services** | `8` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `67` | `System Event Listeners` |
+| **Services** | `7` | `Background AIDL/Binder Services` |
+| **Broadcast Receivers** | `71` | `System Event Listeners` |
 | **Content Providers** | `4` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
@@ -56,12 +56,11 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Background & IPC Services
 ```
+- .appfunctions.WellbeingAppFunctionService
 - .azr.impl.AzrConditionProviderService
 - .focusmode.quicksettings.FocusModeTileService
 - .screen.ui.GrayscaleTileService
 - .web.wellbeing.impl.WellbeingService
-- androidx.appfunctions.ExtensionAppFunctionService
-- androidx.appfunctions.PlatformAppFunctionService
 - com.google.android.build.data.PropertiesServiceHolder
 - com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService
 ```
@@ -81,9 +80,9 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - .appindexing.impl.WellbeingAppIndexingUpdateReceiver_Receiver
 - .autodnd.discovery.AutoDndDiscoveryNotificationDismissedReceiver_Receiver
 - .autodnd.impl.AutoDndFenceBroadcastReceiver_Receiver
+- .autodnd.impl.AutoDndModuleTriggerReceiver_Receiver
 - .bedtime.manager.SyncBedtimeBroadcastReceiver_Receiver
-- .common.notification.channelstate.NotificationChannelStateChangeReceiver_Receiver
-... and 52 more receivers.
+... and 56 more receivers.
 ```
 
 ### Content Providers
@@ -104,7 +103,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|GRANTED_BY_ROLE]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|GRANTED_BY_ROLE]
 - android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
@@ -114,12 +113,12 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - disabledComponents:
 - com.google.android.apps.wellbeing.speedbumps.confirmapplaunch.ConfirmAppLaunchSpeedbumpsDeepLink
 - com.google.android.apps.wellbeing.powerstate.impl.PowerStateNestDockSignalsReceiver_Receiver
-- com.google.android.apps.wellbeing.settings.LauncherActivity
-- com.google.android.apps.wellbeing.settings.MultiPaneLauncherActivity
 - com.google.android.apps.wellbeing.autodnd.ui.AutoDndGesturesSettingsActivity
 - enabledComponents:
 - com.google.android.apps.wellbeing.sleepinsights.ui.SleepInsightsDailyViewGatewayActivity
-... and 7 more runtime permissions.
+- com.google.android.apps.wellbeing.focusmode.ui.FocusModeSettingsActivity
+- com.google.android.apps.wellbeing.winddown.ui.WindDownDarkThemeSettings
+... and 5 more runtime permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -132,15 +131,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.apps.wellbeing
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.apps.wellbeing
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.apps.wellbeing
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.apps.wellbeing
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~Dk8V7kB0czv9uTVXFwtrvw==/com.google.android.apps.wellbeing-32wmIpXu4s6xpBn4nAzHgA== .` and decompile using `jadx -d out com.google.android.apps.wellbeing.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~qhTM-6cg8I3YRB_u4cIQHQ==/com.google.android.apps.wellbeing-jmtQrZ5zxoHy9ddGobe9vA==/base.apk .` and decompile using `jadx -d out com.google.android.apps.wellbeing.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.apps.wellbeing` or shared UID `10155`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s wellbeing:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s wellbeing:V`

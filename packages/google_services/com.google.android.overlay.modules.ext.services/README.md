@@ -7,7 +7,7 @@
 Google Mobile Services client/service supporting Services integration on Android 14.
 
 - **Package Identifier**: `com.google.android.overlay.modules.ext.services`
-- **Application UID / AppID**: `10026`
+- **Application UID / AppID**: `10029`
 - **Installation Path**: `/product/overlay/GoogleExtServicesConfigOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.overlay.modules.ext.services
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.overlay.modules.ext.services
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.overlay.modules.ext.services
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.overlay.modules.ext.services
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/GoogleExtServicesConfigOverlay.apk .` and decompile using `jadx -d out com.google.android.overlay.modules.ext.services.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.overlay.modules.ext.services` or shared UID `10026`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s services:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/GoogleExtServicesConfigOverlay.apk .` and decompile using `jadx -d out com.google.android.overlay.modules.ext.services.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.overlay.modules.ext.services` or shared UID `10029`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s services:V`

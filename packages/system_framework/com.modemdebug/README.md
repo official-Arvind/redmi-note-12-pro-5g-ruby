@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Modemdebug support service
 
 - **Package Identifier**: `com.modemdebug`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/system/app/XiaomiModemDebugService/XiaomiModemDebugService.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `3.0` (`3`)
@@ -51,15 +51,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.modemdebug
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.modemdebug
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.modemdebug
+adb -s <DEVICE_SERIAL> shell pm enable com.modemdebug
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/app/XiaomiModemDebugService/XiaomiModemDebugService.apk .` and decompile using `jadx -d out com.modemdebug.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/app/XiaomiModemDebugService/XiaomiModemDebugService.apk .` and decompile using `jadx -d out com.modemdebug.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.modemdebug` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s modemdebug:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s modemdebug:V`

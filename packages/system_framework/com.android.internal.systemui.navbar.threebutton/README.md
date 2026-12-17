@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.internal.systemui.navbar.threebutton
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.internal.systemui.navbar.threebutton
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.internal.systemui.navbar.threebutton
+adb -s <DEVICE_SERIAL> shell pm enable com.android.internal.systemui.navbar.threebutton
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk .` and decompile using `jadx -d out com.android.internal.systemui.navbar.threebutton.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk .` and decompile using `jadx -d out com.android.internal.systemui.navbar.threebutton.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.internal.systemui.navbar.threebutton` or shared UID `10055`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s threebutton:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s threebutton:V`

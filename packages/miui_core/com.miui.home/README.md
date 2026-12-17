@@ -1,6 +1,6 @@
 # `com.miui.home`
 
-> **Category**: `miui_core` | **Partition**: `data` | **Target SDK**: `34` | **Debloat Rating**: `RISKY_ADVANCED_ONLY`
+> **Category**: `miui_core` | **Partition**: `product` | **Target SDK**: `34` | **Debloat Rating**: `RISKY_ADVANCED_ONLY`
 
 ## 1. Overview
 
@@ -8,15 +8,15 @@ Stock HyperOS system launcher, desktop grid manager, gesture navigation controll
 
 - **Package Identifier**: `com.miui.home`
 - **Application UID / AppID**: `10147`
-- **Installation Path**: `/data/app/~~qEq5_XQpSdwuNEC4HZPJrg==/com.miui.home-zxatsHACcscKBgwwpAt6TA==`
+- **Installation Path**: `/product/priv-app/MiuiHome/MiuiHome.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `RELEASE-5.39.40.11580-08071937` (`539411580`)
+- **Version String**: `RELEASE-5.39.31.10408-01142159` (`539320408`)
 - **SDK Compatibility**: Min SDK `33` / Target SDK `34` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
 ```ini
-Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ALLOW_BACKUP KILL_AFTER_RESTORE LARGE_HEAP ]
+Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE LARGE_HEAP ]
 PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE DIRECT_BOOT_AWARE PARTIALLY_DIRECT_BOOT_AWARE PRIVILEGED PRODUCT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
 ```
 
@@ -108,18 +108,17 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | `com.android.launcher.permission.WRITE_SETTINGS` | `signature|privileged` |
 | `com.miui.home.launcher.permission.LOADING_STATUS` | `normal` |
 | `com.miui.home.launcher.permission.REMOVE_WIDGET` | `signature` |
-| `com.miui.miwallpaper.permission.BROADCAST` | `signature` |
 
 ### Granted Runtime Permissions
 ```
 - android.permission.READ_CALENDAR: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
-- android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
+- android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.CALL_PHONE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.WRITE_CALENDAR: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
-- android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.READ_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 ```
 
@@ -134,15 +133,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: HyperOS core process. Disabling may cause UI freezes, performance throttling bugs, or security permission dialog failures.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.home
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.home
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.home
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.home
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~qEq5_XQpSdwuNEC4HZPJrg==/com.miui.home-zxatsHACcscKBgwwpAt6TA== .` and decompile using `jadx -d out com.miui.home.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/priv-app/MiuiHome/MiuiHome.apk .` and decompile using `jadx -d out com.miui.home.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.home` or shared UID `10147`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s home:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s home:V`

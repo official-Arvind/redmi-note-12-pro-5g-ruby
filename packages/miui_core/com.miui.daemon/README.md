@@ -8,7 +8,7 @@ HyperOS internal subsystem component responsible for Daemon functionality and Xi
 
 - **Package Identifier**: `com.miui.daemon`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/system_ext/app/MiuiDaemon/MiuiDaemon.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `2.1` (`31`)
@@ -70,15 +70,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.daemon
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.daemon
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.daemon
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.daemon
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/app/MiuiDaemon/MiuiDaemon.apk .` and decompile using `jadx -d out com.miui.daemon.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/app/MiuiDaemon/MiuiDaemon.apk .` and decompile using `jadx -d out com.miui.daemon.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.daemon` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s daemon:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s daemon:V`

@@ -67,15 +67,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.feedback
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.feedback
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.feedback
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.feedback
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk .` and decompile using `jadx -d out com.google.android.feedback.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk .` and decompile using `jadx -d out com.google.android.feedback.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.feedback` or shared UID `10222`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s feedback:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s feedback:V`

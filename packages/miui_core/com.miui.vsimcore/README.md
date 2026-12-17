@@ -8,7 +8,7 @@ HyperOS internal subsystem component responsible for Vsimcore functionality and 
 
 - **Package Identifier**: `com.miui.vsimcore`
 - **Application UID / AppID**: `1001`
-- **Shared User Setting**: `SharedUserSetting{4c057c2 android.uid.phone/1001}`
+- **Shared User Setting**: `SharedUserSetting{7a094f6 android.uid.phone/1001}`
 - **Installation Path**: `/system_ext/app/VsimCore/VsimCore.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `1.1.0` (`110`)
@@ -73,15 +73,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.vsimcore
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.vsimcore
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.vsimcore
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.vsimcore
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/app/VsimCore/VsimCore.apk .` and decompile using `jadx -d out com.miui.vsimcore.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/app/VsimCore/VsimCore.apk .` and decompile using `jadx -d out com.miui.vsimcore.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.vsimcore` or shared UID `1001`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s vsimcore:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s vsimcore:V`

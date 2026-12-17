@@ -8,10 +8,10 @@ Google Mobile Services client/service supporting Gearhead integration on Android
 
 - **Package Identifier**: `com.google.android.projection.gearhead`
 - **Application UID / AppID**: `10130`
-- **Shared User Setting**: `SharedUserSetting{30eb40c com.google.android.projection.gearhead/10130}`
-- **Installation Path**: `/data/app/~~uxCwRBkpQWtwS0edH0KE5Q==/com.google.android.projection.gearhead-sZ1qhGHZepjO7F41Epj_xw==`
+- **Shared User Setting**: `SharedUserSetting{f34a612 com.google.android.projection.gearhead/10130}`
+- **Installation Path**: `/data/app/~~Fe-VxV8Wfrppv5-RrvqRmg==/com.google.android.projection.gearhead-AoM6YKulGlDauhobrKWITg==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `17.3.662854-release` (`173662854`)
+- **Version String**: `18.1.664444-release` (`181664444`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -30,9 +30,9 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `12` | `Exported/Internal UI` |
-| **Services** | `52` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `26` | `System Event Listeners` |
+| **Activities** | `13` | `Exported/Internal UI` |
+| **Services** | `55` | `Background AIDL/Binder Services` |
+| **Broadcast Receivers** | `27` | `System Event Listeners` |
 | **Content Providers** | `11` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
@@ -40,6 +40,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .companion.RequestManifestPermissionsActivity
 - .companion.settings.DefaultSettingsActivity
 - .frx.SetupActivity
+- com.android.settingslib.service.CatalystLaunchpadActivity
 - com.google.android.apps.auto.carservice.gmscorecompat.FirstActivityImpl
 - com.google.android.apps.auto.components.bugreport.BugreportHandlerActivity
 - com.google.android.apps.auto.components.frx.phonescreen.WirelessPreflightActivity
@@ -56,6 +57,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .apphost.TemplateAuxiliaryDisplayService
 - .apphost.TemplateClusterService
 - .apphost.TemplateFullScreenImmersiveService
+- .apphost.TemplateImmersiveService
 - .apphost.TemplateNavigationService
 - .apphost.TemplatePartialImmersiveService
 - .apphost.TemplateService
@@ -67,8 +69,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .setup.SetupService
 - .system.GhLifecycleService
 - .system.ProjectionTrampolineFallbackService
-- .system.ProjectionTrampolineInitialService
-... and 37 more services.
+... and 40 more services.
 ```
 
 ### Broadcast Receivers
@@ -82,21 +83,21 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - com.google.android.apps.auto.carservice.gmscorecompat.CarUsbReceiverTPlus
 - com.google.android.apps.auto.carservice.gmscorecompat.ComponentInitReceiver
 - com.google.android.apps.auto.carservice.service.impl.GearheadCarServiceCallbacks$CarModeBroadcastReceiver
+- com.google.android.apps.auto.components.bugreport.BugreportProjectionNotificationReceiver
 - com.google.android.apps.auto.components.bugreport.BugreporterReceiver
 - com.google.android.apps.auto.components.config.phenotype.receiver.FlagUpdaterReceiver
 - com.google.android.apps.auto.components.connectivity.impl.ConnectivityEventHandlerImpl$ConnectivityEventBroadcastReceiver
 - com.google.android.apps.auto.components.connectivity.impl.ConnectivityEventHandlerImpl$ConnectivityEventBroadcastReceiverNonExported
 - com.google.android.apps.auto.components.connectivity.reset.ConnectionResetReceiver
-- com.google.android.apps.auto.components.connectivity.usbtrigger.CarUsbTriggerReceiver
-... and 11 more receivers.
+... and 12 more receivers.
 ```
 
 ### Content Providers
 ```
 - .companion.devsettings.DeveloperSettingsFileProvider
 - .companion.settings.SettingsSearchProvider
+- .startup.GearheadInitializationProvider
 - androidx.lifecycle.ProcessLifecycleOwnerInitializer
-- androidx.startup.InitializationProvider
 - com.google.android.apps.auto.components.bugreport.BugreportFileProvider
 - com.google.android.apps.auto.components.config.preferences.contentprovider.SharedPreferencesProvider
 - com.google.android.apps.auto.components.coolwalk.provider.CoolwalkColorsProvider
@@ -128,15 +129,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.projection.gearhead
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.projection.gearhead
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.projection.gearhead
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.projection.gearhead
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~uxCwRBkpQWtwS0edH0KE5Q==/com.google.android.projection.gearhead-sZ1qhGHZepjO7F41Epj_xw== .` and decompile using `jadx -d out com.google.android.projection.gearhead.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~Fe-VxV8Wfrppv5-RrvqRmg==/com.google.android.projection.gearhead-AoM6YKulGlDauhobrKWITg==/base.apk .` and decompile using `jadx -d out com.google.android.projection.gearhead.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.projection.gearhead` or shared UID `10130`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s gearhead:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s gearhead:V`

@@ -1,4 +1,7 @@
-﻿processor	: 0
+=== UNAME ===
+Linux localhost 4.19.191-g52c8d4a17c63 #1 SMP PREEMPT Fri Oct 16 07:17:24 UTC 2026 aarch64 Android
+=== CPUINFO ===
+processor	: 0
 BogoMIPS	: 26.00
 Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
 CPU implementer	: 0x41
@@ -72,8 +75,136 @@ CPU revision	: 0
 
 Hardware	: MT6877V/TTZA
 Hardware	: MT6877V/TTZA
---- Frequency policy ---
-total 0
-drwxr-xr-x 3 root root 0 2026-09-07 14:01 policy0
-drwxr-xr-x 3 root root 0 2026-09-07 14:01 policy6
-drwxr-xr-x 2 root root 0 2026-09-07 14:01 schedutil
+=== CPU FREQS ===
+--- /sys/devices/system/cpu/cpu0/cpufreq ---
+scaling_driver: mt-cpufreq
+scaling_governor: schedutil
+scaling_available_governors: ondemand userspace powersave performance schedutil 
+scaling_min_freq: 500000
+scaling_max_freq: 2000000
+cpuinfo_min_freq: 500000
+cpuinfo_max_freq: 2000000
+scaling_available_frequencies: 2000000 1903000 1800000 1703000 1600000 1503000 1407000 1310000 1260000 1150000 1053000 980000 900000 740000 650000 500000 
+--- /sys/devices/system/cpu/cpu1/cpufreq ---
+scaling_driver: mt-cpufreq
+scaling_governor: schedutil
+scaling_available_governors: ondemand userspace powersave performance schedutil 
+scaling_min_freq: 500000
+scaling_max_freq: 2000000
+cpuinfo_min_freq: 500000
+cpuinfo_max_freq: 2000000
+scaling_available_frequencies: 2000000 1903000 1800000 1703000 1600000 1503000 1407000 1310000 1260000 1150000 1053000 980000 900000 740000 650000 500000 
+--- /sys/devices/system/cpu/cpu2/cpufreq ---
+scaling_driver: mt-cpufreq
+scaling_governor: schedutil
+scaling_available_governors: ondemand userspace powersave performance schedutil 
+scaling_min_freq: 500000
+scaling_max_freq: 2000000
+cpuinfo_min_freq: 500000
+cpuinfo_max_freq: 2000000
+scaling_available_frequencies: 2000000 1903000 1800000 1703000 1600000 1503000 1407000 1310000 1260000 1150000 1053000 980000 900000 740000 650000 500000 
+--- /sys/devices/system/cpu/cpu3/cpufreq ---
+scaling_driver: mt-cpufreq
+scaling_governor: schedutil
+scaling_available_governors: ondemand userspace powersave performance schedutil 
+scaling_min_freq: 500000
+scaling_max_freq: 2000000
+cpuinfo_min_freq: 500000
+cpuinfo_max_freq: 2000000
+scaling_available_frequencies: 2000000 1903000 1800000 1703000 1600000 1503000 1407000 1310000 1260000 1150000 1053000 980000 900000 740000 650000 500000 
+--- /sys/devices/system/cpu/cpu4/cpufreq ---
+scaling_driver: mt-cpufreq
+scaling_governor: schedutil
+scaling_available_governors: ondemand userspace powersave performance schedutil 
+scaling_min_freq: 500000
+scaling_max_freq: 2000000
+cpuinfo_min_freq: 500000
+cpuinfo_max_freq: 2000000
+scaling_available_frequencies: 2000000 1903000 1800000 1703000 1600000 1503000 1407000 1310000 1260000 1150000 1053000 980000 900000 740000 650000 500000 
+--- /sys/devices/system/cpu/cpu5/cpufreq ---
+scaling_driver: mt-cpufreq
+scaling_governor: schedutil
+scaling_available_governors: ondemand userspace powersave performance schedutil 
+scaling_min_freq: 500000
+scaling_max_freq: 2000000
+cpuinfo_min_freq: 500000
+cpuinfo_max_freq: 2000000
+scaling_available_frequencies: 2000000 1903000 1800000 1703000 1600000 1503000 1407000 1310000 1260000 1150000 1053000 980000 900000 740000 650000 500000 
+--- /sys/devices/system/cpu/cpu6/cpufreq ---
+scaling_driver: mt-cpufreq
+scaling_governor: schedutil
+scaling_available_governors: ondemand userspace powersave performance schedutil 
+scaling_min_freq: 650000
+scaling_max_freq: 2150000
+cpuinfo_min_freq: 650000
+cpuinfo_max_freq: 2600000
+scaling_available_frequencies: 2600000 2400000 2275000 2150000 2000000 1900000 1800000 1660000 1540000 1430000 1300000 1140000 1040000 910000 740000 650000 
+--- /sys/devices/system/cpu/cpu7/cpufreq ---
+scaling_driver: mt-cpufreq
+scaling_governor: schedutil
+scaling_available_governors: ondemand userspace powersave performance schedutil 
+scaling_min_freq: 650000
+scaling_max_freq: 2150000
+cpuinfo_min_freq: 650000
+cpuinfo_max_freq: 2600000
+scaling_available_frequencies: 2600000 2400000 2275000 2150000 2000000 1900000 1800000 1660000 1540000 1430000 1300000 1140000 1040000 910000 740000 650000 
+=== THERMAL ZONES ===
+thermal_zone0: mtktsbattery = 34700
+thermal_zone1: mtktsAP = 42315
+thermal_zone10: wifi_therm = 40373
+thermal_zone11: mtktswmt = 42000
+thermal_zone12: tzimgs0 = -127000
+thermal_zone13: tzimgs1 = -127000
+thermal_zone14: tzimgs2 = -127000
+thermal_zone15: tzimgs3 = -127000
+thermal_zone16: tzimgs4 = -127000
+thermal_zone17: tzimgs5 = -127000
+thermal_zone18: tzimgs6 = -127000
+thermal_zone19: tzimgs7 = -127000
+thermal_zone2: mtktsbtsmdpa = 39664
+thermal_zone20: tzimgs8 = -127000
+thermal_zone21: tzimgs9 = -127000
+thermal_zone22: tzimgs10 = -127000
+thermal_zone23: tzimgs11 = -127000
+thermal_zone24: tzimgs12 = -127000
+thermal_zone25: battery = 34700
+thermal_zone26: bms = 34700
+thermal_zone27: mtktscharger = 0
+thermal_zone3: mtktsbtsnrpa = 40081
+thermal_zone4: mtktscpu = 54030
+thermal_zone5: mtktspa = 40000
+thermal_zone6: mtktspmic = 42252
+thermal_zone7: quiet_therm = 39715
+thermal_zone8: charger_therm = 41482
+thermal_zone9: flash_therm = 38573
+=== MEMORY ===
+MemTotal:        5660808 kB
+MemFree:          127856 kB
+MemAvailable:     863240 kB
+Buffers:            1652 kB
+Cached:          1213432 kB
+SwapCached:        38792 kB
+Active:          1896024 kB
+Inactive:        1040788 kB
+Active(anon):    1531824 kB
+Inactive(anon):   508768 kB
+Active(file):     364200 kB
+Inactive(file):   532020 kB
+Unevictable:      203052 kB
+Mlocked:          203052 kB
+SwapTotal:       4194300 kB
+SwapFree:        1882620 kB
+Dirty:              1460 kB
+Writeback:           192 kB
+AnonPages:       1914564 kB
+Mapped:           900044 kB
+Shmem:            121552 kB
+KReclaimable:      97416 kB
+Slab:             344240 kB
+SReclaimable:      81432 kB
+SUnreclaim:       262808 kB
+KernelStack:       79284 kB
+PageTables:       129396 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB

@@ -8,7 +8,7 @@ MediaTek MT6877 chipset hardware abstraction and vendor daemon for Service contr
 
 - **Package Identifier**: `com.mediatek.atci.service`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/system_ext/priv-app/AtciService/AtciService.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `1.0` (`1`)
@@ -58,15 +58,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: MediaTek hardware interface daemon / HAL service. Removal breaks hardware subsystem.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mediatek.atci.service
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mediatek.atci.service
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mediatek.atci.service
+adb -s <DEVICE_SERIAL> shell pm enable com.mediatek.atci.service
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/AtciService/AtciService.apk .` and decompile using `jadx -d out com.mediatek.atci.service.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/AtciService/AtciService.apk .` and decompile using `jadx -d out com.mediatek.atci.service.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.atci.service` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s service:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s service:V`

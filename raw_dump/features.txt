@@ -1,4 +1,3 @@
-﻿feature:reqGlEsVersion=0x30002
 feature:android.hardware.audio.low_latency
 feature:android.hardware.audio.output
 feature:android.hardware.bluetooth
@@ -98,3 +97,4 @@ feature:com.google.lens.feature.CAMERA_INTEGRATION
 feature:com.google.lens.feature.IMAGE_INTEGRATION
 feature:com.mediatek.hardware.vow.2e2k
 feature:com.mediatek.hardware.vow_dsp.riscv
+feature:reqGlEsVersion=0x30002

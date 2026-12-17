@@ -1,22 +1,22 @@
 # `com.google.android.captiveportallogin`
 
-> **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `37` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
+> **Category**: `google_services` | **Partition**: `system` | **Target SDK**: `35` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
 
 ## 1. Overview
 
 Google Mobile Services client/service supporting Captiveportallogin integration on Android 14.
 
 - **Package Identifier**: `com.google.android.captiveportallogin`
-- **Application UID / AppID**: `10113`
-- **Installation Path**: `/data/app/~~wlwDrDn77EHJNtB2u8d5iA==/com.google.android.captiveportallogin-NU_BhJjkXWOHNf55mE0O_A==`
+- **Application UID / AppID**: `10116`
+- **Installation Path**: `/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `17` (`372716000`)
-- **SDK Compatibility**: Min SDK `31` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `15` (`351510000`)
+- **SDK Compatibility**: Min SDK `30` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
 ```ini
-Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ALLOW_BACKUP ]
+Flags: [ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
 PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
 ```
 
@@ -59,7 +59,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED]
 ```
@@ -74,15 +74,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.captiveportallogin
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.captiveportallogin
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.captiveportallogin
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.captiveportallogin
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~wlwDrDn77EHJNtB2u8d5iA==/com.google.android.captiveportallogin-NU_BhJjkXWOHNf55mE0O_A== .` and decompile using `jadx -d out com.google.android.captiveportallogin.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.captiveportallogin` or shared UID `10113`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s captiveportallogin:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk .` and decompile using `jadx -d out com.google.android.captiveportallogin.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.captiveportallogin` or shared UID `10116`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s captiveportallogin:V`

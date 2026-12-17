@@ -8,7 +8,7 @@ Android system user interface: notification shade, status bar icons, lock screen
 
 - **Package Identifier**: `com.android.systemui`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `20230316.0` (`202303160`)
@@ -115,15 +115,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Core Android OS component. Device will fail to boot or SystemUI will continually crash.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.systemui
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.systemui
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.systemui
+adb -s <DEVICE_SERIAL> shell pm enable com.android.systemui
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk .` and decompile using `jadx -d out com.android.systemui.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk .` and decompile using `jadx -d out com.android.systemui.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.systemui` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s systemui:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s systemui:V`

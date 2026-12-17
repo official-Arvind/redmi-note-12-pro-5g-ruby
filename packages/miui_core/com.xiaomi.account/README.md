@@ -8,9 +8,9 @@ HyperOS internal subsystem component responsible for Account functionality and X
 
 - **Package Identifier**: `com.xiaomi.account`
 - **Application UID / AppID**: `10189`
-- **Installation Path**: `/data/app/~~DH8JN1jrX6HIADuMOlQvwQ==/com.xiaomi.account--bseNY_8k3hHYMpbYNqZMA==`
+- **Installation Path**: `/data/app/~~D_6mg17JmBl3t0aW_MlIUw==/com.xiaomi.account-SiFgkxmpMU07MbJCx30GOw==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `R-26.06.08.00` (`326060800`)
+- **Version String**: `RG-26.10.10.00` (`326101000`)
 - **SDK Compatibility**: Min SDK `28` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -29,14 +29,16 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `24` | `Exported/Internal UI` |
-| **Services** | `19` | `Background AIDL/Binder Services` |
+| **Activities** | `28` | `Exported/Internal UI` |
+| **Services** | `21` | `Background AIDL/Binder Services` |
 | **Broadcast Receivers** | `6` | `System Event Listeners` |
 | **Content Providers** | `13` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
+- .appfunction.RouterActivity
 - .authquicklogin.ui.XiaomiAccountOAuthQuickLoginActivity
+- .message.MessageListActivity
 - .push.PushMessageProxyActivity
 - .remoteui.RemoteDialogActivity
 - .ui.AccountSecurityActivity
@@ -46,12 +48,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .ui.AccountWebViewActivity
 - .ui.AiActionProxyActivity
 - .ui.AreaCodePickerActivity
+- .ui.ChangePasswordActivity
 - .ui.DeviceSettingListActivity
 - .ui.InviteMemberActivity
-- .ui.LoginActivity
-- .ui.LogoutDeleteCardDialogActivity
-- .ui.PassportJsbWebViewActivity
-... and 9 more activities.
+... and 13 more activities.
 ```
 
 ### Background & IPC Services
@@ -71,7 +71,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .service.PassportCommonService
 - .service.SystemAccountExchangeService
 - .tzservice.SecurityDeviceSignService
-... and 4 more services.
+... and 6 more services.
 ```
 
 ### Broadcast Receivers
@@ -118,19 +118,20 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.RECEIVE_SMS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.SEND_SMS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.WRITE_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.READ_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 ```
 
 ## 5. Shared Libraries & Native Linkage
 
-- **Optional Shared Libraries**: `org.apache.http.legacy`, `androidx.window.extensions`, `androidx.window.sidecar`
+- **Optional Shared Libraries**: `com.android.extensions.appfunctions`, `org.apache.http.legacy`, `androidx.window.extensions`, `androidx.window.sidecar`
 - **Library File Dependencies**: `/system_ext/priv-app/RtMiCloudSDK/RtMiCloudSDK.apk`, `/system_ext/app/miuisystem/miuisystem.apk`, `/system/framework/org.apache.http.legacy.jar`
 
 ## 6. Debloat & Modding Assessment
@@ -139,15 +140,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.xiaomi.account
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.xiaomi.account
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.xiaomi.account
+adb -s <DEVICE_SERIAL> shell pm enable com.xiaomi.account
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~DH8JN1jrX6HIADuMOlQvwQ==/com.xiaomi.account--bseNY_8k3hHYMpbYNqZMA== .` and decompile using `jadx -d out com.xiaomi.account.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~D_6mg17JmBl3t0aW_MlIUw==/com.xiaomi.account-SiFgkxmpMU07MbJCx30GOw==/base.apk .` and decompile using `jadx -d out com.xiaomi.account.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.account` or shared UID `10189`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s account:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s account:V`

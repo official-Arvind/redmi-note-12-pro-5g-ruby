@@ -43,10 +43,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
-- android.permission.CAMERA: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
 ```
 
@@ -60,15 +60,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.xiaomi.cameratools
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.xiaomi.cameratools
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.xiaomi.cameratools
+adb -s <DEVICE_SERIAL> shell pm enable com.xiaomi.cameratools
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/CameraTools_beta/CameraTools_beta.apk .` and decompile using `jadx -d out com.xiaomi.cameratools.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/CameraTools_beta/CameraTools_beta.apk .` and decompile using `jadx -d out com.xiaomi.cameratools.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.cameratools` or shared UID `10170`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s cameratools:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s cameratools:V`

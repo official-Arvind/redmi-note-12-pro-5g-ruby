@@ -1,22 +1,22 @@
 # `com.miui.player`
 
-> **Category**: `miui_core` | **Partition**: `product` | **Target SDK**: `35` | **Debloat Rating**: `MODERATE_DEPENDENCY`
+> **Category**: `miui_core` | **Partition**: `data` | **Target SDK**: `36` | **Debloat Rating**: `MODERATE_DEPENDENCY`
 
 ## 1. Overview
 
 HyperOS internal subsystem component responsible for Player functionality and Xiaomi cloud/system integration.
 
 - **Package Identifier**: `com.miui.player`
-- **Application UID / AppID**: `10145`
-- **Installation Path**: `/product/priv-app/MIUIMusicGlobal/MIUIMusicGlobal.apk`
+- **Application UID / AppID**: `10146`
+- **Installation Path**: `/data/app/~~pn--bhDxVbx3Gvk4H9Md7w==/com.miui.player-RAnZVAxwoCkZZa2V64AmXw==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `9.27.02.103122i` (`5413`)
-- **SDK Compatibility**: Min SDK `24` / Target SDK `35` (Android 14 / Upside Down Cake)
+- **Version String**: `9.38.01.060119i` (`5520`)
+- **SDK Compatibility**: Min SDK `24` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
 ```ini
-Flags: [ SYSTEM HAS_CODE ALLOW_TASK_REPARENTING ALLOW_CLEAR_USER_DATA ALLOW_BACKUP LARGE_HEAP ]
+Flags: [ SYSTEM HAS_CODE ALLOW_TASK_REPARENTING ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ALLOW_BACKUP LARGE_HEAP ]
 PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE HAS_DOMAIN_URLS PARTIALLY_DIRECT_BOOT_AWARE PRIVILEGED PRODUCT ]
 ```
 
@@ -31,8 +31,8 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 | :--- | :--- | :--- |
 | **Activities** | `10` | `Exported/Internal UI` |
 | **Services** | `6` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `17` | `System Event Listeners` |
-| **Content Providers** | `19` | `IPC Data/Authority Endpoints` |
+| **Broadcast Receivers** | `21` | `System Event Listeners` |
+| **Content Providers** | `22` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -63,19 +63,19 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .NetworkStateReceiver
 - .download.MusicDownloadReceiver
 - .receiver.OnlineStateChangedReceiver
+- .sony.vip.DailyAlarmManager$AlarmReceiver
 - .widget.MusicBigWidgetProvider
 - .widget.MusicMiddleWidgetProvider
 - .widget.MusicPlayAndRecommendWidgetProvider
 - .widget.MusicPlayIconWidgetProvider
+- .widget.MusicPlaybackListWidgetProvider
+- .widget.MusicPlaybackSearchWidgetProvider
+- .widget.MusicRecommend2x2WidgetProvider
 - .widget.MusicSmallWidgetProvider
 - androidx.profileinstaller.ProfileInstallReceiver
 - androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy
 - androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy
-- androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy
-- androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy
-- androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver
-- androidx.work.impl.background.systemalarm.RescheduleReceiver
-... and 2 more receivers.
+... and 6 more receivers.
 ```
 
 ### Content Providers
@@ -85,6 +85,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .content.MusicPrivateProvider
 - .content.SystemAdContentProvider
 - .easyfloat.EasyFloatInitializer
+- .phone.ui.AudioPreview
 - .player.ShareProvider
 - .selfupgrade.MiUpdateSDKFileProvider
 - androidx.core.content.FileProvider
@@ -94,10 +95,12 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - com.liulishuo.okdownload.OkDownloadProvider
 - com.my.target.common.MyTargetContentProvider
 - com.nct.report.base.GtcProvider
+- com.sensorsdata.analytics.android.sdk.data.SensorsDataContentProvider
 - com.xiaomi.miglobaladsdk.SdkInitProvider
 - com.xiaomi.passport.ui.settings.provider.PassportFileProvider
 - com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider
 - com.yandex.mobile.ads.features.debugpanel.data.local.DebugPanelFileProvider
+- com.zeus.gmc.sdk.mobileads.columbus.common.SdkInitProvider
 - io.appmetrica.analytics.internal.PreloadInfoContentProvider
 ```
 
@@ -113,22 +116,20 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
+- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - disabledComponents:
-- com.moengage.pushbase.internal.activity.PermissionActivity
-- com.applovin.creative.MaxCreativeDebuggerActivity
-- com.facebook.ads.AudienceNetworkContentProvider
-- com.moengage.core.internal.data.reports.DataSyncJob
-- com.yandex.mobile.ads.features.debugpanel.ui.IntegrationInspectorActivity
-... and 54 more runtime permissions.
+- com.miui.player.widget.MusicPlaybackListWidgetProvider
+- enabledComponents:
+- androidx.work.impl.background.systemalarm.RescheduleReceiver
+- androidx.work.impl.background.systemjob.SystemJobService
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -142,15 +143,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.player
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.player
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.player
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.player
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/MIUIMusicGlobal/MIUIMusicGlobal.apk .` and decompile using `jadx -d out com.miui.player.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.player` or shared UID `10145`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s player:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~pn--bhDxVbx3Gvk4H9Md7w==/com.miui.player-RAnZVAxwoCkZZa2V64AmXw==/base.apk .` and decompile using `jadx -d out com.miui.player.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.player` or shared UID `10146`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s player:V`

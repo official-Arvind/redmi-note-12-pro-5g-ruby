@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Wallpaperbackup support se
 
 - **Package Identifier**: `com.android.wallpaperbackup`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/system/app/WallpaperBackup/WallpaperBackup.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14` (`34`)
@@ -46,15 +46,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.wallpaperbackup
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.wallpaperbackup
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.wallpaperbackup
+adb -s <DEVICE_SERIAL> shell pm enable com.android.wallpaperbackup
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/app/WallpaperBackup/WallpaperBackup.apk .` and decompile using `jadx -d out com.android.wallpaperbackup.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/app/WallpaperBackup/WallpaperBackup.apk .` and decompile using `jadx -d out com.android.wallpaperbackup.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.wallpaperbackup` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s wallpaperbackup:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s wallpaperbackup:V`

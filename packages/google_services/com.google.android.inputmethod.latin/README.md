@@ -8,10 +8,10 @@ Google Mobile Services client/service supporting Latin integration on Android 14
 
 - **Package Identifier**: `com.google.android.inputmethod.latin`
 - **Application UID / AppID**: `10177`
-- **Installation Path**: `/data/app/~~ZUxXBqlYDOTLrahY9-zVUQ==/com.google.android.inputmethod.latin-DP1GeroBSauwca2JxTxD-A==`
+- **Installation Path**: `/data/app/~~MAuODFrsfZHEdWSreiLZ7A==/com.google.android.inputmethod.latin-v4KSmw0xCGw8AiT0ePd6Ew==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `18.0.3.954559732-beta-arm64-v8a` (`175940526`)
-- **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `18.5.4.993608717-release-arm64-v8a` (`176049702`)
+- **SDK Compatibility**: Min SDK `26` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -32,7 +32,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | **Activities** | `7` | `Exported/Internal UI` |
 | **Services** | `10` | `Background AIDL/Binder Services` |
 | **Broadcast Receivers** | `9` | `System Event Listeners` |
-| **Content Providers** | `10` | `IPC Data/Authority Endpoints` |
+| **Content Providers** | `9` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -51,7 +51,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.android.inputmethod.latin.spellcheck.AndroidSpellCheckerService
 - com.google.android.apps.inputmethod.libs.trainingcache.examplestoreservice.ExampleStoreServiceMultiplexer
 - com.google.android.apps.inputmethod.libs.trainingcache.replaycache.precomputedfeature.speech.examplestoreservice.SpeechPrecomputedFeatureExampleStoreService
-- com.google.android.apps.inputmethod.libs.trainingcache.replaycache.sanitycheckeval.nwpp13n.examplestoreservice.NWPSanityCheckEvalExampleStoreService
+- com.google.android.apps.inputmethod.libs.trainingcache.replaycache.sanitycheckeval.nwpp13n.examplestoreservice.NwpSanityCheckEvalExampleStoreService
 - com.google.android.build.data.PropertiesServiceHolder
 - com.google.android.gms.learning.internal.training.InAppTrainingService
 - com.google.android.libraries.inputmethod.trainingcache.localcomputation.LocalComputationResultHandlingService
@@ -80,7 +80,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.google.android.apps.inputmethod.libs.swissarmyknife.CrashResistantSwissArmyKnifeFileProvider
 - com.google.android.libraries.inputmethod.fileprovider.CrashResistantFileProvider
 - com.google.android.libraries.inputmethod.startup.MainProcessInitializationProvider
-- com.google.android.libraries.inputmethod.startup.TrainProcessInitializationProvider
 - com.google.android.libraries.inputmethod.tracing.ColdStartupTraceContentProvider
 - com.google.android.libraries.inputmethod.webdebugbridge.WebDebugBridgeContentProvider
 - com.google.mlkit.common.internal.MlKitInitProvider
@@ -101,17 +100,16 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.GET_ACCOUNTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
-- android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
-- android.permission.READ_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
 - disabledComponents:
-- com.google.android.libraries.inputmethod.pksimulator.settings.PkSimulatorToggleActivity
 - com.google.android.libraries.inputmethod.launcher.LauncherActivity
-- com.google.mlkit.common.internal.MlKitComponentDiscoveryService
-- com.google.mlkit.common.internal.MlKitInitProvider
-- com.google.android.libraries.inputmethod.pksimulator.settings.PkSimulatorSettingActivity
 - enabledComponents:
+- com.google.android.libraries.inputmethod.pksimulator.settings.PkSimulatorToggleActivity
+- com.google.android.apps.inputmethod.latin.preference.SettingsSearchIndexablesProvider
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - androidx.work.impl.background.systemjob.SystemJobService
+- com.google.android.libraries.inputmethod.pksimulator.settings.PkSimulatorSettingActivity
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -125,15 +123,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.inputmethod.latin
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.inputmethod.latin
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.inputmethod.latin
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.inputmethod.latin
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~ZUxXBqlYDOTLrahY9-zVUQ==/com.google.android.inputmethod.latin-DP1GeroBSauwca2JxTxD-A== .` and decompile using `jadx -d out com.google.android.inputmethod.latin.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~MAuODFrsfZHEdWSreiLZ7A==/com.google.android.inputmethod.latin-v4KSmw0xCGw8AiT0ePd6Ew==/base.apk .` and decompile using `jadx -d out com.google.android.inputmethod.latin.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.inputmethod.latin` or shared UID `10177`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s latin:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s latin:V`

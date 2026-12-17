@@ -7,8 +7,8 @@
 HyperOS stock user utility application delivering Calendar capabilities.
 
 - **Package Identifier**: `com.google.android.syncadapters.calendar`
-- **Application UID / AppID**: `10174`
-- **Shared User Setting**: `SharedUserSetting{aa3c51b com.google.android.calendar.uid.shared/10174}`
+- **Application UID / AppID**: `10173`
+- **Shared User Setting**: `SharedUserSetting{92c32e7 com.google.android.calendar.uid.shared/10173}`
 - **Installation Path**: `/product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `2024.14.0-622676295-release` (`2017400073`)
@@ -84,15 +84,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Standalone stock user app. Can be replaced by third-party alternatives without system instability.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.syncadapters.calendar
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.syncadapters.calendar
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.syncadapters.calendar
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.syncadapters.calendar
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk .` and decompile using `jadx -d out com.google.android.syncadapters.calendar.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.syncadapters.calendar` or shared UID `10174`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s calendar:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk .` and decompile using `jadx -d out com.google.android.syncadapters.calendar.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.syncadapters.calendar` or shared UID `10173`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s calendar:V`

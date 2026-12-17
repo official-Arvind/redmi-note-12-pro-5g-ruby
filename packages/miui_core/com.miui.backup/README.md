@@ -8,8 +8,8 @@ HyperOS internal subsystem component responsible for Backup functionality and Xi
 
 - **Package Identifier**: `com.miui.backup`
 - **Application UID / AppID**: `6100`
-- **Shared User Setting**: `SharedUserSetting{1bfd5df android.uid.backup/6100}`
-- **Installation Path**: `/data/app/~~6dV5R9nQkRX2tqozvCYuXA==/com.miui.backup-zWZKo3heSxWlyBNfhyUF-A==`
+- **Shared User Setting**: `SharedUserSetting{b2df6ef android.uid.backup/6100}`
+- **Installation Path**: `/data/app/~~RCdLS50xXshO3Wl3d9487A==/com.miui.backup-rclUNai-T-GYvPBHBfy8rQ==/base.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `6.5.5.9-OS2` (`6559`)
 - **SDK Compatibility**: Min SDK `21` / Target SDK `34` (Android 14 / Upside Down Cake)
@@ -77,15 +77,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.backup
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.backup
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.backup
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.backup
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~6dV5R9nQkRX2tqozvCYuXA==/com.miui.backup-zWZKo3heSxWlyBNfhyUF-A== .` and decompile using `jadx -d out com.miui.backup.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~RCdLS50xXshO3Wl3d9487A==/com.miui.backup-rclUNai-T-GYvPBHBfy8rQ==/base.apk .` and decompile using `jadx -d out com.miui.backup.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.backup` or shared UID `6100`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s backup:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s backup:V`

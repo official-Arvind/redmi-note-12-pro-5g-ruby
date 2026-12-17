@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Se support services.
 
 - **Package Identifier**: `com.android.se`
 - **Application UID / AppID**: `1068`
-- **Shared User Setting**: `SharedUserSetting{c120a1d android.uid.se/1068}`
+- **Shared User Setting**: `SharedUserSetting{3388df android.uid.se/1068}`
 - **Installation Path**: `/system/app/SecureElement/SecureElement.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -57,15 +57,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.se
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.se
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.se
+adb -s <DEVICE_SERIAL> shell pm enable com.android.se
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/app/SecureElement/SecureElement.apk .` and decompile using `jadx -d out com.android.se.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/app/SecureElement/SecureElement.apk .` and decompile using `jadx -d out com.android.se.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.se` or shared UID `1068`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s se:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s se:V`

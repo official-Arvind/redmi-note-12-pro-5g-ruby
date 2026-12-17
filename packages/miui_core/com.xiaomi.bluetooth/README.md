@@ -8,7 +8,7 @@ HyperOS internal subsystem component responsible for Bluetooth functionality and
 
 - **Package Identifier**: `com.xiaomi.bluetooth`
 - **Application UID / AppID**: `1002`
-- **Shared User Setting**: `SharedUserSetting{1f009b4 android.uid.bluetooth/1002}`
+- **Shared User Setting**: `SharedUserSetting{af21cd9 android.uid.bluetooth/1002}`
 - **Installation Path**: `/system_ext/app/BluetoothExtension/BluetoothExtension.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14` (`34`)
@@ -108,15 +108,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.xiaomi.bluetooth
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.xiaomi.bluetooth
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.xiaomi.bluetooth
+adb -s <DEVICE_SERIAL> shell pm enable com.xiaomi.bluetooth
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/app/BluetoothExtension/BluetoothExtension.apk .` and decompile using `jadx -d out com.xiaomi.bluetooth.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/app/BluetoothExtension/BluetoothExtension.apk .` and decompile using `jadx -d out com.xiaomi.bluetooth.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.bluetooth` or shared UID `1002`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s bluetooth:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s bluetooth:V`

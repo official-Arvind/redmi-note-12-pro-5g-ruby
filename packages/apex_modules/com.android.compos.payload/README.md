@@ -7,7 +7,7 @@
 Updatable Android APEX mainline module providing modular Payload runtime components.
 
 - **Package Identifier**: `com.android.compos.payload`
-- **Application UID / AppID**: `10255`
+- **Application UID / AppID**: `10263`
 - **Installation Path**: `/apex/com.android.compos/app/CompOSPayloadApp@UP1A.231005.007/CompOSPayloadApp.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.compos.payload
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.compos.payload
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.compos.payload
+adb -s <DEVICE_SERIAL> shell pm enable com.android.compos.payload
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.compos/app/CompOSPayloadApp@UP1A.231005.007/CompOSPayloadApp.apk .` and decompile using `jadx -d out com.android.compos.payload.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.compos.payload` or shared UID `10255`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s payload:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.compos/app/CompOSPayloadApp@UP1A.231005.007/CompOSPayloadApp.apk .` and decompile using `jadx -d out com.android.compos.payload.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.compos.payload` or shared UID `10263`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s payload:V`

@@ -1,6 +1,6 @@
 # `com.miui.cit`
 
-> **Category**: `miui_core` | **Partition**: `product` | **Target SDK**: `35` | **Debloat Rating**: `MODERATE_DEPENDENCY`
+> **Category**: `miui_core` | **Partition**: `product` | **Target SDK**: `36` | **Debloat Rating**: `MODERATE_DEPENDENCY`
 
 ## 1. Overview
 
@@ -8,11 +8,11 @@ HyperOS internal subsystem component responsible for Cit functionality and Xiaom
 
 - **Package Identifier**: `com.miui.cit`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
 - **Installation Path**: `/product/app/MiuiCit/MiuiCit.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `1.7.8` (`178`)
-- **SDK Compatibility**: Min SDK `29` / Target SDK `35` (Android 14 / Upside Down Cake)
+- **Version String**: `1.8.0` (`180`)
+- **SDK Compatibility**: Min SDK `29` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -71,15 +71,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.cit
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.cit
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.cit
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.cit
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/app/MiuiCit/MiuiCit.apk .` and decompile using `jadx -d out com.miui.cit.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/MiuiCit/MiuiCit.apk .` and decompile using `jadx -d out com.miui.cit.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.cit` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s cit:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s cit:V`

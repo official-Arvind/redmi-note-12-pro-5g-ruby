@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.overlay.gmsconfig.asi
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.overlay.gmsconfig.asi
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.overlay.gmsconfig.asi
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.overlay.gmsconfig.asi
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/GmsConfigOverlayASI_Infrastructure.apk .` and decompile using `jadx -d out com.google.android.overlay.gmsconfig.asi.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/GmsConfigOverlayASI_Infrastructure.apk .` and decompile using `jadx -d out com.google.android.overlay.gmsconfig.asi.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.overlay.gmsconfig.asi` or shared UID `10069`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s asi:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s asi:V`

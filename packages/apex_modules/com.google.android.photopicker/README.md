@@ -1,17 +1,17 @@
 # `com.google.android.photopicker`
 
-> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `37` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
+> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `35` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
 
 ## 1. Overview
 
 Updatable Android APEX mainline module providing modular Photopicker runtime components.
 
 - **Package Identifier**: `com.google.android.photopicker`
-- **Application UID / AppID**: `10260`
-- **Installation Path**: `/apex/com.android.mediaprovider/priv-app/PhotopickerGoogle@372733600/PhotopickerGoogle.apk`
+- **Application UID / AppID**: `10243`
+- **Installation Path**: `/apex/com.android.mediaprovider/priv-app/PhotopickerGoogle@351512220/PhotopickerGoogle.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `17` (`37`)
-- **SDK Compatibility**: Min SDK `30` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `15` (`35`)
+- **SDK Compatibility**: Min SDK `30` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -72,7 +72,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.android.photopicker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
 - android.permission.QUERY_ALL_PACKAGES: granted=true
 - android.permission.READ_DEVICE_CONFIG: granted=true
-- android.permission.WAKE_LOCK: granted=true
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -85,15 +84,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.photopicker
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.photopicker
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.photopicker
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.photopicker
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.mediaprovider/priv-app/PhotopickerGoogle@372733600/PhotopickerGoogle.apk .` and decompile using `jadx -d out com.google.android.photopicker.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.photopicker` or shared UID `10260`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s photopicker:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.mediaprovider/priv-app/PhotopickerGoogle@351512220/PhotopickerGoogle.apk .` and decompile using `jadx -d out com.google.android.photopicker.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.photopicker` or shared UID `10243`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s photopicker:V`

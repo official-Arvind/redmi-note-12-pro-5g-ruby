@@ -8,7 +8,7 @@ Google Mobile Services client/service supporting Gsf integration on Android 14.
 
 - **Package Identifier**: `com.google.android.gsf`
 - **Application UID / AppID**: `10144`
-- **Shared User Setting**: `SharedUserSetting{e038bb3 com.google.uid.shared/10144}`
+- **Shared User Setting**: `SharedUserSetting{8949b67 com.google.uid.shared/10144}`
 - **Installation Path**: `/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14-10347885` (`34`)
@@ -87,15 +87,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google Mobile Services framework. Removing breaks Play Store and push notifications.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.gsf
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.gsf
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.gsf
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.gsf
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk .` and decompile using `jadx -d out com.google.android.gsf.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk .` and decompile using `jadx -d out com.google.android.gsf.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.gsf` or shared UID `10144`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s gsf:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s gsf:V`

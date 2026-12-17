@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Cellbroadcastreceiver support services.
 
 - **Package Identifier**: `com.android.cellbroadcastreceiver`
-- **Application UID / AppID**: `10088`
+- **Application UID / AppID**: `10089`
 - **Installation Path**: `/system/priv-app/CellBroadcastLegacyApp/CellBroadcastLegacyApp.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `R-initial` (`300000000`)
@@ -61,15 +61,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.cellbroadcastreceiver
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.cellbroadcastreceiver
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.cellbroadcastreceiver
+adb -s <DEVICE_SERIAL> shell pm enable com.android.cellbroadcastreceiver
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/CellBroadcastLegacyApp/CellBroadcastLegacyApp.apk .` and decompile using `jadx -d out com.android.cellbroadcastreceiver.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.cellbroadcastreceiver` or shared UID `10088`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s cellbroadcastreceiver:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/CellBroadcastLegacyApp/CellBroadcastLegacyApp.apk .` and decompile using `jadx -d out com.android.cellbroadcastreceiver.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.cellbroadcastreceiver` or shared UID `10089`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s cellbroadcastreceiver:V`

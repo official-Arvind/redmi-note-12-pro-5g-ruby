@@ -8,11 +8,11 @@ HyperOS stock user utility application delivering Thememanager capabilities.
 
 - **Package Identifier**: `com.android.thememanager`
 - **Application UID / AppID**: `6101`
-- **Shared User Setting**: `SharedUserSetting{84616e android.uid.theme/6101}`
-- **Installation Path**: `/data/app/~~WgWO3JZqe0ABj0NB4QE4wA==/com.android.thememanager-gUhOLdVWw3OCLN_yr2GZqg==`
+- **Shared User Setting**: `SharedUserSetting{10dcda7 android.uid.theme/6101}`
+- **Installation Path**: `/data/app/~~hRlDmZPbo853zDeOlFBJKQ==/com.android.thememanager-V06WrTKGv9Ab436AlfxHdQ==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `2.15.6.12-global` (`2150612`)
-- **SDK Compatibility**: Min SDK `27` / Target SDK `35` (Android 14 / Upside Down Cake)
+- **Version String**: `2.15.10.21-global` (`2151021`)
+- **SDK Compatibility**: Min SDK `28` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -30,9 +30,9 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `27` | `Exported/Internal UI` |
+| **Activities** | `25` | `Exported/Internal UI` |
 | **Services** | `9` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `22` | `System Event Listeners` |
+| **Broadcast Receivers** | `24` | `System Event Listeners` |
 | **Content Providers** | `27` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
@@ -52,7 +52,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .mine.settings.FontSettingsActivity
 - .search.ThemeSearchActivity
 - .settings.WallpaperSettingsActivity
-... and 12 more activities.
+... and 10 more activities.
 ```
 
 ### Background & IPC Services
@@ -78,14 +78,14 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .appwidget.provider.ThemeMoreProvider_4x2
 - .appwidget.provider.ThemePopularProvider_2x2
 - .appwidget.provider.ThemeRecommendProvider_4x2
-- .basemodule.miuixcompat.AppReplacedReceiver
-- .basemodule.miuixcompat.ThemeReplacedReceiver
 - .basemodule.resource.PriorityStorageBroadcastReceiver
+- .miuixcompat.AppReplacedReceiver
+- .miuixcompat.ThemeReplacedReceiver
 - .service.ThemeTaskReceiver
+- .trial.ThemeTrialReceiver
 - androidx.profileinstaller.ProfileInstallReceiver
 - androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy
-- androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy
-... and 7 more receivers.
+... and 9 more receivers.
 ```
 
 ### Content Providers
@@ -139,15 +139,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: Standalone stock user app. Can be replaced by third-party alternatives without system instability.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.thememanager
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.thememanager
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.thememanager
+adb -s <DEVICE_SERIAL> shell pm enable com.android.thememanager
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~WgWO3JZqe0ABj0NB4QE4wA==/com.android.thememanager-gUhOLdVWw3OCLN_yr2GZqg== .` and decompile using `jadx -d out com.android.thememanager.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~hRlDmZPbo853zDeOlFBJKQ==/com.android.thememanager-V06WrTKGv9Ab436AlfxHdQ==/base.apk .` and decompile using `jadx -d out com.android.thememanager.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.thememanager` or shared UID `6101`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s thememanager:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s thememanager:V`

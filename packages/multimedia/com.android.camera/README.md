@@ -7,7 +7,7 @@
 Xiaomi stock Leica/AI camera application engineered specifically for the Sony IMX766 50MP sensor with OIS and MTK Imagiq 760 ISP.
 
 - **Package Identifier**: `com.android.camera`
-- **Application UID / AppID**: `10148`
+- **Application UID / AppID**: `10149`
 - **Installation Path**: `/product/priv-app/MiuiCamera/MiuiCamera.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `5.1.001370.1` (`510013701`)
@@ -88,20 +88,19 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ GRANTED_BY_DEFAULT|REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.CAMERA: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.READ_MEDIA_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.RECORD_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - disabledComponents:
 - com.android.camera2.compat.theme.custom.cv.widget.CameraLensWidgetProvider
 - com.android.camera2.compat.theme.custom.cv.widget.CameraLens2WidgetProvider
-- com.google.mlkit.common.internal.MlKitComponentDiscoveryService
 - com.android.camera2.compat.theme.custom.cv.widget.CameraFiltersWidgetProvider
 ```
 
@@ -116,36 +115,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.camera
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.camera
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.camera
+adb -s <DEVICE_SERIAL> shell pm enable com.android.camera
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/MiuiCamera/MiuiCamera.apk .` and decompile using `jadx -d out com.android.camera.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.camera` or shared UID `10148`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s camera:V`
-
-## 8. Unlocking 4K 60FPS Video Recording
-
-While stock HyperOS limits `ruby` to 4K @ 30 FPS, hardware analysis of `c2.mtk.hevc.encoder` and the Sony IMX766 sensor confirmed native 4K 60FPS capability.
-
-### 8.1 Key Bytecode Classes Intercepted
-- `com.android.camera.data.data.config.ComponentConfigVideoQuality`:
-  - `isSupport60FPS(3840, 2160)` $\rightarrow$ Returns `true`.
-  - `filterInByInitLimitationAndSpecifiedRange(2108)` $\rightarrow$ Returns `true`.
-  - `init4K(...)` $\rightarrow$ Injects quality integer `2108` (`"8,60"`).
-  - `getSupportedVideoQualityList(...)` $\rightarrow$ Appends `2108`.
-- `com.android.camera.data.data.config.ComponentConfigVideoSubFPS`:
-  - `generateFPSItems(...)` $\rightarrow$ Injects 60 FPS toggle button for 4K.
-- `com.android.camera.data.data.config.DataItemConfig`:
-  - `supportVideoSubFPS(...)` $\rightarrow$ Returns `true`.
-
-### 8.2 Dedicated Module & Release
-The complete, signed LSPosed module and Magisk companion overlay are available at:
-👉 **[official-Arvind/ruby-camera-4k60](https://github.com/official-Arvind/ruby-camera-4k60)**  
-Full technical report: [docs/hal/camera_4k60_reverse_engineering.md](../../docs/hal/camera_4k60_reverse_engineering.md)
-
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/priv-app/MiuiCamera/MiuiCamera.apk .` and decompile using `jadx -d out com.android.camera.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.camera` or shared UID `10149`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s camera:V`

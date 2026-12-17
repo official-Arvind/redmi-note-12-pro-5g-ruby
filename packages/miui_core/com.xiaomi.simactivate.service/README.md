@@ -8,7 +8,7 @@ Xiaomi SIM activation, carrier provisioning, and cloud messaging activation serv
 
 - **Package Identifier**: `com.xiaomi.simactivate.service`
 - **Application UID / AppID**: `10195`
-- **Installation Path**: `/data/app/~~ilWfIX2zuz8PYI09T2eLhA==/com.xiaomi.simactivate.service-Ajqj1lY90n0bLsLIPzED3w==`
+- **Installation Path**: `/data/app/~~jP3XTCyCcV5yEM0IKXm7Ig==/com.xiaomi.simactivate.service-wwpl9nKqA9slttnXXlQlVw==/base.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `26.08.04-R` (`1260804`)
 - **SDK Compatibility**: Min SDK `24` / Target SDK `36` (Android 14 / Upside Down Cake)
@@ -73,7 +73,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.SEND_SMS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
@@ -92,15 +92,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.xiaomi.simactivate.service
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.xiaomi.simactivate.service
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.xiaomi.simactivate.service
+adb -s <DEVICE_SERIAL> shell pm enable com.xiaomi.simactivate.service
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~ilWfIX2zuz8PYI09T2eLhA==/com.xiaomi.simactivate.service-Ajqj1lY90n0bLsLIPzED3w== .` and decompile using `jadx -d out com.xiaomi.simactivate.service.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~jP3XTCyCcV5yEM0IKXm7Ig==/com.xiaomi.simactivate.service-wwpl9nKqA9slttnXXlQlVw==/base.apk .` and decompile using `jadx -d out com.xiaomi.simactivate.service.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.simactivate.service` or shared UID `10195`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s service:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s service:V`

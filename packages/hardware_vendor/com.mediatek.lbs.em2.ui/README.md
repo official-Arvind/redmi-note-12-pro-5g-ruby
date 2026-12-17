@@ -7,7 +7,7 @@
 MediaTek MT6877 chipset hardware abstraction and vendor daemon for Ui control.
 
 - **Package Identifier**: `com.mediatek.lbs.em2.ui`
-- **Application UID / AppID**: `10235`
+- **Application UID / AppID**: `10234`
 - **Installation Path**: `/system_ext/app/LocationEM2/LocationEM2.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -77,15 +77,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: MediaTek hardware interface daemon / HAL service. Removal breaks hardware subsystem.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mediatek.lbs.em2.ui
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mediatek.lbs.em2.ui
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mediatek.lbs.em2.ui
+adb -s <DEVICE_SERIAL> shell pm enable com.mediatek.lbs.em2.ui
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/app/LocationEM2/LocationEM2.apk .` and decompile using `jadx -d out com.mediatek.lbs.em2.ui.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.lbs.em2.ui` or shared UID `10235`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s ui:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/app/LocationEM2/LocationEM2.apk .` and decompile using `jadx -d out com.mediatek.lbs.em2.ui.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.lbs.em2.ui` or shared UID `10234`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s ui:V`

@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Service support services.
 
 - **Package Identifier**: `com.android.mms.service`
 - **Application UID / AppID**: `1001`
-- **Shared User Setting**: `SharedUserSetting{4c057c2 android.uid.phone/1001}`
+- **Shared User Setting**: `SharedUserSetting{7a094f6 android.uid.phone/1001}`
 - **Installation Path**: `/system/priv-app/MtkMmsService/MtkMmsService.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14` (`34`)
@@ -47,15 +47,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.mms.service
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.mms.service
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.mms.service
+adb -s <DEVICE_SERIAL> shell pm enable com.android.mms.service
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/MtkMmsService/MtkMmsService.apk .` and decompile using `jadx -d out com.android.mms.service.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/MtkMmsService/MtkMmsService.apk .` and decompile using `jadx -d out com.android.mms.service.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.mms.service` or shared UID `1001`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s service:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s service:V`

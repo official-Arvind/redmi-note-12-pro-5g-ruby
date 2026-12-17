@@ -7,7 +7,7 @@
 Updatable Android APEX mainline module providing modular Ctsshim runtime components.
 
 - **Package Identifier**: `com.android.cts.priv.ctsshim`
-- **Application UID / AppID**: `10250`
+- **Application UID / AppID**: `10248`
 - **Installation Path**: `/apex/com.android.apex.cts.shim/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14-10093150` (`34`)
@@ -66,15 +66,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION P
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.cts.priv.ctsshim
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.cts.priv.ctsshim
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.cts.priv.ctsshim
+adb -s <DEVICE_SERIAL> shell pm enable com.android.cts.priv.ctsshim
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.apex.cts.shim/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk .` and decompile using `jadx -d out com.android.cts.priv.ctsshim.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.cts.priv.ctsshim` or shared UID `10250`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s ctsshim:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.apex.cts.shim/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk .` and decompile using `jadx -d out com.android.cts.priv.ctsshim.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.cts.priv.ctsshim` or shared UID `10248`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s ctsshim:V`

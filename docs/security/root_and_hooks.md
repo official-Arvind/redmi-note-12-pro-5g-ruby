@@ -1,86 +1,78 @@
 # Root Internals, Xposed Hook Architecture & Deadlock Case Study
 
+> **Live-Verified Target**: Xiaomi Redmi Note 12 Pro 5G (`ruby` / `ruby_id`, MT6877 Dimensity 1080) running **HyperOS 2.0 (`OS2.0.18.0.UMOIDXM`)**, Security Patch `2026-10-01`, Kernel `4.19.191-g52c8d4a17c63`.
+
+---
+
 ## 1. Root Implementation on Redmi Note 12 Pro 5G (`ruby`)
 
 ### 1.1 Architecture
-The device utilizes modern root execution via **Magisk / APatch / KernelSU**:
-- **Root Context**: `u:r:magisk:s0`
+The device runs kernel-level root via **APatch (`11307:APatch`)**:
+- **Root Context**: `uid=0`, SELinux context `u:r:magisk:s0`
 - **Module Storage**: `/data/adb/modules/`
-- **Service Hooks**:
-  - `/data/adb/post-fs-data.d/`: Runs before the Android framework boots.
-  - `/data/adb/service.d/`: Late-stage root boot scripts (e.g. `99-hardware-finetune.sh`).
+- **Boot & Service Hooks**:
+  - `/data/adb/post-fs-data.d/`: Early boot hooks before Android framework init.
+  - `/data/adb/service.d/`: Late-stage boot hooks.
+  - `/data/adb/modules/ruby_ultra_tune/`: Zero-daemon kernel/scheduler/VM/F2FS tuning engine (`v3.2.0`) with native APatch/KernelSU WebUI (`/data/adb/tune/webui.conf`).
 
 ---
 
 ## 2. Zygisk & Xposed Hook Framework (Vector)
 
 ### 2.1 Zygisk Next (`zygisksu`)
-- **Version**: 1.5.0 (Standalone Zygisk implementation)
-- **Mechanism**: Injects into `/system/bin/app_process64` (Zygote) via `ptrace` or native dynamic linker hooks, creating a bridge between root modules and user/system processes.
+- **Version**: `1.5.3` (`880-22a1bf5-release`, standalone Zygisk with APatch `11307` & `zygote`/`zygote_secondary` injection)
+- **Mechanism**: Injects into `/system/bin/app_process64` (Zygote) to provide native module loading without Magisk core.
 
 ### 2.2 Vector Framework (`zygisk_vector`)
-- **Version**: 2.2 (API 102) by JingMatrix
-- **Role**: Modern, high-performance Xposed-compatible hooking engine (Android 8.1 - 15+).
-- **Core Daemons**:
-  - `vectord`: Vector daemon process managing module scope and IPC sockets (`/data/adb/modules/zygisk_vector/daemon`).
-  - `cli`: Fast scriptable CLI for managing modules and granular scopes (`/data/adb/modules/zygisk_vector/cli`).
-  - `VectorLegacyBridge`: Compatibility layer allowing standard Xposed / LSPosed modules (e.g., HyperCeiler, Ban Uninstall) to hook applications without full LSPosed daemon overhead.
+- **Version**: `2.2` (`3120-7afa2b83-JingMatrix-Vector`, API `102`)
+- **Role**: High-performance Xposed-compatible hooking runtime (Android 8.1 – 17).
+- **CLI Tooling**: `/data/adb/lspd/cli` (`status`, `modules`, `scope`, `config`, `db`, `log`, `--json`).
 
 ---
 
-## 3. Active Module Inventory
+## 3. Verified Core System & Xposed Module Stack (`OS2.0.18.0.UMOIDXM`)
 
-| Module ID | Type | Name | Version | Role |
+| Module ID / Package | Type | Name | Version | Role |
 | :--- | :--- | :--- | :--- | :--- |
-| `zygisksu` | Magisk Root | Zygisk Next | 1.5.0 | Standalone Zygisk injection engine |
-| `zygisk_vector` | Magisk Root | Vector | 2.2 | Xposed-compatible hooking runtime |
-| `zygisk-sui` | Magisk Root | Zygisk - Sui | 13.5.4 | Superuser interface for non-root apps |
-| `playintegrityfix` | Magisk Root | Play Integrity Fix | v4.7-1 | Spoofs build fingerprints for Google Play Integrity |
-| `tricky_store` | Magisk Root | Tricky Store | 1.4.1 | Custom keystore keybox injection |
-| `com.sevtinge.hyperceiler` | Xposed Module | HyperCeiler | Latest | HyperOS customization & enhancement engine |
-| `cn.tinyhai.ban_uninstall` | Xposed Module | Ban Uninstall | 1.5.1 | Biometric authentication guard for app uninstall/replace |
-| `me.eternal.purrfect` | Xposed Module | Purrfect | Latest | Snapchat enhancement framework |
+| `zygisksu` | APatch / Zygisk | Zygisk Next | `1.5.3` | Standalone Zygisk injection engine |
+| `zygisk_vector` | APatch / Zygisk | Vector | `2.2` (API 102) | Xposed-compatible hooking runtime |
+| `ruby_ultra_tune` | APatch Module | Ruby Ultra Tune | `v3.2.0` | Universal Zero-Floor Guard, FPSGO debounce, 6GB VM & Deep Doze engine |
+| `magic_mount` | APatch Module | Magisk Mount | `v2` | Built-in overlay mount provider |
+| `playintegrityfix` | APatch / Zygisk | Play Integrity Fork | `v19` | Device fingerprint & Play Integrity attestation helper |
+| `tricky_store` | APatch / Zygisk | Tricky Store | `v1.4.1` | Keystore attestation customization |
+| `hma_oss_zygisk` | APatch / Zygisk | HMA-OSS Zygisk | `oss-179` | App list & root environment isolation |
+| `zygisk-detach` | APatch / Zygisk | zygisk-detach | `v1.24.0` | Detaches selected apps from Play Store auto-updates |
+| `com.sevtinge.hyperceiler` | Xposed (Vector) | HyperCeiler | Active | HyperOS system UI & framework customization |
+| `io.github.official_arvind.cameratools` | Xposed (Vector) | CameraTools | Active | Xiaomi Camera hidden feature & 4K 60FPS unlocker |
+| `eu.hxreborn.biometricapplock` | Xposed (Vector) | Biometric App Lock | Active | Biometric authentication guard for selected apps |
+| `cn.tinyhai.ban_uninstall` | Xposed (Vector) | Ban Uninstall | Active | Biometric guard against accidental uninstall/replace |
 
 ---
 
-## 4. Forensic Case Study: The F2FS Kernel Deadlock & Screen Freeze
+## 4. Verified Xiaomi Camera (`com.android.camera`) 4K 60FPS Hook Map (`OS2.0.18.0.UMOIDXM`)
 
-### 4.1 Root Cause Sequence
-During troubleshooting on `2026-09-07 13:11:46 - 13:14:34`, an active deadlock caused the entire display to freeze:
+All 9 hook targets in `tools/camera_4k60_unlock/src/com/ruby/camera4k60/HookMain.java` were live-verified against the 6 DEX files inside `/product/priv-app/MiuiCamera/MiuiCamera.apk` (`SHA-256: 140aff4e7d1f182d...`):
 
-```
-[13:11:32] Xiaomi GetApps checks for updates in background
-                       |
-                       v
-[13:11:46] GetApps writes update for com.xiaomi.simactivate.service to /data/app/
-                       |
-                       v
-[13:11:53] Package replace event triggers installd (rmPackageDir) to clean staging files
-                       |
-                       v
-[13:11:53] Simultaneously, system_server thread (tid:9006) handles startActivity()
-           Thread 9006 ACQUIRES WindowManagerGlobalLock (0x059566a6)
-                       |
-                       v
-[13:11:54] Thread 9006 calls ApkAssets.nativeLoad() -> libc open() on /data/app/
-                       |
-                       v
-[KERNEL DEADLOCK] installd holds F2FS directory inode lock. 
-                  Thread 9006 blocks in D-state (walk_component / f2fs_fill_dentries).
-                  Thread 9006 NEVER RELEASES WindowManagerGlobalLock!
-                       |
-                       v
-[SCREEN FREEZE] SystemUI & InputDispatcher block waiting for WindowManagerGlobalLock.
-                Screen freezes completely.
-                       |
-                       v
-[13:21:49] MediaTek hardware watchdog [hang_detect] detects dead SystemUI -> HARD REBOOT.
-```
+| # | Class | Method Signature | Verified on `OS2.0.18.0` |
+| :--- | :--- | :--- | :--- |
+| 1 | `com.android.camera.data.data.config.ComponentConfigVideoQuality` | `isSupport60FPS(I, I, CameraCapabilities) -> Z` | Verified |
+| 2 | `com.android.camera.data.data.config.ComponentConfigVideoQuality` | `filterInByInitLimitationAndSpecifiedRange(I, QualityLimitation, List) -> Z` | Verified |
+| 3 | `com.android.camera.data.data.config.ComponentConfigVideoQuality$QualityLimitation` | `inRegion(I) -> Z` | Verified |
+| 4 | `com.android.camera.data.data.config.ComponentConfigVideoQuality$QualityLimitation` | `inRegion(I, I) -> Z` | Verified (Added) |
+| 5 | `com.android.camera.data.data.config.ComponentConfigVideoQuality` | `init4K(List, List, QualityLimitation, List, I, CameraCapabilities) -> V` | Verified |
+| 6 | `com.android.camera.data.data.config.ComponentConfigVideoSubFPS` | `generateFPSItems(SparseBooleanArray, QualityLimitation, I) -> V` | Verified |
+| 7 | `com.android.camera.data.data.config.ComponentConfigVideoQuality` | `checkValueValid(I, String) -> Z` | Verified |
+| 8 | `com.android.camera.data.data.config.ComponentConfigVideoQuality` | `isSupportSpecifiedVideoQuality(I, I, String) -> Z` | Verified |
+| 9 | `o000Oo0.OooO00o` (`DataItemFeature`) | `oo0oO0() -> Z` | Verified |
 
-### 4.2 Permanent Hardware Finetune Fix
-Applied via `/data/adb/service.d/99-hardware-finetune.sh`:
-1. **Removed `com.xiaomi.simactivate.service` from HyperCeiler Scope**: Prevents Vector from intercepting SIM service update events.
-2. **Disabled Xiaomi Auto-Updaters**: `com.xiaomi.mipicks` and `com.xiaomi.discover` disabled to eliminate unsolicited background APK staging.
-3. **`vm.min_free_kbytes = 32768`**: Increases emergency kernel page pool to prevent synchronous memory compaction deadlocks.
-4. **`vm.vfs_cache_pressure = 70`**: Preserves dentry and inode cache in RAM to eliminate VFS `walk_component` directory stalls.
-5. **`vm.swappiness = 60`**: Eliminates `kswapd0` 17%+ CPU thrashing on ZRAM.
+---
+
+## 5. Forensic Case Study: The F2FS Kernel Deadlock & Screen Freeze
+
+### 5.1 Root Cause Sequence
+During troubleshooting on `2026-09-07`, an F2FS directory inode deadlock occurred when `installd` (`rmPackageDir`) raced with `system_server` (`ApkAssets.nativeLoad`) while holding `WindowManagerGlobalLock`, causing `SystemUI` and `InputDispatcher` to freeze until MediaTek's `hang_detect` watchdog triggered a reboot.
+
+### 5.2 Permanent Resolution (`ruby_ultra_tune v3.2.0`)
+- Removed `com.xiaomi.simactivate.service` from aggressive Xposed scopes.
+- Disabled background auto-updaters (`com.xiaomi.mipicks`, `com.xiaomi.discover`).
+- Applied 6GB-calibrated VM watermarks (`vm.min_free_kbytes`, `vm.vfs_cache_pressure`, `vm.swappiness`) and F2FS GC tunings persistently via `ruby_ultra_tune v3.2.0`.

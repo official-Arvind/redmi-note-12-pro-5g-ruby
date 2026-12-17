@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Wallpapercropper support services.
 
 - **Package Identifier**: `com.android.wallpapercropper`
-- **Application UID / AppID**: `10229`
+- **Application UID / AppID**: `10228`
 - **Installation Path**: `/system_ext/priv-app/WallpaperCropper/WallpaperCropper.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -56,15 +56,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.wallpapercropper
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.wallpapercropper
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.wallpapercropper
+adb -s <DEVICE_SERIAL> shell pm enable com.android.wallpapercropper
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/WallpaperCropper/WallpaperCropper.apk .` and decompile using `jadx -d out com.android.wallpapercropper.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.wallpapercropper` or shared UID `10229`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s wallpapercropper:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/WallpaperCropper/WallpaperCropper.apk .` and decompile using `jadx -d out com.android.wallpapercropper.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.wallpapercropper` or shared UID `10228`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s wallpapercropper:V`

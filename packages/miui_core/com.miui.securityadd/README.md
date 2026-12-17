@@ -8,7 +8,7 @@ HyperOS internal subsystem component responsible for Securityadd functionality a
 
 - **Package Identifier**: `com.miui.securityadd`
 - **Application UID / AppID**: `10185`
-- **Installation Path**: `/data/app/~~GEOAWxhwvI7BBu_V4siQPA==/com.miui.securityadd-bhghrvKAr9eaz-BMX6NaDg==`
+- **Installation Path**: `/data/app/~~T1yakKUIxArAoNk2i_3-FQ==/com.miui.securityadd-OQrSLlp1XbQ6DKXINOkV1Q==/base.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `9.11.96-251014.1.1` (`91196`)
 - **SDK Compatibility**: Min SDK `21` / Target SDK `34` (Android 14 / Upside Down Cake)
@@ -91,9 +91,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - android.permission.GET_ACCOUNTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - disabledComponents:
 - com.miui.superpower.SuperPowerLauncherActivity
-- com.google.android.gms.measurement.AppMeasurementJobService
-- com.google.android.gms.measurement.AppMeasurementService
-- com.google.android.gms.measurement.AppMeasurementReceiver
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -107,15 +104,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.securityadd
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.securityadd
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.securityadd
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.securityadd
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~GEOAWxhwvI7BBu_V4siQPA==/com.miui.securityadd-bhghrvKAr9eaz-BMX6NaDg== .` and decompile using `jadx -d out com.miui.securityadd.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~T1yakKUIxArAoNk2i_3-FQ==/com.miui.securityadd-OQrSLlp1XbQ6DKXINOkV1Q==/base.apk .` and decompile using `jadx -d out com.miui.securityadd.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.securityadd` or shared UID `10185`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s securityadd:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s securityadd:V`

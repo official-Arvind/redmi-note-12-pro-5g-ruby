@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Corner support services.
 
 - **Package Identifier**: `com.android.internal.display.cutout.emulation.corner`
-- **Application UID / AppID**: `10008`
+- **Application UID / AppID**: `10009`
 - **Installation Path**: `/product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.internal.display.cutout.emulation.corner
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.internal.display.cutout.emulation.corner
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.internal.display.cutout.emulation.corner
+adb -s <DEVICE_SERIAL> shell pm enable com.android.internal.display.cutout.emulation.corner
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk .` and decompile using `jadx -d out com.android.internal.display.cutout.emulation.corner.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.internal.display.cutout.emulation.corner` or shared UID `10008`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s corner:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk .` and decompile using `jadx -d out com.android.internal.display.cutout.emulation.corner.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.internal.display.cutout.emulation.corner` or shared UID `10009`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s corner:V`

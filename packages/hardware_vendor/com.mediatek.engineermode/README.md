@@ -7,7 +7,7 @@
 MediaTek hardware engineering test utility, allowing direct interaction with MT6877 baseband, RF calibration, and sensor testing.
 
 - **Package Identifier**: `com.mediatek.engineermode`
-- **Application UID / AppID**: `10236`
+- **Application UID / AppID**: `10235`
 - **Installation Path**: `/system_ext/app/EngineerMode/EngineerMode.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`2`)
@@ -69,7 +69,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
@@ -88,15 +88,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: MediaTek hardware interface daemon / HAL service. Removal breaks hardware subsystem.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mediatek.engineermode
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mediatek.engineermode
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mediatek.engineermode
+adb -s <DEVICE_SERIAL> shell pm enable com.mediatek.engineermode
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/app/EngineerMode/EngineerMode.apk .` and decompile using `jadx -d out com.mediatek.engineermode.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.engineermode` or shared UID `10236`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s engineermode:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/app/EngineerMode/EngineerMode.apk .` and decompile using `jadx -d out com.mediatek.engineermode.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.engineermode` or shared UID `10235`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s engineermode:V`

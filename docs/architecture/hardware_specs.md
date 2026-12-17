@@ -6,7 +6,7 @@
 - **Model Number**: `22101316G` (Global / Regional variants: `22101316C`, `22101316I`)
 - **Board Platform**: `mt6877`
 - **SoC Model**: `MT6877V/TTZA` (MediaTek Dimensity 1080)
-- **Stock OS Version**: Xiaomi HyperOS 2.0 (`OS2.0.15.0.UMOIDXM`) on Android 14 (API 34, `UP1A.231005.007`)
+- **Stock OS Version**: Xiaomi HyperOS 2.0 (`OS2.0.18.0.UMOIDXM`) on Android 14 (API 34, `UP1A.231005.007`)
 
 ---
 

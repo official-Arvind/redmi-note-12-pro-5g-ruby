@@ -7,7 +7,7 @@
 Updatable Android APEX mainline module providing modular Rkpdapp runtime components.
 
 - **Package Identifier**: `com.android.rkpdapp`
-- **Application UID / AppID**: `10266`
+- **Application UID / AppID**: `10255`
 - **Installation Path**: `/apex/com.android.rkpd/priv-app/rkpdapp@UP1A.231005.007/rkpdapp.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -83,15 +83,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.rkpdapp
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.rkpdapp
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.rkpdapp
+adb -s <DEVICE_SERIAL> shell pm enable com.android.rkpdapp
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.rkpd/priv-app/rkpdapp@UP1A.231005.007/rkpdapp.apk .` and decompile using `jadx -d out com.android.rkpdapp.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.rkpdapp` or shared UID `10266`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s rkpdapp:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.rkpd/priv-app/rkpdapp@UP1A.231005.007/rkpdapp.apk .` and decompile using `jadx -d out com.android.rkpdapp.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.rkpdapp` or shared UID `10255`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s rkpdapp:V`

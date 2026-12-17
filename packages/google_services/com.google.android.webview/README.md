@@ -1,17 +1,17 @@
 # `com.google.android.webview`
 
-> **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `36` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
+> **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `37` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
 
 ## 1. Overview
 
 Google Mobile Services client/service supporting Webview integration on Android 14.
 
 - **Package Identifier**: `com.google.android.webview`
-- **Application UID / AppID**: `10201`
-- **Installation Path**: `/data/app/~~kUEL_B3cdgqP1y71QL1leg==/com.google.android.webview-UMJbBiBbizIoSXwtVcZ4zQ==`
+- **Application UID / AppID**: `10203`
+- **Installation Path**: `/data/app/~~Q68q9YYUyzMdk6xDyuAyzw==/com.google.android.webview-lF8hs0hFllZTl07phmvoCQ==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `151.0.7922.199` (`792219903`)
-- **SDK Compatibility**: Min SDK `32` / Target SDK `36` (Android 14 / Upside Down Cake)
+- **Version String**: `159.0.8154.60` (`815406003`)
+- **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -62,7 +62,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -76,15 +76,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.webview
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.webview
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.webview
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.webview
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~kUEL_B3cdgqP1y71QL1leg==/com.google.android.webview-UMJbBiBbizIoSXwtVcZ4zQ== .` and decompile using `jadx -d out com.google.android.webview.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.webview` or shared UID `10201`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s webview:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~Q68q9YYUyzMdk6xDyuAyzw==/com.google.android.webview-lF8hs0hFllZTl07phmvoCQ==/base.apk .` and decompile using `jadx -d out com.google.android.webview.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.webview` or shared UID `10203`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s webview:V`

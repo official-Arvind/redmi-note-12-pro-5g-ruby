@@ -7,8 +7,8 @@
 HyperOS internal subsystem component responsible for Cleaner functionality and Xiaomi cloud/system integration.
 
 - **Package Identifier**: `com.miui.cleaner`
-- **Application UID / AppID**: `10143`
-- **Installation Path**: `/data/app/~~OBYr_RgS_w66c3wn0tR29w==/com.miui.cleaner-xzPQG8Q19MFcPg1jGEp8pg==`
+- **Application UID / AppID**: `10142`
+- **Installation Path**: `/data/app/~~9nqNZ-sttfYbLJR-J97o3A==/com.miui.cleaner-2DBikeYibx2g__mYYVTigg==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `820.1.250814.release` (`100820`)
 - **SDK Compatibility**: Min SDK `24` / Target SDK `34` (Android 14 / Upside Down Cake)
@@ -105,22 +105,13 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - disabledComponents:
-- com.facebook.ads.AudienceNetworkContentProvider
-- com.yandex.mobile.ads.features.debugpanel.ui.IntegrationInspectorActivity
-- com.bytedance.sdk.openadsdk.activity.TTFullScreenExpressVideoActivity
-- com.facebook.ads.AudienceNetworkActivity
-- com.yandex.mobile.ads.common.AdActivity
-- com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity
-- com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity
-- com.bytedance.sdk.openadsdk.activity.TTAdActivity
-- com.bytedance.sdk.openadsdk.activity.TTInterstitialActivity
-- com.my.target.common.MyTargetContentProvider
-- com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider
-... and 19 more runtime permissions.
+- androidx.work.impl.background.systemalarm.RescheduleReceiver
+- enabledComponents:
+- androidx.work.impl.background.systemjob.SystemJobService
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -134,15 +125,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.cleaner
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.cleaner
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.cleaner
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.cleaner
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~OBYr_RgS_w66c3wn0tR29w==/com.miui.cleaner-xzPQG8Q19MFcPg1jGEp8pg== .` and decompile using `jadx -d out com.miui.cleaner.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.cleaner` or shared UID `10143`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s cleaner:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~9nqNZ-sttfYbLJR-J97o3A==/com.miui.cleaner-2DBikeYibx2g__mYYVTigg==/base.apk .` and decompile using `jadx -d out com.miui.cleaner.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.cleaner` or shared UID `10142`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s cleaner:V`

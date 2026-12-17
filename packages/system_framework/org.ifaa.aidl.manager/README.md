@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Manager support services.
 
 - **Package Identifier**: `org.ifaa.aidl.manager`
-- **Application UID / AppID**: `10124`
+- **Application UID / AppID**: `10125`
 - **Installation Path**: `/vendor/app/IFAAService/IFAAService.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `12` (`31`)
@@ -42,7 +42,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -55,15 +55,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 org.ifaa.aidl.manager
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 org.ifaa.aidl.manager
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable org.ifaa.aidl.manager
+adb -s <DEVICE_SERIAL> shell pm enable org.ifaa.aidl.manager
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /vendor/app/IFAAService/IFAAService.apk .` and decompile using `jadx -d out org.ifaa.aidl.manager.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `org.ifaa.aidl.manager` or shared UID `10124`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s manager:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /vendor/app/IFAAService/IFAAService.apk .` and decompile using `jadx -d out org.ifaa.aidl.manager.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `org.ifaa.aidl.manager` or shared UID `10125`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s manager:V`

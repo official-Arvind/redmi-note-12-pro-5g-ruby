@@ -8,8 +8,8 @@ HyperOS internal subsystem component responsible for Mi Connect Service function
 
 - **Package Identifier**: `com.xiaomi.mi_connect_service`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
-- **Installation Path**: `/data/app/~~TjwsvMA7spMnV8CWReKqOA==/com.xiaomi.mi_connect_service-KDQe15GvPGqXdFuKTWhhXg==`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
+- **Installation Path**: `/data/app/~~BA5XIKm7TVFzvcttDBuHdw==/com.xiaomi.mi_connect_service-uEZCZnM2YzltbnlOaDoQOg==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `4.2.215.10` (`4002215`)
 - **SDK Compatibility**: Min SDK `28` / Target SDK `34` (Android 14 / Upside Down Cake)
@@ -94,15 +94,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.xiaomi.mi_connect_service
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.xiaomi.mi_connect_service
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.xiaomi.mi_connect_service
+adb -s <DEVICE_SERIAL> shell pm enable com.xiaomi.mi_connect_service
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~TjwsvMA7spMnV8CWReKqOA==/com.xiaomi.mi_connect_service-KDQe15GvPGqXdFuKTWhhXg== .` and decompile using `jadx -d out com.xiaomi.mi_connect_service.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~BA5XIKm7TVFzvcttDBuHdw==/com.xiaomi.mi_connect_service-uEZCZnM2YzltbnlOaDoQOg==/base.apk .` and decompile using `jadx -d out com.xiaomi.mi_connect_service.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.mi_connect_service` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s mi_connect_service:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s mi_connect_service:V`

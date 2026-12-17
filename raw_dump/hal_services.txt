@@ -1,352 +1,359 @@
-﻿| All HIDL binderized services (registered with hwservicemanager)
+| All HIDL binderized services (registered with hwservicemanager)
 VINTF R Interface                                                                             Thread Use Server Clients
-FM    ? android.frameworks.cameraservice.service@2.0::ICameraService/default                  N/A        N/A    
-FM    ? android.frameworks.cameraservice.service@2.1::ICameraService/default                  N/A        N/A    
-FM    ? android.frameworks.cameraservice.service@2.2::ICameraService/default                  N/A        N/A    
-FM    ? android.frameworks.displayservice@1.0::IDisplayService/default                        N/A        N/A    
-FM    ? android.frameworks.schedulerservice@1.0::ISchedulingPolicyService/default             N/A        N/A    
-FM    ? android.frameworks.sensorservice@1.0::ISensorManager/default                          N/A        N/A    
-FM    ? android.frameworks.stats@1.0::IStats/default                                          N/A        N/A    
-DM,FC ? android.hardware.audio.effect@7.0::IEffectsFactory/default                            N/A        N/A    
-DM,FC ? android.hardware.audio@7.0::IDevicesFactory/default                                   N/A        N/A    
-DM,FC ? android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default           N/A        N/A    
-DM,FC ? android.hardware.bluetooth.audio@2.0::IBluetoothAudioProvidersFactory/default         N/A        N/A    
-DM,FC ? android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default         N/A        N/A    
-DM,FC ? android.hardware.bluetooth@1.0::IBluetoothHci/default                                 N/A        N/A    
-DM,FC ? android.hardware.bluetooth@1.1::IBluetoothHci/default                                 N/A        N/A    
-DM    ? android.hardware.boot@1.0::IBootControl/default                                       N/A        N/A    
-DM,FC ? android.hardware.boot@1.1::IBootControl/default                                       N/A        N/A    
-DM,FC ? android.hardware.boot@1.2::IBootControl/default                                       N/A        N/A    
-DM,FC ? android.hardware.camera.provider@2.4::ICameraProvider/internal/0                      N/A        N/A    
-DM,FC ? android.hardware.camera.provider@2.5::ICameraProvider/internal/0                      N/A        N/A    
-DM,FC ? android.hardware.camera.provider@2.6::ICameraProvider/internal/0                      N/A        N/A    
-DM    Y android.hardware.drm@1.0::ICryptoFactory/clearkey                                     N/A        1232   
-DM    Y android.hardware.drm@1.0::ICryptoFactory/widevine                                     N/A        1233   
-DM    Y android.hardware.drm@1.0::IDrmFactory/clearkey                                        N/A        1232   
-DM    Y android.hardware.drm@1.0::IDrmFactory/widevine                                        N/A        1233   
-DM    Y android.hardware.drm@1.1::ICryptoFactory/clearkey                                     N/A        1232   
-DM    Y android.hardware.drm@1.1::ICryptoFactory/widevine                                     N/A        1233   
-DM    Y android.hardware.drm@1.1::IDrmFactory/clearkey                                        N/A        1232   
-DM    Y android.hardware.drm@1.1::IDrmFactory/widevine                                        N/A        1233   
-DM    Y android.hardware.drm@1.2::ICryptoFactory/clearkey                                     N/A        1232   
-DM    Y android.hardware.drm@1.2::ICryptoFactory/widevine                                     N/A        1233   
-DM    Y android.hardware.drm@1.2::IDrmFactory/clearkey                                        N/A        1232   
-DM    Y android.hardware.drm@1.2::IDrmFactory/widevine                                        N/A        1233   
-DM,FC Y android.hardware.drm@1.3::ICryptoFactory/clearkey                                     N/A        1232   
-DM,FC Y android.hardware.drm@1.3::ICryptoFactory/widevine                                     N/A        1233   
-DM,FC Y android.hardware.drm@1.3::IDrmFactory/clearkey                                        N/A        1232   
-DM,FC Y android.hardware.drm@1.3::IDrmFactory/widevine                                        N/A        1233   
-DM,FC Y android.hardware.drm@1.4::ICryptoFactory/clearkey                                     N/A        1232   
-DM,FC Y android.hardware.drm@1.4::ICryptoFactory/widevine                                     N/A        1233   
-DM,FC Y android.hardware.drm@1.4::IDrmFactory/clearkey                                        N/A        1232   
-DM,FC Y android.hardware.drm@1.4::IDrmFactory/widevine                                        N/A        1233   
-DM    ? android.hardware.dumpstate@1.0::IDumpstateDevice/default                              N/A        N/A    
-DM,FC ? android.hardware.dumpstate@1.1::IDumpstateDevice/default                              N/A        N/A    
-DM,FC ? android.hardware.gatekeeper@1.0::IGatekeeper/default                                  N/A        N/A    
-DM    ? android.hardware.gnss@1.0::IGnss/default                                              N/A        N/A    
-DM    ? android.hardware.gnss@1.1::IGnss/default                                              N/A        N/A    
-DM,FC ? android.hardware.gnss@2.0::IGnss/default                                              N/A        N/A    
-DM,FC ? android.hardware.gnss@2.1::IGnss/default                                              N/A        N/A    
-DM,FC Y android.hardware.graphics.allocator@4.0::IAllocator/default                           N/A        1240   
-DM,FC ? android.hardware.graphics.composer@2.1::IComposer/default                             N/A        N/A    
-DM,FC ? android.hardware.graphics.composer@2.2::IComposer/default                             N/A        N/A    
-DM,FC ? android.hardware.graphics.composer@2.3::IComposer/default                             N/A        N/A    
-DM    ? android.hardware.health@2.0::IHealth/default                                          N/A        N/A    
-DM,FC ? android.hardware.health@2.1::IHealth/default                                          N/A        N/A    
-DM,FC ? android.hardware.ir@1.0::IConsumerIr/default                                          N/A        N/A    
-DM,FC ? android.hardware.keymaster@4.0::IKeymasterDevice/default                              N/A        N/A    
-DM,FC ? android.hardware.keymaster@4.1::IKeymasterDevice/default                              N/A        N/A    
-DM,FC Y android.hardware.media.c2@1.0::IComponentStore/default                                N/A        1245   
-FM    Y android.hardware.media.c2@1.0::IComponentStore/software                               N/A        1729   
-DM,FC Y android.hardware.media.c2@1.1::IComponentStore/default                                N/A        1245   
-FM    Y android.hardware.media.c2@1.1::IComponentStore/software                               N/A        1729   
-FM    Y android.hardware.media.c2@1.2::IComponentStore/software                               N/A        1729   
-DM,FC Y android.hardware.media.omx@1.0::IOmx/default                                          N/A        1644   
-DM,FC Y android.hardware.media.omx@1.0::IOmxStore/default                                     N/A        1644   
-DM,FC ? android.hardware.memtrack@1.0::IMemtrack/default                                      N/A        N/A    
-DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/mtk-dsp                                  N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/mtk-gpu                                  N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/mtk-mdla                                 N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/mtk-neuron                               N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/mtk-dsp                                  N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/mtk-gpu                                  N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/mtk-mdla                                 N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/mtk-neuron                               N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/mtk-dsp                                  N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/mtk-gpu                                  N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/mtk-mdla                                 N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/mtk-neuron                               N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/mtk-dsp                                  N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/mtk-gpu                                  N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/mtk-mdla                                 N/A        1562   
-DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/mtk-neuron                               N/A        1562   
-DM,FC ? android.hardware.nfc@1.0::INfc/default                                                N/A        N/A    
-DM,FC ? android.hardware.nfc@1.1::INfc/default                                                N/A        N/A    
-DM,FC ? android.hardware.nfc@1.2::INfc/default                                                N/A        N/A    
-DM    ? android.hardware.radio.config@1.0::IRadioConfig/default                               N/A        N/A    
-DM,FC ? android.hardware.radio.config@1.1::IRadioConfig/default                               N/A        N/A    
-DM,FC ? android.hardware.radio.config@1.3::IRadioConfig/default                               N/A        N/A    
-DM    ? android.hardware.radio@1.0::IRadio/em1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.0::IRadio/em2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.0::IRadio/imsAospSlot1                                       N/A        N/A    
-DM    ? android.hardware.radio@1.0::IRadio/imsAospSlot2                                       N/A        N/A    
-DM    ? android.hardware.radio@1.0::IRadio/se1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.0::IRadio/se2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.0::IRadio/slot1                                              N/A        N/A    
-DM    ? android.hardware.radio@1.0::IRadio/slot2                                              N/A        N/A    
-DM    ? android.hardware.radio@1.0::ISap/slot1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.0::ISap/slot2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.1::IRadio/em1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.1::IRadio/em2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.1::IRadio/imsAospSlot1                                       N/A        N/A    
-DM    ? android.hardware.radio@1.1::IRadio/imsAospSlot2                                       N/A        N/A    
-DM    ? android.hardware.radio@1.1::IRadio/se1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.1::IRadio/se2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.1::IRadio/slot1                                              N/A        N/A    
-DM    ? android.hardware.radio@1.1::IRadio/slot2                                              N/A        N/A    
-DM    ? android.hardware.radio@1.1::ISap/slot1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.1::ISap/slot2                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::IRadio/em1                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::IRadio/em2                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::IRadio/imsAospSlot1                                       N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::IRadio/imsAospSlot2                                       N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::IRadio/se1                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::IRadio/se2                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::IRadio/slot1                                              N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::IRadio/slot2                                              N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::ISap/slot1                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.2::ISap/slot2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.3::IRadio/em1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.3::IRadio/em2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.3::IRadio/imsAospSlot1                                       N/A        N/A    
-DM    ? android.hardware.radio@1.3::IRadio/imsAospSlot2                                       N/A        N/A    
-DM    ? android.hardware.radio@1.3::IRadio/se1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.3::IRadio/se2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.3::IRadio/slot1                                              N/A        N/A    
-DM    ? android.hardware.radio@1.3::IRadio/slot2                                              N/A        N/A    
-DM    ? android.hardware.radio@1.4::IRadio/em1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.4::IRadio/em2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.4::IRadio/imsAospSlot1                                       N/A        N/A    
-DM    ? android.hardware.radio@1.4::IRadio/imsAospSlot2                                       N/A        N/A    
-DM    ? android.hardware.radio@1.4::IRadio/se1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.4::IRadio/se2                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.4::IRadio/slot1                                              N/A        N/A    
-DM,FC ? android.hardware.radio@1.4::IRadio/slot2                                              N/A        N/A    
-DM    ? android.hardware.radio@1.5::IRadio/em1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.5::IRadio/em2                                                N/A        N/A    
-DM    ? android.hardware.radio@1.5::IRadio/imsAospSlot1                                       N/A        N/A    
-DM    ? android.hardware.radio@1.5::IRadio/imsAospSlot2                                       N/A        N/A    
-DM    ? android.hardware.radio@1.5::IRadio/se1                                                N/A        N/A    
-DM    ? android.hardware.radio@1.5::IRadio/se2                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.5::IRadio/slot1                                              N/A        N/A    
-DM,FC ? android.hardware.radio@1.5::IRadio/slot2                                              N/A        N/A    
-DM,FC ? android.hardware.radio@1.6::IRadio/em1                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.6::IRadio/em2                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.6::IRadio/imsAospSlot1                                       N/A        N/A    
-DM,FC ? android.hardware.radio@1.6::IRadio/imsAospSlot2                                       N/A        N/A    
-DM,FC ? android.hardware.radio@1.6::IRadio/se1                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.6::IRadio/se2                                                N/A        N/A    
-DM,FC ? android.hardware.radio@1.6::IRadio/slot1                                              N/A        N/A    
-DM,FC ? android.hardware.radio@1.6::IRadio/slot2                                              N/A        N/A    
-DM,FC ? android.hardware.secure_element@1.0::ISecureElement/SIM1                              N/A        N/A    
-DM,FC ? android.hardware.secure_element@1.0::ISecureElement/SIM2                              N/A        N/A    
-DM,FC ? android.hardware.secure_element@1.1::ISecureElement/SIM1                              N/A        N/A    
-DM,FC ? android.hardware.secure_element@1.1::ISecureElement/SIM2                              N/A        N/A    
-DM,FC ? android.hardware.secure_element@1.2::ISecureElement/SIM1                              N/A        N/A    
-DM,FC ? android.hardware.secure_element@1.2::ISecureElement/SIM2                              N/A        N/A    
-DM,FC ? android.hardware.sensors@2.0::ISensors/default                                        N/A        N/A    
-DM,FC ? android.hardware.soundtrigger@2.0::ISoundTriggerHw/default                            N/A        N/A    
-DM,FC ? android.hardware.soundtrigger@2.1::ISoundTriggerHw/default                            N/A        N/A    
-DM,FC ? android.hardware.soundtrigger@2.2::ISoundTriggerHw/default                            N/A        N/A    
-DM,FC ? android.hardware.soundtrigger@2.3::ISoundTriggerHw/default                            N/A        N/A    
-DM    ? android.hardware.thermal@1.0::IThermal/default                                        N/A        N/A    
-DM,FC ? android.hardware.thermal@2.0::IThermal/default                                        N/A        N/A    
-DM,FC ? android.hardware.usb.gadget@1.0::IUsbGadget/default                                   N/A        N/A    
-DM,FC ? android.hardware.usb.gadget@1.1::IUsbGadget/default                                   N/A        N/A    
-DM,FC ? android.hardware.usb@1.0::IUsb/default                                                N/A        N/A    
-DM,FC ? android.hardware.usb@1.1::IUsb/default                                                N/A        N/A    
-DM,FC ? android.hardware.usb@1.2::IUsb/default                                                N/A        N/A    
-DM,FC ? android.hardware.usb@1.3::IUsb/default                                                N/A        N/A    
-DM,FC ? android.hardware.wifi.hostapd@1.0::IHostapd/default                                   N/A        N/A    
-DM,FC ? android.hardware.wifi.hostapd@1.1::IHostapd/default                                   N/A        N/A    
-DM,FC ? android.hardware.wifi.hostapd@1.2::IHostapd/default                                   N/A        N/A    
-DM,FC ? android.hardware.wifi.hostapd@1.3::IHostapd/default                                   N/A        N/A    
-DM,FC ? android.hardware.wifi@1.0::IWifi/default                                              N/A        N/A    
-DM,FC ? android.hardware.wifi@1.1::IWifi/default                                              N/A        N/A    
-DM,FC ? android.hardware.wifi@1.2::IWifi/default                                              N/A        N/A    
-DM,FC ? android.hardware.wifi@1.3::IWifi/default                                              N/A        N/A    
-DM,FC ? android.hardware.wifi@1.4::IWifi/default                                              N/A        N/A    
-DM,FC ? android.hardware.wifi@1.5::IWifi/default                                              N/A        N/A    
-FM    Y android.hidl.allocator@1.0::IAllocator/ashmem                                         N/A        1228   
-X     ? android.hidl.base@1.0::IBase/AgpsDebugInterface                                       N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/AgpsInterface                                            N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/SIM1                                                     N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/SIM2                                                     N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/ashmem                                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/clearkey                                                 N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/default                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/em1                                                      N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/em2                                                      N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/imsAospSlot1                                             N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/imsAospSlot2                                             N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/imsSlot1                                                 N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/imsSlot2                                                 N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/internal/0                                               N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk-dsp                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk-gpu                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk-mdla                                                 N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk-neuron                                               N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkAssist1                                               N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkAssist2                                               N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkCap1                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkCap2                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkEm1                                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkEm2                                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkRcs1                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkRcs2                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkRsu1                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkRsu2                                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkSe1                                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkSe2                                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkSlot1                                                 N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkSlot2                                                 N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkSmartRatSwitch1                                       N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtkSmartRatSwitch2                                       N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_agps2framework                                       N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_agpsd2debugService                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_debugService2agpsd                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_debugService2mnld                                    N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_framework2agps                                       N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_lbs_log_v2s                                          N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_lppe_socket_agps                                     N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_lppe_socket_bt                                       N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_lppe_socket_ipaddr                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_lppe_socket_lbs                                      N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_lppe_socket_network                                  N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_lppe_socket_sensor                                   N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_lppe_socket_wlan                                     N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_meta2mnld                                            N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_mnld2debugService                                    N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_mnld2mtklogger                                       N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_mnld2nlputils                                        N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/mtk_mtklogger2mnld                                       N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/se1                                                      N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/se2                                                      N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/slot1                                                    N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/slot2                                                    N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/software                                                 N/A        N/A    
-X     ? android.hidl.base@1.0::IBase/widevine                                                 N/A        N/A    
-FM    Y android.hidl.manager@1.0::IServiceManager/default                                     N/A        539    
-FM    Y android.hidl.manager@1.1::IServiceManager/default                                     N/A        539    
-FM    Y android.hidl.manager@1.2::IServiceManager/default                                     N/A        539    
-FM    Y android.hidl.token@1.0::ITokenManager/default                                         N/A        539    
-FM    ? android.system.net.netd@1.0::INetd/default                                            N/A        N/A    
-FM    ? android.system.net.netd@1.1::INetd/default                                            N/A        N/A    
-FM    ? android.system.suspend@1.0::ISystemSuspend/default                                    N/A        N/A    
-FM    ? android.system.wifi.keystore@1.0::IKeystore/default                                   N/A        N/A    
-DM,FC ? com.fingerprints.extension@3.0::IFingerprintNavigation/default                        N/A        N/A    
-DM,FC ? com.fingerprints.extension@3.0::IFingerprintSensorTest/default                        N/A        N/A    
-DM,FC ? vendor.dolby.hardware.dms@2.0::IDms/default                                           N/A        N/A    
-DM,FC Y vendor.mediatek.hardware.apuware.apusys@2.0::INeuronApusys/default                    N/A        1562   
-DM,FC Y vendor.mediatek.hardware.apuware.apusys@2.1::INeuronApusys/default                    N/A        1562   
-DM,FC Y vendor.mediatek.hardware.apuware.utils@2.0::IApuwareUtils/default                     N/A        1562   
-DM,FC Y vendor.mediatek.hardware.apuware.xrp@2.0::INeuronXrp/default                          N/A        1562   
-DM,FC ? vendor.mediatek.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.camera.atms@1.0::IATMs/default                               N/A        N/A    
-DM    ? vendor.mediatek.hardware.camera.isphal@1.0::IISPModule/internal/0                     N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.composer_ext@1.0::IComposerExt/default                       N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/AgpsDebugInterface                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/AgpsInterface                                  N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_agps2framework                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_agpsd2debugService                         N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_debugService2agpsd                         N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_debugService2mnld                          N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_framework2agps                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lbs_log_v2s                                N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_agps                           N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_bt                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_ipaddr                         N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_lbs                            N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_network                        N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_sensor                         N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_wlan                           N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_meta2mnld                                  N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2debugService                          N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2mtklogger                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2nlputils                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mtklogger2mnld                             N/A        N/A    
-DM    Y vendor.mediatek.hardware.mtkpower@1.0::IMtkPerf/default                               N/A        1265   
-DM    Y vendor.mediatek.hardware.mtkpower@1.0::IMtkPower/default                              N/A        1265   
-DM    Y vendor.mediatek.hardware.mtkpower@1.1::IMtkPerf/default                               N/A        1265   
-DM    Y vendor.mediatek.hardware.mtkpower@1.1::IMtkPower/default                              N/A        1265   
-DM,FC Y vendor.mediatek.hardware.mtkpower@1.2::IMtkPerf/default                               N/A        1265   
-DM,FC Y vendor.mediatek.hardware.mtkpower@1.2::IMtkPower/default                              N/A        1265   
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot1                         N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot2                         N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist1                       N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist2                       N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap1                          N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap2                          N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm1                           N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm2                           N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs1                          N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs2                          N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu1                          N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu2                          N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe1                           N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe2                           N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot1                         N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot2                         N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch1               N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch2               N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.netdagent@1.0::INetdagent/default                            N/A        N/A    
-DM    ? vendor.mediatek.hardware.nvram@1.0::INvram/default                                    N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.nvram@1.1::INvram/default                                    N/A        N/A    
-DM    ? vendor.mediatek.hardware.pq@2.0::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.10::IPictureQuality/default                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.11::IPictureQuality/default                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.12::IPictureQuality/default                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.13::IPictureQuality/default                             N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.14::IPictureQuality/default                             N/A        N/A    
-DM    ? vendor.mediatek.hardware.pq@2.1::IPictureQuality/default                              N/A        N/A    
-DM    ? vendor.mediatek.hardware.pq@2.2::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.3::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.4::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.5::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.6::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.7::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.8::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.pq@2.9::IPictureQuality/default                              N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.videotelephony@1.0::IVideoTelephony/default                  N/A        N/A    
-DM,FC ? vendor.mediatek.hardware.wifi.hostapd_ext@1.0::IHostapdVendor/default                 N/A        N/A    
-DM,FC ? vendor.microtrust.hardware.soter@1.0::ISoter/default                                  N/A        N/A    
-DM,FC ? vendor.microtrust.hardware.thh@2.0::IThhDevice/default                                N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.cld@1.0::ICld/default                                          N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.displayfeature@1.0::IDisplayFeature/default                    N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.dtool@1.0::IDtool/default                                      N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.fingerprintextension@1.0::IXiaomiFingerprint/default           N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.fx.tunnel@1.0::IMiFxTunnel/default                             N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.mfidoca@1.0::IFidoService/default                              N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.micharge@1.0::IMiCharge/default                                N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.mimd@1.0::IMimd/default                                        N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.misys@1.0::IMiSys/default                                      N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.misys@2.0::IMiSys/default                                      N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.misys@3.0::IMiSys/default                                      N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.misys@4.0::IMiSys/default                                      N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.mlipay@1.0::IMlipayService/default                             N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.mlipay@1.1::IMlipayService/default                             N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.mtdservice@1.0::IMTService/default                             N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.mtdservice@1.1::IMTService/default                             N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.mtdservice@1.2::IMTService/default                             N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.mtdservice@1.3::IMTService/default                             N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.otrpagent@2.0::IOTrPAgent/default                              N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.tidaservice@1.0::ITidaService/default                          N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.tidaservice@1.1::ITidaService/default                          N/A        N/A    
-DM,FC ? vendor.xiaomi.hardware.vsimapp@1.0::IVSIMService/default                              N/A        N/A    
-DM,FC ? vendor.xiaomi.hw.touchfeature@1.0::ITouchFeature/default                              N/A        N/A    
-DM,FC ? vendor.xiaomi.sensor.citsensorservice@1.1::ICitSensorService/default                  N/A        N/A    
-DM,FC ? vendor.xiaomi.sensor.communicate@1.0::ISensorCommunicate/default                      N/A        N/A    
+FM    Y android.frameworks.cameraservice.service@2.0::ICameraService/default                  0/5        6833   
+FM    Y android.frameworks.cameraservice.service@2.1::ICameraService/default                  0/5        6833   
+FM    Y android.frameworks.cameraservice.service@2.2::ICameraService/default                  0/5        6833   
+FM    Y android.frameworks.displayservice@1.0::IDisplayService/default                        0/1        1158   
+FM    Y android.frameworks.schedulerservice@1.0::ISchedulingPolicyService/default             0/5        7226   
+FM    Y android.frameworks.sensorservice@1.0::ISensorManager/default                          0/5        7226   
+FM    Y android.frameworks.stats@1.0::IStats/default                                          0/5        7226   
+DM,FC Y android.hardware.audio.effect@7.0::IEffectsFactory/default                            0/11       6867   
+DM,FC Y android.hardware.audio@7.0::IDevicesFactory/default                                   0/11       6867   
+DM,FC Y android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default           0/2        1594   
+DM,FC Y android.hardware.bluetooth.audio@2.0::IBluetoothAudioProvidersFactory/default         0/11       6867   
+DM,FC Y android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default         0/11       6867   
+DM,FC Y android.hardware.bluetooth@1.0::IBluetoothHci/default                                 0/3        1059   
+DM,FC Y android.hardware.bluetooth@1.1::IBluetoothHci/default                                 0/3        1059   
+DM    Y android.hardware.boot@1.0::IBootControl/default                                       0/1        556    
+DM,FC Y android.hardware.boot@1.1::IBootControl/default                                       0/1        556    
+DM,FC Y android.hardware.boot@1.2::IBootControl/default                                       0/1        556    
+DM,FC Y android.hardware.camera.provider@2.4::ICameraProvider/internal/0                      0/9        1477   
+DM,FC Y android.hardware.camera.provider@2.5::ICameraProvider/internal/0                      0/9        1477   
+DM,FC Y android.hardware.camera.provider@2.6::ICameraProvider/internal/0                      0/9        1477   
+DM    Y android.hardware.drm@1.0::ICryptoFactory/clearkey                                     0/3        1060   
+DM    Y android.hardware.drm@1.0::ICryptoFactory/widevine                                     0/7        1061   
+DM    Y android.hardware.drm@1.0::IDrmFactory/clearkey                                        0/3        1060   
+DM    Y android.hardware.drm@1.0::IDrmFactory/widevine                                        0/7        1061   
+DM    Y android.hardware.drm@1.1::ICryptoFactory/clearkey                                     0/3        1060   
+DM    Y android.hardware.drm@1.1::ICryptoFactory/widevine                                     0/7        1061   
+DM    Y android.hardware.drm@1.1::IDrmFactory/clearkey                                        0/3        1060   
+DM    Y android.hardware.drm@1.1::IDrmFactory/widevine                                        0/7        1061   
+DM    Y android.hardware.drm@1.2::ICryptoFactory/clearkey                                     0/3        1060   
+DM    Y android.hardware.drm@1.2::ICryptoFactory/widevine                                     0/7        1061   
+DM    Y android.hardware.drm@1.2::IDrmFactory/clearkey                                        0/3        1060   
+DM    Y android.hardware.drm@1.2::IDrmFactory/widevine                                        0/7        1061   
+DM,FC Y android.hardware.drm@1.3::ICryptoFactory/clearkey                                     0/3        1060   
+DM,FC Y android.hardware.drm@1.3::ICryptoFactory/widevine                                     0/7        1061   
+DM,FC Y android.hardware.drm@1.3::IDrmFactory/clearkey                                        0/3        1060   
+DM,FC Y android.hardware.drm@1.3::IDrmFactory/widevine                                        0/7        1061   
+DM,FC Y android.hardware.drm@1.4::ICryptoFactory/clearkey                                     0/3        1060   
+DM,FC Y android.hardware.drm@1.4::ICryptoFactory/widevine                                     0/7        1061   
+DM,FC Y android.hardware.drm@1.4::IDrmFactory/clearkey                                        0/3        1060   
+DM,FC Y android.hardware.drm@1.4::IDrmFactory/widevine                                        0/7        1061   
+DM    Y android.hardware.dumpstate@1.0::IDumpstateDevice/default                              0/1        1062   
+DM,FC Y android.hardware.dumpstate@1.1::IDumpstateDevice/default                              0/1        1062   
+DM,FC Y android.hardware.gatekeeper@1.0::IGatekeeper/default                                  0/1        1063   
+DM    Y android.hardware.gnss@1.0::IGnss/default                                              0/1        1064   
+DM    Y android.hardware.gnss@1.1::IGnss/default                                              0/1        1064   
+DM,FC Y android.hardware.gnss@2.0::IGnss/default                                              0/1        1064   
+DM,FC Y android.hardware.gnss@2.1::IGnss/default                                              0/1        1064   
+DM,FC Y android.hardware.graphics.allocator@4.0::IAllocator/default                           0/4        1065   
+DM,FC Y android.hardware.graphics.composer@2.1::IComposer/default                             0/4        1066   
+DM,FC Y android.hardware.graphics.composer@2.2::IComposer/default                             0/4        1066   
+DM,FC Y android.hardware.graphics.composer@2.3::IComposer/default                             0/4        1066   
+DM    Y android.hardware.health@2.0::IHealth/default                                          1/1        1069   
+DM,FC Y android.hardware.health@2.1::IHealth/default                                          1/1        1069   
+DM,FC Y android.hardware.ir@1.0::IConsumerIr/default                                          0/1        1072   
+DM,FC Y android.hardware.keymaster@4.0::IKeymasterDevice/default                              0/1        626    
+DM,FC Y android.hardware.keymaster@4.1::IKeymasterDevice/default                              0/1        626    
+DM,FC Y android.hardware.media.c2@1.0::IComponentStore/default                                0/8        1073   
+FM    Y android.hardware.media.c2@1.0::IComponentStore/software                               1/26       1522   
+DM,FC Y android.hardware.media.c2@1.1::IComponentStore/default                                0/8        1073   
+FM    Y android.hardware.media.c2@1.1::IComponentStore/software                               1/26       1522   
+FM    Y android.hardware.media.c2@1.2::IComponentStore/software                               1/26       1522   
+DM,FC Y android.hardware.media.omx@1.0::IOmx/default                                          0/5        1469   
+DM,FC Y android.hardware.media.omx@1.0::IOmxStore/default                                     0/5        1469   
+DM,FC Y android.hardware.memtrack@1.0::IMemtrack/default                                      0/1        1074   
+DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/mtk-dsp                                  0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/mtk-gpu                                  0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/mtk-mdla                                 0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/mtk-neuron                               0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/mtk-dsp                                  0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/mtk-gpu                                  0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/mtk-mdla                                 0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/mtk-neuron                               0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/mtk-dsp                                  0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/mtk-gpu                                  0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/mtk-mdla                                 0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/mtk-neuron                               0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/mtk-dsp                                  0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/mtk-gpu                                  0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/mtk-mdla                                 0/4        1374   
+DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/mtk-neuron                               0/4        1374   
+DM,FC Y android.hardware.nfc@1.0::INfc/default                                                0/1        599    
+DM,FC Y android.hardware.nfc@1.1::INfc/default                                                0/1        599    
+DM,FC Y android.hardware.nfc@1.2::INfc/default                                                0/1        599    
+DM    Y android.hardware.radio.config@1.0::IRadioConfig/default                               0/1        25023  
+DM,FC Y android.hardware.radio.config@1.1::IRadioConfig/default                               0/1        25023  
+DM,FC Y android.hardware.radio.config@1.3::IRadioConfig/default                               0/1        25023  
+DM    Y android.hardware.radio@1.0::IRadio/em1                                                0/1        25023  
+DM    Y android.hardware.radio@1.0::IRadio/em2                                                0/1        25023  
+DM    Y android.hardware.radio@1.0::IRadio/imsAospSlot1                                       0/1        25023  
+DM    Y android.hardware.radio@1.0::IRadio/imsAospSlot2                                       0/1        25023  
+DM    Y android.hardware.radio@1.0::IRadio/se1                                                0/1        25023  
+DM    Y android.hardware.radio@1.0::IRadio/se2                                                0/1        25023  
+DM    Y android.hardware.radio@1.0::IRadio/slot1                                              0/1        25023  
+DM    Y android.hardware.radio@1.0::IRadio/slot2                                              0/1        25023  
+DM    Y android.hardware.radio@1.0::ISap/slot1                                                0/1        25023  
+DM    Y android.hardware.radio@1.0::ISap/slot2                                                0/1        25023  
+DM    Y android.hardware.radio@1.1::IRadio/em1                                                0/1        25023  
+DM    Y android.hardware.radio@1.1::IRadio/em2                                                0/1        25023  
+DM    Y android.hardware.radio@1.1::IRadio/imsAospSlot1                                       0/1        25023  
+DM    Y android.hardware.radio@1.1::IRadio/imsAospSlot2                                       0/1        25023  
+DM    Y android.hardware.radio@1.1::IRadio/se1                                                0/1        25023  
+DM    Y android.hardware.radio@1.1::IRadio/se2                                                0/1        25023  
+DM    Y android.hardware.radio@1.1::IRadio/slot1                                              0/1        25023  
+DM    Y android.hardware.radio@1.1::IRadio/slot2                                              0/1        25023  
+DM    Y android.hardware.radio@1.1::ISap/slot1                                                0/1        25023  
+DM    Y android.hardware.radio@1.1::ISap/slot2                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.2::IRadio/em1                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.2::IRadio/em2                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.2::IRadio/imsAospSlot1                                       0/1        25023  
+DM,FC Y android.hardware.radio@1.2::IRadio/imsAospSlot2                                       0/1        25023  
+DM,FC Y android.hardware.radio@1.2::IRadio/se1                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.2::IRadio/se2                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.2::IRadio/slot1                                              0/1        25023  
+DM,FC Y android.hardware.radio@1.2::IRadio/slot2                                              0/1        25023  
+DM,FC Y android.hardware.radio@1.2::ISap/slot1                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.2::ISap/slot2                                                0/1        25023  
+DM    Y android.hardware.radio@1.3::IRadio/em1                                                0/1        25023  
+DM    Y android.hardware.radio@1.3::IRadio/em2                                                0/1        25023  
+DM    Y android.hardware.radio@1.3::IRadio/imsAospSlot1                                       0/1        25023  
+DM    Y android.hardware.radio@1.3::IRadio/imsAospSlot2                                       0/1        25023  
+DM    Y android.hardware.radio@1.3::IRadio/se1                                                0/1        25023  
+DM    Y android.hardware.radio@1.3::IRadio/se2                                                0/1        25023  
+DM    Y android.hardware.radio@1.3::IRadio/slot1                                              0/1        25023  
+DM    Y android.hardware.radio@1.3::IRadio/slot2                                              0/1        25023  
+DM    Y android.hardware.radio@1.4::IRadio/em1                                                0/1        25023  
+DM    Y android.hardware.radio@1.4::IRadio/em2                                                0/1        25023  
+DM    Y android.hardware.radio@1.4::IRadio/imsAospSlot1                                       0/1        25023  
+DM    Y android.hardware.radio@1.4::IRadio/imsAospSlot2                                       0/1        25023  
+DM    Y android.hardware.radio@1.4::IRadio/se1                                                0/1        25023  
+DM    Y android.hardware.radio@1.4::IRadio/se2                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.4::IRadio/slot1                                              0/1        25023  
+DM,FC Y android.hardware.radio@1.4::IRadio/slot2                                              0/1        25023  
+DM    Y android.hardware.radio@1.5::IRadio/em1                                                0/1        25023  
+DM    Y android.hardware.radio@1.5::IRadio/em2                                                0/1        25023  
+DM    Y android.hardware.radio@1.5::IRadio/imsAospSlot1                                       0/1        25023  
+DM    Y android.hardware.radio@1.5::IRadio/imsAospSlot2                                       0/1        25023  
+DM    Y android.hardware.radio@1.5::IRadio/se1                                                0/1        25023  
+DM    Y android.hardware.radio@1.5::IRadio/se2                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.5::IRadio/slot1                                              0/1        25023  
+DM,FC Y android.hardware.radio@1.5::IRadio/slot2                                              0/1        25023  
+DM,FC Y android.hardware.radio@1.6::IRadio/em1                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.6::IRadio/em2                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.6::IRadio/imsAospSlot1                                       0/1        25023  
+DM,FC Y android.hardware.radio@1.6::IRadio/imsAospSlot2                                       0/1        25023  
+DM,FC Y android.hardware.radio@1.6::IRadio/se1                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.6::IRadio/se2                                                0/1        25023  
+DM,FC Y android.hardware.radio@1.6::IRadio/slot1                                              0/1        25023  
+DM,FC Y android.hardware.radio@1.6::IRadio/slot2                                              0/1        25023  
+DM,FC Y android.hardware.secure_element@1.0::ISecureElement/SIM1                              0/7        1075   
+DM,FC Y android.hardware.secure_element@1.0::ISecureElement/SIM2                              0/7        1075   
+DM,FC Y android.hardware.secure_element@1.1::ISecureElement/SIM1                              0/7        1075   
+DM,FC Y android.hardware.secure_element@1.1::ISecureElement/SIM2                              0/7        1075   
+DM,FC Y android.hardware.secure_element@1.2::ISecureElement/SIM1                              0/7        1075   
+DM,FC Y android.hardware.secure_element@1.2::ISecureElement/SIM2                              0/7        1075   
+DM,FC Y android.hardware.sensors@2.0::ISensors/default                                        0/1        1076   
+DM,FC Y android.hardware.soundtrigger@2.0::ISoundTriggerHw/default                            0/11       6867   
+DM,FC Y android.hardware.soundtrigger@2.1::ISoundTriggerHw/default                            0/11       6867   
+DM,FC Y android.hardware.soundtrigger@2.2::ISoundTriggerHw/default                            0/11       6867   
+DM,FC Y android.hardware.soundtrigger@2.3::ISoundTriggerHw/default                            0/11       6867   
+DM    Y android.hardware.thermal@1.0::IThermal/default                                        0/1        1078   
+DM,FC Y android.hardware.thermal@2.0::IThermal/default                                        0/1        1078   
+DM,FC Y android.hardware.usb.gadget@1.0::IUsbGadget/default                                   0/2        1079   
+DM,FC Y android.hardware.usb.gadget@1.1::IUsbGadget/default                                   0/2        1079   
+DM,FC Y android.hardware.usb@1.0::IUsb/default                                                0/2        1079   
+DM,FC Y android.hardware.usb@1.1::IUsb/default                                                0/2        1079   
+DM,FC Y android.hardware.usb@1.2::IUsb/default                                                0/2        1079   
+DM,FC Y android.hardware.usb@1.3::IUsb/default                                                0/2        1079   
+DM,FC Y android.hardware.wifi.hostapd@1.0::IHostapd/default                                   1/1        956    
+DM,FC Y android.hardware.wifi.hostapd@1.1::IHostapd/default                                   1/1        956    
+DM,FC Y android.hardware.wifi.hostapd@1.2::IHostapd/default                                   1/1        956    
+DM,FC Y android.hardware.wifi.hostapd@1.3::IHostapd/default                                   1/1        956    
+DM,FC Y android.hardware.wifi@1.0::IWifi/default                                              0/1        916    
+DM,FC Y android.hardware.wifi@1.1::IWifi/default                                              0/1        916    
+DM,FC Y android.hardware.wifi@1.2::IWifi/default                                              0/1        916    
+DM,FC Y android.hardware.wifi@1.3::IWifi/default                                              0/1        916    
+DM,FC Y android.hardware.wifi@1.4::IWifi/default                                              0/1        916    
+DM,FC Y android.hardware.wifi@1.5::IWifi/default                                              0/1        916    
+FM    Y android.hidl.allocator@1.0::IAllocator/ashmem                                         0/1        1056   
+X     Y android.hidl.base@1.0::IBase/AgpsDebugInterface                                       0/9        1082   
+X     Y android.hidl.base@1.0::IBase/AgpsInterface                                            0/9        1082   
+X     Y android.hidl.base@1.0::IBase/SIM1                                                     0/7        1075   
+X     Y android.hidl.base@1.0::IBase/SIM2                                                     0/7        1075   
+X     Y android.hidl.base@1.0::IBase/ashmem                                                   0/1        1056   
+X     Y android.hidl.base@1.0::IBase/clearkey                                                 0/3        1060   
+X     Y android.hidl.base@1.0::IBase/default                                                  1/1        956    
+X     Y android.hidl.base@1.0::IBase/em1                                                      0/1        25023  
+X     Y android.hidl.base@1.0::IBase/em2                                                      0/1        25023  
+X     Y android.hidl.base@1.0::IBase/imsAospSlot1                                             0/1        25023  
+X     Y android.hidl.base@1.0::IBase/imsAospSlot2                                             0/1        25023  
+X     Y android.hidl.base@1.0::IBase/imsSlot1                                                 0/1        25023  
+X     Y android.hidl.base@1.0::IBase/imsSlot2                                                 0/1        25023  
+X     Y android.hidl.base@1.0::IBase/internal/0                                               0/9        1477   
+X     Y android.hidl.base@1.0::IBase/mtk-dsp                                                  0/4        1374   
+X     Y android.hidl.base@1.0::IBase/mtk-gpu                                                  0/4        1374   
+X     Y android.hidl.base@1.0::IBase/mtk-mdla                                                 0/4        1374   
+X     Y android.hidl.base@1.0::IBase/mtk-neuron                                               0/4        1374   
+X     Y android.hidl.base@1.0::IBase/mtkAssist1                                               0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkAssist2                                               0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkCap1                                                  0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkCap2                                                  0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkEm1                                                   0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkEm2                                                   0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkRcs1                                                  0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkRcs2                                                  0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkRsu1                                                  0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkRsu2                                                  0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkSe1                                                   0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkSe2                                                   0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkSlot1                                                 0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkSlot2                                                 0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkSmartRatSwitch1                                       0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtkSmartRatSwitch2                                       0/1        25023  
+X     Y android.hidl.base@1.0::IBase/mtk_agps2framework                                       0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_agpsd2debugService                                   0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_debugService2agpsd                                   0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_debugService2mnld                                    0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_framework2agps                                       0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_lbs_log_v2s                                          0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_lppe_socket_agps                                     0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_lppe_socket_bt                                       0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_lppe_socket_ipaddr                                   0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_lppe_socket_lbs                                      0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_lppe_socket_network                                  0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_lppe_socket_sensor                                   0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_lppe_socket_wlan                                     0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_meta2mnld                                            0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_mnld2debugService                                    0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_mnld2mtklogger                                       0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_mnld2nlputils                                        0/9        1082   
+X     Y android.hidl.base@1.0::IBase/mtk_mtklogger2mnld                                       0/9        1082   
+X     Y android.hidl.base@1.0::IBase/se1                                                      0/1        25023  
+X     Y android.hidl.base@1.0::IBase/se2                                                      0/1        25023  
+X     Y android.hidl.base@1.0::IBase/slot1                                                    0/1        25023  
+X     Y android.hidl.base@1.0::IBase/slot2                                                    0/1        25023  
+X     Y android.hidl.base@1.0::IBase/software                                                 1/26       1522   
+X     Y android.hidl.base@1.0::IBase/widevine                                                 0/7        1061   
+FM    Y android.hidl.manager@1.0::IServiceManager/default                                     1/1        542    
+FM    Y android.hidl.manager@1.1::IServiceManager/default                                     1/1        542    
+FM    Y android.hidl.manager@1.2::IServiceManager/default                                     1/1        542    
+FM    Y android.hidl.token@1.0::ITokenManager/default                                         1/1        542    
+FM    Y android.system.net.netd@1.0::INetd/default                                            0/1        6834   
+FM    Y android.system.net.netd@1.1::INetd/default                                            0/1        6834   
+FM    Y android.system.suspend@1.0::ISystemSuspend/default                                    0/1        621    
+FM    Y android.system.wifi.keystore@1.0::IKeystore/default                                   0/1        6835   
+DM,FC Y com.fingerprints.extension@3.0::IFingerprintNavigation/default                        0/2        1594   
+DM,FC Y com.fingerprints.extension@3.0::IFingerprintSensorTest/default                        0/2        1594   
+DM,FC Y vendor.dolby.hardware.dms@2.0::IDms/default                                           0/1        1087   
+DM,FC Y vendor.mediatek.hardware.apuware.apusys@2.0::INeuronApusys/default                    0/4        1374   
+DM,FC Y vendor.mediatek.hardware.apuware.apusys@2.1::INeuronApusys/default                    0/4        1374   
+DM,FC Y vendor.mediatek.hardware.apuware.utils@2.0::IApuwareUtils/default                     0/4        1374   
+DM,FC Y vendor.mediatek.hardware.apuware.xrp@2.0::INeuronXrp/default                          0/4        1374   
+DM,FC Y vendor.mediatek.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default 0/11       6867   
+DM,FC Y vendor.mediatek.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default 0/11       6867   
+DM,FC Y vendor.mediatek.hardware.camera.atms@1.0::IATMs/default                               0/9        1477   
+DM    Y vendor.mediatek.hardware.camera.isphal@1.0::IISPModule/internal/0                     0/9        1477   
+DM,FC Y vendor.mediatek.hardware.composer_ext@1.0::IComposerExt/default                       0/4        1066   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/AgpsDebugInterface                             0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/AgpsInterface                                  0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_agps2framework                             0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_agpsd2debugService                         0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_debugService2agpsd                         0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_debugService2mnld                          0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_framework2agps                             0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lbs_log_v2s                                0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_agps                           0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_bt                             0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_ipaddr                         0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_lbs                            0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_network                        0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_sensor                         0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_wlan                           0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_meta2mnld                                  0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2debugService                          0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2mtklogger                             0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2nlputils                              0/9        1082   
+DM,FC Y vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mtklogger2mnld                             0/9        1082   
+DM    Y vendor.mediatek.hardware.mms@1.0::IMms/default                                        0/3        23096  
+DM    Y vendor.mediatek.hardware.mms@1.1::IMms/default                                        0/3        23096  
+DM    Y vendor.mediatek.hardware.mms@1.2::IMms/default                                        0/3        23096  
+DM    Y vendor.mediatek.hardware.mms@1.3::IMms/default                                        0/3        23096  
+DM    Y vendor.mediatek.hardware.mms@1.4::IMms/default                                        0/3        23096  
+DM    Y vendor.mediatek.hardware.mms@1.5::IMms/default                                        0/3        23096  
+DM,FC Y vendor.mediatek.hardware.mms@1.6::IMms/default                                        0/3        23096  
+DM    Y vendor.mediatek.hardware.mtkpower@1.0::IMtkPerf/default                               0/1        1090   
+DM    Y vendor.mediatek.hardware.mtkpower@1.0::IMtkPower/default                              0/1        1090   
+DM    Y vendor.mediatek.hardware.mtkpower@1.1::IMtkPerf/default                               0/1        1090   
+DM    Y vendor.mediatek.hardware.mtkpower@1.1::IMtkPower/default                              0/1        1090   
+DM,FC Y vendor.mediatek.hardware.mtkpower@1.2::IMtkPerf/default                               0/1        1090   
+DM,FC Y vendor.mediatek.hardware.mtkpower@1.2::IMtkPower/default                              0/1        1090   
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot1                         0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot2                         0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist1                       0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist2                       0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap1                          0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap2                          0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm1                           0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm2                           0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs1                          0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs2                          0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu1                          0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu2                          0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe1                           0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe2                           0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot1                         0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot2                         0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch1               0/1        25023  
+DM,FC Y vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch2               0/1        25023  
+DM,FC Y vendor.mediatek.hardware.netdagent@1.0::INetdagent/default                            0/3        1606   
+DM    Y vendor.mediatek.hardware.nvram@1.0::INvram/default                                    0/1        1091   
+DM,FC Y vendor.mediatek.hardware.nvram@1.1::INvram/default                                    0/1        1091   
+DM    Y vendor.mediatek.hardware.pq@2.0::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.10::IPictureQuality/default                             0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.11::IPictureQuality/default                             0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.12::IPictureQuality/default                             0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.13::IPictureQuality/default                             0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.14::IPictureQuality/default                             0/4        1513   
+DM    Y vendor.mediatek.hardware.pq@2.1::IPictureQuality/default                              0/4        1513   
+DM    Y vendor.mediatek.hardware.pq@2.2::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.3::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.4::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.5::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.6::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.7::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.8::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.pq@2.9::IPictureQuality/default                              0/4        1513   
+DM,FC Y vendor.mediatek.hardware.videotelephony@1.0::IVideoTelephony/default                  0/1        1080   
+DM,FC Y vendor.mediatek.hardware.wifi.hostapd_ext@1.0::IHostapdVendor/default                 1/1        956    
+DM,FC Y vendor.microtrust.hardware.soter@1.0::ISoter/default                                  0/1        1094   
+DM,FC Y vendor.microtrust.hardware.thh@2.0::IThhDevice/default                                0/1        1615   
+DM,FC Y vendor.xiaomi.hardware.cld@1.0::ICld/default                                          0/3        1100   
+DM,FC Y vendor.xiaomi.hardware.displayfeature@1.0::IDisplayFeature/default                    0/1        1101   
+DM,FC Y vendor.xiaomi.hardware.dtool@1.0::IDtool/default                                      0/1        1631   
+DM,FC Y vendor.xiaomi.hardware.fingerprintextension@1.0::IXiaomiFingerprint/default           0/2        1594   
+DM,FC Y vendor.xiaomi.hardware.fx.tunnel@1.0::IMiFxTunnel/default                             0/2        1594   
+DM,FC Y vendor.xiaomi.hardware.mfidoca@1.0::IFidoService/default                              0/3        6792   
+DM,FC Y vendor.xiaomi.hardware.micharge@1.0::IMiCharge/default                                0/5        1103   
+DM,FC Y vendor.xiaomi.hardware.mimd@1.0::IMimd/default                                        0/1        1031   
+DM,FC Y vendor.xiaomi.hardware.misys@1.0::IMiSys/default                                      0/3        1105   
+DM,FC Y vendor.xiaomi.hardware.misys@2.0::IMiSys/default                                      0/3        1106   
+DM,FC Y vendor.xiaomi.hardware.misys@3.0::IMiSys/default                                      0/3        1111   
+DM,FC Y vendor.xiaomi.hardware.misys@4.0::IMiSys/default                                      0/3        1112   
+DM,FC Y vendor.xiaomi.hardware.mlipay@1.0::IMlipayService/default                             0/3        6793   
+DM,FC Y vendor.xiaomi.hardware.mlipay@1.1::IMlipayService/default                             0/3        6793   
+DM,FC Y vendor.xiaomi.hardware.mtdservice@1.0::IMTService/default                             0/5        6801   
+DM,FC Y vendor.xiaomi.hardware.mtdservice@1.1::IMTService/default                             0/5        6801   
+DM,FC Y vendor.xiaomi.hardware.mtdservice@1.2::IMTService/default                             0/5        6801   
+DM,FC Y vendor.xiaomi.hardware.mtdservice@1.3::IMTService/default                             0/5        6801   
+DM,FC Y vendor.xiaomi.hardware.otrpagent@2.0::IOTrPAgent/default                              0/4        1118   
+DM,FC Y vendor.xiaomi.hardware.tidaservice@1.0::ITidaService/default                          0/3        6802   
+DM,FC Y vendor.xiaomi.hardware.tidaservice@1.1::ITidaService/default                          0/3        6802   
+DM,FC Y vendor.xiaomi.hardware.vsimapp@1.0::IVSIMService/default                              0/4        6804   
+DM,FC Y vendor.xiaomi.hw.touchfeature@1.0::ITouchFeature/default                              0/1        1134   
+DM,FC Y vendor.xiaomi.sensor.citsensorservice@1.1::ICitSensorService/default                  0/4        1632   
+DM,FC Y vendor.xiaomi.sensor.communicate@1.0::ISensorCommunicate/default                      0/2        1634   
 
 | All HIDL interfaces getService() has ever returned as a passthrough interface;
 | PIDs / processes shown below might be inaccurate because the process
@@ -355,106 +362,108 @@ DM,FC ? vendor.xiaomi.sensor.communicate@1.0::ISensorCommunicate/default        
 | The Clients / Clients CMD column shows all process that have ever dlopen'ed 
 | the library and successfully fetched the passthrough implementation.
 VINTF R Interface                                                                             Thread Use Server Clients
-FC    ? android.hardware.audio.effect@6.0::IEffectsFactory/default                            N/A        1230   1230
-FC    ? android.hardware.audio.effect@7.0::IEffectsFactory/default                            N/A        1230   1230
-FC    ? android.hardware.audio@6.0::IDevicesFactory/default                                   N/A        1230   1230
-FC    ? android.hardware.audio@7.0::IDevicesFactory/default                                   N/A        1230   1230
-FC    ? android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default         N/A        1230   1230
-FC    ? android.hardware.bluetooth@1.1::IBluetoothHci/default                                 N/A        1231   1231
-FC    ? android.hardware.boot@1.2::IBootControl/default                                       N/A        553    553
-FC    ? android.hardware.camera.provider@2.6::ICameraProvider/internal/0                      N/A        1649   1649
-FC    ? android.hardware.gatekeeper@1.0::IGatekeeper/default                                  N/A        1238   1238
-FC    ? android.hardware.gnss@2.1::IGnss/default                                              N/A        1239   1239
-FC    ? android.hardware.graphics.allocator@4.0::IAllocator/default                           N/A        1240   1240
-DM,FC ? android.hardware.graphics.mapper@4.0::IMapper/default                                 N/A        N/A    1242 1245 1341 1576 1600 1649 2113 5690 5966 5975 7512 7942 10074 11136 11301 15435 18279
-FC    ? android.hardware.health@2.1::IHealth/default                                          N/A        1243   1243
-FC    ? android.hardware.ir@1.0::IConsumerIr/default                                          N/A        1244   1244
-FC    ? android.hardware.memtrack@1.0::IMemtrack/default                                      N/A        1246   1246
-FC    ? android.hardware.soundtrigger@2.3::ISoundTriggerHw/default                            N/A        1230   1230
-FC    ? android.hardware.thermal@2.0::IThermal/default                                        N/A        1251   1251
-FM    ? android.hidl.memory@1.0::IMapper/ashmem                                               N/A        N/A    1245 1327 1649 1719
-FC    ? vendor.mediatek.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default N/A        1230   1230
-FC    ? vendor.mediatek.hardware.camera.atms@1.0::IATMs/default                               N/A        1649   1649
-X     ? vendor.mediatek.hardware.camera.isphal@1.0::IISPModule/internal/0                     N/A        1649   1649
-FC    ? vendor.mediatek.hardware.mtkpower@1.2::IMtkPerf/default                               N/A        1265   1265
-FC    ? vendor.mediatek.hardware.mtkpower@1.2::IMtkPower/default                              N/A        1265   1265
-FC    ? vendor.mediatek.hardware.nvram@1.1::INvram/default                                    N/A        1269   1269
-FC    ? vendor.mediatek.hardware.pq@2.14::IPictureQuality/default                             N/A        1719   1719
-FC    ? vendor.mediatek.hardware.videotelephony@1.0::IVideoTelephony/default                  N/A        1253   1253
-FC    ? vendor.xiaomi.hardware.displayfeature@1.0::IDisplayFeature/default                    N/A        1284   1284
-FC    ? vendor.xiaomi.hw.touchfeature@1.0::ITouchFeature/default                              N/A        1319   1319
-FC    ? vendor.xiaomi.sensor.citsensorservice@1.1::ICitSensorService/default                  N/A        1826   1826
+FC    ? android.hardware.audio.effect@6.0::IEffectsFactory/default                            N/A        N/A    6867
+FC    ? android.hardware.audio.effect@7.0::IEffectsFactory/default                            N/A        N/A    6867
+FC    ? android.hardware.audio@6.0::IDevicesFactory/default                                   N/A        N/A    6867
+FC    ? android.hardware.audio@7.0::IDevicesFactory/default                                   N/A        N/A    6867
+FC    ? android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default         N/A        N/A    6867
+FC    ? android.hardware.bluetooth@1.1::IBluetoothHci/default                                 N/A        1059   1059
+FC    ? android.hardware.boot@1.2::IBootControl/default                                       N/A        556    556
+FC    ? android.hardware.camera.provider@2.6::ICameraProvider/internal/0                      N/A        1477   1477
+FC    ? android.hardware.gatekeeper@1.0::IGatekeeper/default                                  N/A        1063   1063
+FC    ? android.hardware.gnss@2.1::IGnss/default                                              N/A        1064   1064
+FC    ? android.hardware.graphics.allocator@4.0::IAllocator/default                           N/A        1065   1065
+DM,FC ? android.hardware.graphics.mapper@4.0::IMapper/default                                 N/A        N/A    1066 1073 1158 1477 1522 2980 5527 5568 5703 6009 6313 6826 6833 6855 7041 7082 7112 7141 7226 7329 7428 7802 8994 9078 9190 9282 9328 9357 9359 9424 10042 10517 10520 11211 11380 11508 11529 11612 11621 11769 11882 12236 13961 15558 15941 16436 18906 18959 22018 23945 23990 24237 24255 24624 25085 25218 25396 25858 25911 26231 26399 26567 29287 29302
+FC    ? android.hardware.health@2.1::IHealth/default                                          N/A        1069   1069
+FC    ? android.hardware.ir@1.0::IConsumerIr/default                                          N/A        1072   1072
+FC    ? android.hardware.memtrack@1.0::IMemtrack/default                                      N/A        1074   1074
+DM,FC ? android.hardware.renderscript@1.0::IDevice/default                                    N/A        N/A    2980 10517 10520 24255 25911
+FC    ? android.hardware.soundtrigger@2.3::ISoundTriggerHw/default                            N/A        N/A    6867
+FC    ? android.hardware.thermal@2.0::IThermal/default                                        N/A        1078   1078
+FM    ? android.hidl.memory@1.0::IMapper/ashmem                                               N/A        N/A    1066 1073 1158 1477 1513 6832 23096
+FC    ? vendor.mediatek.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default N/A        N/A    6867
+FC    ? vendor.mediatek.hardware.camera.atms@1.0::IATMs/default                               N/A        1477   1477
+X     ? vendor.mediatek.hardware.camera.isphal@1.0::IISPModule/internal/0                     N/A        1477   1477
+FC    ? vendor.mediatek.hardware.mms@1.6::IMms/default                                        N/A        23096  23096
+FC    ? vendor.mediatek.hardware.mtkpower@1.2::IMtkPerf/default                               N/A        1090   1090
+FC    ? vendor.mediatek.hardware.mtkpower@1.2::IMtkPower/default                              N/A        1090   1090
+FC    ? vendor.mediatek.hardware.nvram@1.1::INvram/default                                    N/A        1091   1091
+FC    ? vendor.mediatek.hardware.pq@2.14::IPictureQuality/default                             N/A        1513   1513
+FC    ? vendor.mediatek.hardware.videotelephony@1.0::IVideoTelephony/default                  N/A        1080   1080
+FC    ? vendor.xiaomi.hardware.displayfeature@1.0::IDisplayFeature/default                    N/A        1101   1101
+FC    ? vendor.xiaomi.hw.touchfeature@1.0::ITouchFeature/default                              N/A        1134   1134
+FC    ? vendor.xiaomi.sensor.citsensorservice@1.1::ICitSensorService/default                  N/A        1632   1632
 
 | All available HIDL passthrough implementations (all -impl.so files).
 | These may return subclasses through their respective HIDL_FETCH_I* functions.
 VINTF R Interface                                                                     Thread Use Server Clients
-X     ? android.hardware.audio.effect@6.0::I*/* (/vendor/lib/hw/)                     N/A        N/A    
+X     ? android.hardware.audio.effect@6.0::I*/* (/vendor/lib/hw/)                     N/A        N/A    6867
 X     ? android.hardware.audio.effect@6.0::I*/* (/vendor/lib64/hw/)                   N/A        N/A    
-X     ? android.hardware.audio.effect@7.0::I*/* (/vendor/lib/hw/)                     N/A        N/A    
+X     ? android.hardware.audio.effect@7.0::I*/* (/vendor/lib/hw/)                     N/A        N/A    6867
 X     ? android.hardware.audio.effect@7.0::I*/* (/vendor/lib64/hw/)                   N/A        N/A    
-X     ? android.hardware.audio@6.0::I*/* (/vendor/lib/hw/) (-mediatek)                N/A        N/A    
+X     ? android.hardware.audio@6.0::I*/* (/vendor/lib/hw/) (-mediatek)                N/A        N/A    6867
 X     ? android.hardware.audio@6.0::I*/* (/vendor/lib64/hw/) (-mediatek)              N/A        N/A    
-X     ? android.hardware.audio@7.0::I*/* (/vendor/lib/hw/) (-mediatek)                N/A        N/A    
+X     ? android.hardware.audio@7.0::I*/* (/vendor/lib/hw/) (-mediatek)                N/A        N/A    6867
 X     ? android.hardware.audio@7.0::I*/* (/vendor/lib64/hw/) (-mediatek)              N/A        N/A    
 X     ? android.hardware.bluetooth.audio@2.0::I*/* (/vendor/lib/hw/)                  N/A        N/A    
 X     ? android.hardware.bluetooth.audio@2.0::I*/* (/vendor/lib64/hw/)                N/A        N/A    
-X     ? android.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib/hw/)                  N/A        N/A    
+X     ? android.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib/hw/)                  N/A        N/A    6867
 X     ? android.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib64/hw/)                N/A        N/A    
 X     ? android.hardware.bluetooth@1.1::I*/* (/vendor/lib/hw/) (-mediatek)            N/A        N/A    
-X     ? android.hardware.bluetooth@1.1::I*/* (/vendor/lib64/hw/) (-mediatek)          N/A        N/A    
+X     ? android.hardware.bluetooth@1.1::I*/* (/vendor/lib64/hw/) (-mediatek)          N/A        N/A    1059
 X     ? android.hardware.boot@1.0::I*/* (/vendor/lib/hw/) (-1.2-mtkimpl)              N/A        N/A    
-X     ? android.hardware.boot@1.0::I*/* (/vendor/lib64/hw/) (-1.2-mtkimpl)            N/A        N/A    
-X     ? android.hardware.camera.provider@2.6::I*/* (/vendor/lib64/hw/) (-mediatek)    N/A        N/A    
+X     ? android.hardware.boot@1.0::I*/* (/vendor/lib64/hw/) (-1.2-mtkimpl)            N/A        N/A    556
+X     ? android.hardware.camera.provider@2.6::I*/* (/vendor/lib64/hw/) (-mediatek)    N/A        N/A    1477
 X     ? android.hardware.gatekeeper@1.0::I*/* (/vendor/lib/hw/)                       N/A        N/A    
-X     ? android.hardware.gatekeeper@1.0::I*/* (/vendor/lib64/hw/)                     N/A        N/A    
-X     ? android.hardware.gnss@2.1::I*/* (/vendor/lib64/hw/) (-mediatek)               N/A        N/A    
+X     ? android.hardware.gatekeeper@1.0::I*/* (/vendor/lib64/hw/)                     N/A        N/A    1063
+X     ? android.hardware.gnss@2.1::I*/* (/vendor/lib64/hw/) (-mediatek)               N/A        N/A    1064
 X     ? android.hardware.graphics.allocator@4.0::I*/* (/vendor/lib/hw/) (-mediatek)   N/A        N/A    
-X     ? android.hardware.graphics.allocator@4.0::I*/* (/vendor/lib64/hw/) (-mediatek) N/A        N/A    
-X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib/hw/) (-mediatek)      N/A        N/A    
-X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib64/hw/) (-mediatek)    N/A        N/A    
+X     ? android.hardware.graphics.allocator@4.0::I*/* (/vendor/lib64/hw/) (-mediatek) N/A        N/A    1065
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib/hw/) (-mediatek)      N/A        N/A    1073 6827 6855 23953 23954 23955
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib64/hw/) (-mediatek)    N/A        N/A    1066 1158 1477 1522 3093 4288 5047 5516 5651 5837 6009 6178 6796 6833 6840 6864 7060 7226 7941 8390 8682 8994 9234 9260 9477 10414 11445 11508 11522 11561 11646 11677 11763 11851 14408 14485 14532 14565 15941 18906 22155 23945 23990 24126 24195 24211 24220 24237 24255 24743 25396 25484 25513 25532 25557 25617 25658 25705 25734 25761 25807 25858 25988 26231 26359 26707 27532 28115 29287 30527 31475 31652
 X     ? android.hardware.health@2.0::I*/* (/vendor/lib/hw/) (-2.1)                    N/A        N/A    
-X     ? android.hardware.health@2.0::I*/* (/vendor/lib64/hw/) (-2.1)                  N/A        N/A    
+X     ? android.hardware.health@2.0::I*/* (/vendor/lib64/hw/) (-2.1)                  N/A        N/A    1069
 X     ? android.hardware.ir@1.0::I*/* (/vendor/lib/hw/)                               N/A        N/A    
-X     ? android.hardware.ir@1.0::I*/* (/vendor/lib64/hw/)                             N/A        N/A    
+X     ? android.hardware.ir@1.0::I*/* (/vendor/lib64/hw/)                             N/A        N/A    1072
 X     ? android.hardware.memtrack@1.0::I*/* (/vendor/lib/hw/)                         N/A        N/A    
-X     ? android.hardware.memtrack@1.0::I*/* (/vendor/lib64/hw/)                       N/A        N/A    
+X     ? android.hardware.memtrack@1.0::I*/* (/vendor/lib64/hw/)                       N/A        N/A    1074
 X     ? android.hardware.renderscript@1.0::I*/* (/vendor/lib/hw/)                     N/A        N/A    
-X     ? android.hardware.renderscript@1.0::I*/* (/vendor/lib64/hw/)                   N/A        N/A    
-X     ? android.hardware.soundtrigger@2.3::I*/* (/vendor/lib/hw/)                     N/A        N/A    
+X     ? android.hardware.renderscript@1.0::I*/* (/vendor/lib64/hw/)                   N/A        N/A    24255
+X     ? android.hardware.soundtrigger@2.3::I*/* (/vendor/lib/hw/)                     N/A        N/A    6867
 X     ? android.hardware.soundtrigger@2.3::I*/* (/vendor/lib64/hw/)                   N/A        N/A    
 X     ? android.hardware.thermal@1.0::I*/* (/vendor/lib/hw/)                          N/A        N/A    
 X     ? android.hardware.thermal@1.0::I*/* (/vendor/lib64/hw/)                        N/A        N/A    
 X     ? android.hardware.thermal@2.0::I*/* (/vendor/lib/hw/)                          N/A        N/A    
-X     ? android.hardware.thermal@2.0::I*/* (/vendor/lib64/hw/)                        N/A        N/A    
-X     ? android.hidl.memory@1.0::I*/* (/apex/com.android.vndk.v31/lib/hw/)            N/A        N/A    
-X     ? android.hidl.memory@1.0::I*/* (/apex/com.android.vndk.v31/lib64/hw/)          N/A        N/A    
+X     ? android.hardware.thermal@2.0::I*/* (/vendor/lib64/hw/)                        N/A        N/A    1078
+X     ? android.hidl.memory@1.0::I*/* (/apex/com.android.vndk.v31/lib/hw/)            N/A        N/A    1073
+X     ? android.hidl.memory@1.0::I*/* (/apex/com.android.vndk.v31/lib64/hw/)          N/A        N/A    1066 1158 1477 1513 6832 23096
 X     ? android.hidl.memory@1.0::I*/* (/system/lib/hw/)                               N/A        N/A    
 X     ? android.hidl.memory@1.0::I*/* (/system/lib64/hw/)                             N/A        N/A    
 X     ? vendor.mediatek.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib/hw/)          N/A        N/A    
 X     ? vendor.mediatek.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib64/hw/)        N/A        N/A    
-X     ? vendor.mediatek.hardware.bluetooth.audio@2.2::I*/* (/vendor/lib/hw/)          N/A        N/A    
+X     ? vendor.mediatek.hardware.bluetooth.audio@2.2::I*/* (/vendor/lib/hw/)          N/A        N/A    6867
 X     ? vendor.mediatek.hardware.bluetooth.audio@2.2::I*/* (/vendor/lib64/hw/)        N/A        N/A    
 X     ? vendor.mediatek.hardware.camera.atms@1.0::I*/* (/vendor/lib/hw/)              N/A        N/A    
-X     ? vendor.mediatek.hardware.camera.atms@1.0::I*/* (/vendor/lib64/hw/)            N/A        N/A    
+X     ? vendor.mediatek.hardware.camera.atms@1.0::I*/* (/vendor/lib64/hw/)            N/A        N/A    1477
 X     ? vendor.mediatek.hardware.camera.ccap@1.0::I*/* (/vendor/lib64/hw/)            N/A        N/A    
-X     ? vendor.mediatek.hardware.camera.isphal@1.0::I*/* (/vendor/lib64/hw/)          N/A        N/A    
+X     ? vendor.mediatek.hardware.camera.isphal@1.0::I*/* (/vendor/lib64/hw/)          N/A        N/A    1477
 X     ? vendor.mediatek.hardware.camera.lomoeffect@1.0::I*/* (/vendor/lib64/hw/)      N/A        N/A    
 X     ? vendor.mediatek.hardware.keymaster_attestation@1.1::I*/* (/vendor/lib/hw/)    N/A        N/A    
 X     ? vendor.mediatek.hardware.keymaster_attestation@1.1::I*/* (/vendor/lib64/hw/)  N/A        N/A    
 X     ? vendor.mediatek.hardware.mms@1.6::I*/* (/vendor/lib/hw/)                      N/A        N/A    
-X     ? vendor.mediatek.hardware.mms@1.6::I*/* (/vendor/lib64/hw/)                    N/A        N/A    
+X     ? vendor.mediatek.hardware.mms@1.6::I*/* (/vendor/lib64/hw/)                    N/A        N/A    23096
 X     ? vendor.mediatek.hardware.mtkpower@1.2::I*/* (/vendor/lib/hw/)                 N/A        N/A    
-X     ? vendor.mediatek.hardware.mtkpower@1.2::I*/* (/vendor/lib64/hw/)               N/A        N/A    
+X     ? vendor.mediatek.hardware.mtkpower@1.2::I*/* (/vendor/lib64/hw/)               N/A        N/A    1090
 X     ? vendor.mediatek.hardware.nvram@1.1::I*/* (/vendor/lib/hw/)                    N/A        N/A    
-X     ? vendor.mediatek.hardware.nvram@1.1::I*/* (/vendor/lib64/hw/)                  N/A        N/A    
+X     ? vendor.mediatek.hardware.nvram@1.1::I*/* (/vendor/lib64/hw/)                  N/A        N/A    1091
 X     ? vendor.mediatek.hardware.pq@2.14::I*/* (/vendor/lib/hw/)                      N/A        N/A    
-X     ? vendor.mediatek.hardware.pq@2.14::I*/* (/vendor/lib64/hw/)                    N/A        N/A    
+X     ? vendor.mediatek.hardware.pq@2.14::I*/* (/vendor/lib64/hw/)                    N/A        N/A    1513
 X     ? vendor.mediatek.hardware.videotelephony@1.0::I*/* (/vendor/lib/hw/)           N/A        N/A    
-X     ? vendor.mediatek.hardware.videotelephony@1.0::I*/* (/vendor/lib64/hw/)         N/A        N/A    
+X     ? vendor.mediatek.hardware.videotelephony@1.0::I*/* (/vendor/lib64/hw/)         N/A        N/A    1080
 X     ? vendor.xiaomi.hardware.cld@1.0::I*/* (/vendor/lib/hw/)                        N/A        N/A    
 X     ? vendor.xiaomi.hardware.cld@1.0::I*/* (/vendor/lib64/hw/)                      N/A        N/A    
 X     ? vendor.xiaomi.hardware.displayfeature@1.0::I*/* (/vendor/lib/hw/)             N/A        N/A    
-X     ? vendor.xiaomi.hardware.displayfeature@1.0::I*/* (/vendor/lib64/hw/)           N/A        N/A    
+X     ? vendor.xiaomi.hardware.displayfeature@1.0::I*/* (/vendor/lib64/hw/)           N/A        N/A    1101
 X     ? vendor.xiaomi.hardware.micharge@1.0::I*/* (/vendor/lib/hw/)                   N/A        N/A    
 X     ? vendor.xiaomi.hardware.micharge@1.0::I*/* (/vendor/lib64/hw/)                 N/A        N/A    
 X     ? vendor.xiaomi.hardware.misys@1.0::I*/* (/vendor/lib/hw/)                      N/A        N/A    
@@ -468,478 +477,5 @@ X     ? vendor.xiaomi.hardware.misys@4.0::I*/* (/vendor/lib64/hw/)              
 X     ? vendor.xiaomi.hw.touchfeature@1.0::I*/* (/odm/lib/hw/)                        N/A        N/A    
 X     ? vendor.xiaomi.hw.touchfeature@1.0::I*/* (/odm/lib64/hw/)                      N/A        N/A    
 X     ? vendor.xiaomi.sensor.citsensorservice@1.1::I*/* (/vendor/lib/hw/)             N/A        N/A    
-X     ? vendor.xiaomi.sensor.citsensorservice@1.1::I*/* (/vendor/lib64/hw/)           N/A        N/A    
+X     ? vendor.xiaomi.sensor.citsensorservice@1.1::I*/* (/vendor/lib64/hw/)           N/A        N/A    1632
 
-| All HIDL binderized services (registered with hwservicemanager)
-Interface                                                                             Transport Server PTR Arch Thread Use R Hash                                                             VINTF Status         Clients
-android.frameworks.cameraservice.service@2.0::ICameraService/default                  hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.frameworks.cameraservice.service@2.1::ICameraService/default                  hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.frameworks.cameraservice.service@2.2::ICameraService/default                  hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.frameworks.displayservice@1.0::IDisplayService/default                        hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.frameworks.schedulerservice@1.0::ISchedulingPolicyService/default             hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.frameworks.sensorservice@1.0::ISensorManager/default                          hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.frameworks.stats@1.0::IStats/default                                          hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.hardware.audio.effect@7.0::IEffectsFactory/default                            hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.audio@7.0::IDevicesFactory/default                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.bluetooth.audio@2.0::IBluetoothAudioProvidersFactory/default         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.bluetooth@1.0::IBluetoothHci/default                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.bluetooth@1.1::IBluetoothHci/default                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.boot@1.0::IBootControl/default                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.boot@1.1::IBootControl/default                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.boot@1.2::IBootControl/default                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.camera.provider@2.4::ICameraProvider/internal/0                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.camera.provider@2.5::ICameraProvider/internal/0                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.camera.provider@2.6::ICameraProvider/internal/0                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.drm@1.0::ICryptoFactory/clearkey                                     hwbinder  1232   N/A 64   N/A        Y df174c1871c864b4c79ca9f64aae7936d24a272eca3191a30458ca2b706dec79 DM    non-responsive 
-android.hardware.drm@1.0::ICryptoFactory/widevine                                     hwbinder  1233   N/A 64   N/A        Y df174c1871c864b4c79ca9f64aae7936d24a272eca3191a30458ca2b706dec79 DM    non-responsive 
-android.hardware.drm@1.0::IDrmFactory/clearkey                                        hwbinder  1232   N/A 64   N/A        Y 1440cffdfaeb12830ac10ee6ffdb0f1083e701057b806df11fb4787b4c91e718 DM    alive          
-android.hardware.drm@1.0::IDrmFactory/widevine                                        hwbinder  1233   N/A 64   N/A        Y 1440cffdfaeb12830ac10ee6ffdb0f1083e701057b806df11fb4787b4c91e718 DM    alive          
-android.hardware.drm@1.1::ICryptoFactory/clearkey                                     hwbinder  1232   N/A 64   N/A        Y 1fbf2d7e383632216aaaa1d972a21a618f55659263d2e6f0b309e3cb323b4b63 DM    alive          
-android.hardware.drm@1.1::ICryptoFactory/widevine                                     hwbinder  1233   N/A 64   N/A        Y 1fbf2d7e383632216aaaa1d972a21a618f55659263d2e6f0b309e3cb323b4b63 DM    alive          
-android.hardware.drm@1.1::IDrmFactory/clearkey                                        hwbinder  1232   N/A 64   N/A        Y 7877ff8e4c1e48b825e6e5e66d050288e5656ed535c61cc7830a92ed4a9e1990 DM    alive          
-android.hardware.drm@1.1::IDrmFactory/widevine                                        hwbinder  1233   N/A 64   N/A        Y 7877ff8e4c1e48b825e6e5e66d050288e5656ed535c61cc7830a92ed4a9e1990 DM    alive          
-android.hardware.drm@1.2::ICryptoFactory/clearkey                                     hwbinder  1232   N/A 64   N/A        Y 5b1f4a4fb88c239e07d76026467a1f2ee0d08f4d52c1805bd93bd7c05e3fe69c DM    alive          
-android.hardware.drm@1.2::ICryptoFactory/widevine                                     hwbinder  1233   N/A 64   N/A        Y 5b1f4a4fb88c239e07d76026467a1f2ee0d08f4d52c1805bd93bd7c05e3fe69c DM    alive          
-android.hardware.drm@1.2::IDrmFactory/clearkey                                        hwbinder  1232   N/A 64   N/A        Y 976116b9033b2c222b940109fdf0ffcc29b77cbe631ef6b4fcc2ad5ce8e605f7 DM    alive          
-android.hardware.drm@1.2::IDrmFactory/widevine                                        hwbinder  1233   N/A 64   N/A        Y 976116b9033b2c222b940109fdf0ffcc29b77cbe631ef6b4fcc2ad5ce8e605f7 DM    alive          
-android.hardware.drm@1.3::ICryptoFactory/clearkey                                     hwbinder  1232   N/A 64   N/A        Y 66931c2506fbb5af61f20138cb05e0a09e7bf67d6964c231d27c648933bb33ec DM,FC alive          
-android.hardware.drm@1.3::ICryptoFactory/widevine                                     hwbinder  1233   N/A 64   N/A        Y 66931c2506fbb5af61f20138cb05e0a09e7bf67d6964c231d27c648933bb33ec DM,FC alive          
-android.hardware.drm@1.3::IDrmFactory/clearkey                                        hwbinder  1232   N/A 64   N/A        Y 994d08ab27d613022c258a9ec48cece7adf2a305e92df5d76ef923e2c6665f64 DM,FC alive          
-android.hardware.drm@1.3::IDrmFactory/widevine                                        hwbinder  1233   N/A 64   N/A        Y 994d08ab27d613022c258a9ec48cece7adf2a305e92df5d76ef923e2c6665f64 DM,FC alive          
-android.hardware.drm@1.4::ICryptoFactory/clearkey                                     hwbinder  1232   N/A 64   N/A        Y c38a42661a90a0cef538b1757e29268d3a91867fcadf3c44185c992566da0b81 DM,FC alive          
-android.hardware.drm@1.4::ICryptoFactory/widevine                                     hwbinder  1233   N/A 64   N/A        Y c38a42661a90a0cef538b1757e29268d3a91867fcadf3c44185c992566da0b81 DM,FC alive          
-android.hardware.drm@1.4::IDrmFactory/clearkey                                        hwbinder  1232   N/A 64   N/A        Y 4ebbe2b8ff3a6c8729619fe9ce62429f4b561d2e26e32eb54675babddfec9e59 DM,FC alive          
-android.hardware.drm@1.4::IDrmFactory/widevine                                        hwbinder  1233   N/A 64   N/A        Y 4ebbe2b8ff3a6c8729619fe9ce62429f4b561d2e26e32eb54675babddfec9e59 DM,FC alive          
-android.hardware.dumpstate@1.0::IDumpstateDevice/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.dumpstate@1.1::IDumpstateDevice/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.gatekeeper@1.0::IGatekeeper/default                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.gnss@1.0::IGnss/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.gnss@1.1::IGnss/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.gnss@2.0::IGnss/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.gnss@2.1::IGnss/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.graphics.allocator@4.0::IAllocator/default                           hwbinder  1240   N/A 64   N/A        Y a2dcf188b02102d3cf80ca0a280dce05d45a8df809751b3c52347426ed58ebbe DM,FC non-responsive 
-android.hardware.graphics.composer@2.1::IComposer/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.graphics.composer@2.2::IComposer/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.graphics.composer@2.3::IComposer/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.health@2.0::IHealth/default                                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.health@2.1::IHealth/default                                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.ir@1.0::IConsumerIr/default                                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.keymaster@4.0::IKeymasterDevice/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.keymaster@4.1::IKeymasterDevice/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.media.c2@1.0::IComponentStore/default                                hwbinder  1245   N/A 32   N/A        Y 43d70bcdc63b3d042bac3c3297f5d941dfabbd08f3ceb96b6016cc14f6e34ba3 DM,FC non-responsive 
-android.hardware.media.c2@1.0::IComponentStore/software                               hwbinder  1729   N/A 64   N/A        Y 43d70bcdc63b3d042bac3c3297f5d941dfabbd08f3ceb96b6016cc14f6e34ba3 FM    non-responsive 
-android.hardware.media.c2@1.1::IComponentStore/default                                hwbinder  1245   N/A 32   N/A        Y a3eddd9bbdc87e8c22764070037dd1154f1cf006e6fba93364c4f85d4c134a19 DM,FC alive          
-android.hardware.media.c2@1.1::IComponentStore/software                               hwbinder  1729   N/A 64   N/A        Y a3eddd9bbdc87e8c22764070037dd1154f1cf006e6fba93364c4f85d4c134a19 FM    alive          
-android.hardware.media.c2@1.2::IComponentStore/software                               hwbinder  1729   N/A 64   N/A        Y fcd17fb86c1b5570c8b55d855fd2ab93e4a2c6629d9ba9374372928469aad961 FM    alive          
-android.hardware.media.omx@1.0::IOmx/default                                          hwbinder  1644   N/A 32   N/A        Y 0d3de9cd89d4718ea3b772f2d8b93be004feb3abb7e7dc5402e37047cc730d05 DM,FC non-responsive 
-android.hardware.media.omx@1.0::IOmxStore/default                                     hwbinder  1644   N/A 32   N/A        Y 09342041e17c429fce0034b9096d17849122111436a5f0053e7e59500e1cb89c DM,FC alive          
-android.hardware.memtrack@1.0::IMemtrack/default                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.neuralnetworks@1.0::IDevice/mtk-dsp                                  hwbinder  1562   N/A 64   N/A        Y 5804ca86611d72e5481f022b3a0c1b334217f2e4988dad25730c42af2d1f4d1c DM,FC non-responsive 
-android.hardware.neuralnetworks@1.0::IDevice/mtk-gpu                                  hwbinder  1562   N/A 64   N/A        Y 5804ca86611d72e5481f022b3a0c1b334217f2e4988dad25730c42af2d1f4d1c DM,FC alive          
-android.hardware.neuralnetworks@1.0::IDevice/mtk-mdla                                 hwbinder  1562   N/A 64   N/A        Y 5804ca86611d72e5481f022b3a0c1b334217f2e4988dad25730c42af2d1f4d1c DM,FC alive          
-android.hardware.neuralnetworks@1.0::IDevice/mtk-neuron                               hwbinder  1562   N/A 64   N/A        Y 5804ca86611d72e5481f022b3a0c1b334217f2e4988dad25730c42af2d1f4d1c DM,FC alive          
-android.hardware.neuralnetworks@1.1::IDevice/mtk-dsp                                  hwbinder  1562   N/A 64   N/A        Y 7698dc2382a2eeb43541840e3ee624f34108efdfb976b2bfa7c13ef15fb8c4c4 DM,FC alive          
-android.hardware.neuralnetworks@1.1::IDevice/mtk-gpu                                  hwbinder  1562   N/A 64   N/A        Y 7698dc2382a2eeb43541840e3ee624f34108efdfb976b2bfa7c13ef15fb8c4c4 DM,FC alive          
-android.hardware.neuralnetworks@1.1::IDevice/mtk-mdla                                 hwbinder  1562   N/A 64   N/A        Y 7698dc2382a2eeb43541840e3ee624f34108efdfb976b2bfa7c13ef15fb8c4c4 DM,FC alive          
-android.hardware.neuralnetworks@1.1::IDevice/mtk-neuron                               hwbinder  1562   N/A 64   N/A        Y 7698dc2382a2eeb43541840e3ee624f34108efdfb976b2bfa7c13ef15fb8c4c4 DM,FC alive          
-android.hardware.neuralnetworks@1.2::IDevice/mtk-dsp                                  hwbinder  1562   N/A 64   N/A        Y cd84ab19c590e0e73dd2307b591a3093ee18147ef95e6d5418644463a6620076 DM,FC alive          
-android.hardware.neuralnetworks@1.2::IDevice/mtk-gpu                                  hwbinder  1562   N/A 64   N/A        Y cd84ab19c590e0e73dd2307b591a3093ee18147ef95e6d5418644463a6620076 DM,FC alive          
-android.hardware.neuralnetworks@1.2::IDevice/mtk-mdla                                 hwbinder  1562   N/A 64   N/A        Y cd84ab19c590e0e73dd2307b591a3093ee18147ef95e6d5418644463a6620076 DM,FC alive          
-android.hardware.neuralnetworks@1.2::IDevice/mtk-neuron                               hwbinder  1562   N/A 64   N/A        Y cd84ab19c590e0e73dd2307b591a3093ee18147ef95e6d5418644463a6620076 DM,FC alive          
-android.hardware.neuralnetworks@1.3::IDevice/mtk-dsp                                  hwbinder  1562   N/A 64   N/A        Y c3fec5bd470984402997f78a74b6511efc4063b270f2bd9ee7b78f48b683a1bb DM,FC alive          
-android.hardware.neuralnetworks@1.3::IDevice/mtk-gpu                                  hwbinder  1562   N/A 64   N/A        Y c3fec5bd470984402997f78a74b6511efc4063b270f2bd9ee7b78f48b683a1bb DM,FC alive          
-android.hardware.neuralnetworks@1.3::IDevice/mtk-mdla                                 hwbinder  1562   N/A 64   N/A        Y c3fec5bd470984402997f78a74b6511efc4063b270f2bd9ee7b78f48b683a1bb DM,FC alive          
-android.hardware.neuralnetworks@1.3::IDevice/mtk-neuron                               hwbinder  1562   N/A 64   N/A        Y c3fec5bd470984402997f78a74b6511efc4063b270f2bd9ee7b78f48b683a1bb DM,FC alive          
-android.hardware.nfc@1.0::INfc/default                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.nfc@1.1::INfc/default                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.nfc@1.2::INfc/default                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio.config@1.0::IRadioConfig/default                               hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio.config@1.1::IRadioConfig/default                               hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio.config@1.3::IRadioConfig/default                               hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.0::IRadio/em1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::IRadio/em2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::IRadio/imsAospSlot1                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::IRadio/imsAospSlot2                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::IRadio/se1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::IRadio/se2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::IRadio/slot1                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::IRadio/slot2                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::ISap/slot1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.0::ISap/slot2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::IRadio/em1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::IRadio/em2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::IRadio/imsAospSlot1                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::IRadio/imsAospSlot2                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::IRadio/se1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::IRadio/se2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::IRadio/slot1                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::IRadio/slot2                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::ISap/slot1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.1::ISap/slot2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.2::IRadio/em1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::IRadio/em2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::IRadio/imsAospSlot1                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::IRadio/imsAospSlot2                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::IRadio/se1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::IRadio/se2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::IRadio/slot1                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::IRadio/slot2                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::ISap/slot1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.2::ISap/slot2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.3::IRadio/em1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.3::IRadio/em2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.3::IRadio/imsAospSlot1                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.3::IRadio/imsAospSlot2                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.3::IRadio/se1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.3::IRadio/se2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.3::IRadio/slot1                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.3::IRadio/slot2                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.4::IRadio/em1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.4::IRadio/em2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.4::IRadio/imsAospSlot1                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.4::IRadio/imsAospSlot2                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.4::IRadio/se1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.4::IRadio/se2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.4::IRadio/slot1                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.4::IRadio/slot2                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.5::IRadio/em1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.5::IRadio/em2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.5::IRadio/imsAospSlot1                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.5::IRadio/imsAospSlot2                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.5::IRadio/se1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.5::IRadio/se2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.radio@1.5::IRadio/slot1                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.5::IRadio/slot2                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.6::IRadio/em1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.6::IRadio/em2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.6::IRadio/imsAospSlot1                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.6::IRadio/imsAospSlot2                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.6::IRadio/se1                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.6::IRadio/se2                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.6::IRadio/slot1                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.radio@1.6::IRadio/slot2                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.secure_element@1.0::ISecureElement/SIM1                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.secure_element@1.0::ISecureElement/SIM2                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.secure_element@1.1::ISecureElement/SIM1                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.secure_element@1.1::ISecureElement/SIM2                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.secure_element@1.2::ISecureElement/SIM1                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.secure_element@1.2::ISecureElement/SIM2                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.sensors@2.0::ISensors/default                                        hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.soundtrigger@2.0::ISoundTriggerHw/default                            hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.soundtrigger@2.1::ISoundTriggerHw/default                            hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.soundtrigger@2.2::ISoundTriggerHw/default                            hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.soundtrigger@2.3::ISoundTriggerHw/default                            hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.thermal@1.0::IThermal/default                                        hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-android.hardware.thermal@2.0::IThermal/default                                        hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.usb.gadget@1.0::IUsbGadget/default                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.usb.gadget@1.1::IUsbGadget/default                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.usb@1.0::IUsb/default                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.usb@1.1::IUsb/default                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.usb@1.2::IUsb/default                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.usb@1.3::IUsb/default                                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi.hostapd@1.0::IHostapd/default                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi.hostapd@1.1::IHostapd/default                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi.hostapd@1.2::IHostapd/default                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi.hostapd@1.3::IHostapd/default                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi@1.0::IWifi/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi@1.1::IWifi/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi@1.2::IWifi/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi@1.3::IWifi/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi@1.4::IWifi/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hardware.wifi@1.5::IWifi/default                                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-android.hidl.allocator@1.0::IAllocator/ashmem                                         hwbinder  1228   N/A 64   N/A        Y fc6cbbc8a22edabd4b58f8949e591359d3138d16a82506052e25ac43e1dbda68 FM    non-responsive 
-android.hidl.base@1.0::IBase/AgpsDebugInterface                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/AgpsInterface                                            hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/SIM1                                                     hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/SIM2                                                     hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/ashmem                                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/clearkey                                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/default                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/em1                                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/em2                                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/imsAospSlot1                                             hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/imsAospSlot2                                             hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/imsSlot1                                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/imsSlot2                                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/internal/0                                               hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk-dsp                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk-gpu                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk-mdla                                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk-neuron                                               hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkAssist1                                               hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkAssist2                                               hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkCap1                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkCap2                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkEm1                                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkEm2                                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkRcs1                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkRcs2                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkRsu1                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkRsu2                                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkSe1                                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkSe2                                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkSlot1                                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkSlot2                                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkSmartRatSwitch1                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtkSmartRatSwitch2                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_agps2framework                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_agpsd2debugService                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_debugService2agpsd                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_debugService2mnld                                    hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_framework2agps                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_lbs_log_v2s                                          hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_lppe_socket_agps                                     hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_lppe_socket_bt                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_lppe_socket_ipaddr                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_lppe_socket_lbs                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_lppe_socket_network                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_lppe_socket_sensor                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_lppe_socket_wlan                                     hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_meta2mnld                                            hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_mnld2debugService                                    hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_mnld2mtklogger                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_mnld2nlputils                                        hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/mtk_mtklogger2mnld                                       hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/se1                                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/se2                                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/slot1                                                    hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/slot2                                                    hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/software                                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.base@1.0::IBase/widevine                                                 hwbinder  N/A    N/A ?    N/A        ?                                                                  X     non-responsive 
-android.hidl.manager@1.0::IServiceManager/default                                     hwbinder  539    N/A 64   N/A        Y 85394f8a0d15e7fb2ee45c52d1fb8b8fd3c13c333e63c78c4aa1ff86840cf6dc FM    non-responsive 
-android.hidl.manager@1.1::IServiceManager/default                                     hwbinder  539    N/A 64   N/A        Y 0b94dc876f749ed24a98f61c41d46ad75a27511163f1968a084213a33c684ef6 FM    alive          
-android.hidl.manager@1.2::IServiceManager/default                                     hwbinder  539    N/A 64   N/A        Y 6f3a8a3fd4bfbd02e4e61c732d2df616ff69434a1ed83cda337303adc6d714df FM    alive          
-android.hidl.token@1.0::ITokenManager/default                                         hwbinder  539    N/A 64   N/A        Y 7c9fe352af04af659bd51ab6f5495115575bc063ddf684fc6d0dec1f4a4b4b7c FM    alive          
-android.system.net.netd@1.0::INetd/default                                            hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.system.net.netd@1.1::INetd/default                                            hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.system.suspend@1.0::ISystemSuspend/default                                    hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-android.system.wifi.keystore@1.0::IKeystore/default                                   hwbinder  N/A    N/A ?    N/A        ?                                                                  FM    non-responsive 
-com.fingerprints.extension@3.0::IFingerprintNavigation/default                        hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-com.fingerprints.extension@3.0::IFingerprintSensorTest/default                        hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.dolby.hardware.dms@2.0::IDms/default                                           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.apuware.apusys@2.0::INeuronApusys/default                    hwbinder  1562   N/A 64   N/A        Y 7f7ac8e1cd94f1581e68d12c32e2f0da155aea0e9b1484b8a568e33e54efc42c DM,FC alive          
-vendor.mediatek.hardware.apuware.apusys@2.1::INeuronApusys/default                    hwbinder  1562   N/A 64   N/A        Y 2ff538f06be266f0f75cfe1f9f115a6c27034e295c7e761fc398ae42ccbcaa43 DM,FC alive          
-vendor.mediatek.hardware.apuware.utils@2.0::IApuwareUtils/default                     hwbinder  1562   N/A 64   N/A        Y 128a8b04b85786c984241268b0389c87b7e09c5e6c93c661f9cc2efd39b8d9d9 DM,FC alive          
-vendor.mediatek.hardware.apuware.xrp@2.0::INeuronXrp/default                          hwbinder  1562   N/A 64   N/A        Y cf64d2c239a9aeeb870c4bb13fc8aa5def63ac216dfbeb00cd971dc4c0c23445 DM,FC alive          
-vendor.mediatek.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.camera.atms@1.0::IATMs/default                               hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.camera.isphal@1.0::IISPModule/internal/0                     hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-vendor.mediatek.hardware.composer_ext@1.0::IComposerExt/default                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/AgpsDebugInterface                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/AgpsInterface                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_agps2framework                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_agpsd2debugService                         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_debugService2agpsd                         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_debugService2mnld                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_framework2agps                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lbs_log_v2s                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_agps                           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_bt                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_ipaddr                         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_lbs                            hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_network                        hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_sensor                         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_lppe_socket_wlan                           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_meta2mnld                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2debugService                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2mtklogger                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mnld2nlputils                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.lbs@1.0::ILbs/mtk_mtklogger2mnld                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkpower@1.0::IMtkPerf/default                               hwbinder  1265   N/A 64   N/A        Y 829d8901ed3ac02c4e827aed5ba99e3324a5782e073efa1cae08caa98dba58d7 DM    non-responsive 
-vendor.mediatek.hardware.mtkpower@1.0::IMtkPower/default                              hwbinder  1265   N/A 64   N/A        Y e179418820f76aec016fdbcccdd88d0963883cba54e2915650fd899adb6ddb41 DM    alive          
-vendor.mediatek.hardware.mtkpower@1.1::IMtkPerf/default                               hwbinder  1265   N/A 64   N/A        Y 310f9f819fe8b988996dd3f75f630a843ca76ece4a69383a3f1a2b297ee801a5 DM    alive          
-vendor.mediatek.hardware.mtkpower@1.1::IMtkPower/default                              hwbinder  1265   N/A 64   N/A        Y 337a66379779b59bb0482b510c2f1552e56c7ebf9ce703ed71bb86146e21d96f DM    alive          
-vendor.mediatek.hardware.mtkpower@1.2::IMtkPerf/default                               hwbinder  1265   N/A 64   N/A        Y f43bc60da96d509119536b9dfa28bb36574c6d51d8da0751f5b95ed3041ad6ff DM,FC alive          
-vendor.mediatek.hardware.mtkpower@1.2::IMtkPower/default                              hwbinder  1265   N/A 64   N/A        Y bdcbbafa3f49479b3afb809dd658f2f09a85febaaedec74e9818e3791fd902da DM,FC alive          
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot1                         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot2                         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist1                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist2                       hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap1                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap2                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm1                           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm2                           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs1                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs2                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu1                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu2                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe1                           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe2                           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot1                         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot2                         hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch1               hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch2               hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.netdagent@1.0::INetdagent/default                            hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.nvram@1.0::INvram/default                                    hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-vendor.mediatek.hardware.nvram@1.1::INvram/default                                    hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.0::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-vendor.mediatek.hardware.pq@2.10::IPictureQuality/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.11::IPictureQuality/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.12::IPictureQuality/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.13::IPictureQuality/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.14::IPictureQuality/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.1::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-vendor.mediatek.hardware.pq@2.2::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM    non-responsive 
-vendor.mediatek.hardware.pq@2.3::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.4::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.5::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.6::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.7::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.8::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.pq@2.9::IPictureQuality/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.videotelephony@1.0::IVideoTelephony/default                  hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.mediatek.hardware.wifi.hostapd_ext@1.0::IHostapdVendor/default                 hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.microtrust.hardware.soter@1.0::ISoter/default                                  hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.microtrust.hardware.thh@2.0::IThhDevice/default                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.cld@1.0::ICld/default                                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.displayfeature@1.0::IDisplayFeature/default                    hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.dtool@1.0::IDtool/default                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.fingerprintextension@1.0::IXiaomiFingerprint/default           hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.fx.tunnel@1.0::IMiFxTunnel/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.mfidoca@1.0::IFidoService/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.micharge@1.0::IMiCharge/default                                hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.mimd@1.0::IMimd/default                                        hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.misys@1.0::IMiSys/default                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.misys@2.0::IMiSys/default                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.misys@3.0::IMiSys/default                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.misys@4.0::IMiSys/default                                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.mlipay@1.0::IMlipayService/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.mlipay@1.1::IMlipayService/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.mtdservice@1.0::IMTService/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.mtdservice@1.1::IMTService/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.mtdservice@1.2::IMTService/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.mtdservice@1.3::IMTService/default                             hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.otrpagent@2.0::IOTrPAgent/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.tidaservice@1.0::ITidaService/default                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.tidaservice@1.1::ITidaService/default                          hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hardware.vsimapp@1.0::IVSIMService/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.hw.touchfeature@1.0::ITouchFeature/default                              hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.sensor.citsensorservice@1.1::ICitSensorService/default                  hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-vendor.xiaomi.sensor.communicate@1.0::ISensorCommunicate/default                      hwbinder  N/A    N/A ?    N/A        ?                                                                  DM,FC non-responsive 
-
-| All HIDL interfaces getService() has ever returned as a passthrough interface;
-| PIDs / processes shown below might be inaccurate because the process
-| might have relinquished the interface or might have died.
-| The Server / Server CMD column can be ignored.
-| The Clients / Clients CMD column shows all process that have ever dlopen'ed 
-| the library and successfully fetched the passthrough implementation.
-Interface                                                                             Transport   Server PTR Arch Thread Use R Hash VINTF Status Clients
-android.hardware.audio.effect@6.0::IEffectsFactory/default                            passthrough 1230   N/A 32   N/A        ?      FC    N/A    1230
-android.hardware.audio.effect@7.0::IEffectsFactory/default                            passthrough 1230   N/A 32   N/A        ?      FC    N/A    1230
-android.hardware.audio@6.0::IDevicesFactory/default                                   passthrough 1230   N/A 32   N/A        ?      FC    N/A    1230
-android.hardware.audio@7.0::IDevicesFactory/default                                   passthrough 1230   N/A 32   N/A        ?      FC    N/A    1230
-android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default         passthrough 1230   N/A 32   N/A        ?      FC    N/A    1230
-android.hardware.bluetooth@1.1::IBluetoothHci/default                                 passthrough 1231   N/A 32   N/A        ?      FC    N/A    1231
-android.hardware.boot@1.2::IBootControl/default                                       passthrough 553    N/A ?    N/A        ?      FC    N/A    553
-android.hardware.camera.provider@2.6::ICameraProvider/internal/0                      passthrough 1649   N/A 64   N/A        ?      FC    N/A    1649
-android.hardware.gatekeeper@1.0::IGatekeeper/default                                  passthrough 1238   N/A 32   N/A        ?      FC    N/A    1238
-android.hardware.gnss@2.1::IGnss/default                                              passthrough 1239   N/A 64   N/A        ?      FC    N/A    1239
-android.hardware.graphics.allocator@4.0::IAllocator/default                           passthrough 1240   N/A 32   N/A        ?      FC    N/A    1240
-android.hardware.graphics.mapper@4.0::IMapper/default                                 passthrough N/A    N/A 32   N/A        ?      DM,FC N/A    1242 1245 1341 1576 1600 1649 2113 5690 5966 5975 7512 7942 10074 11136 11301 15435 18279
-android.hardware.health@2.1::IHealth/default                                          passthrough 1243   N/A ?    N/A        ?      FC    N/A    1243
-android.hardware.ir@1.0::IConsumerIr/default                                          passthrough 1244   N/A 32   N/A        ?      FC    N/A    1244
-android.hardware.memtrack@1.0::IMemtrack/default                                      passthrough 1246   N/A 32   N/A        ?      FC    N/A    1246
-android.hardware.soundtrigger@2.3::ISoundTriggerHw/default                            passthrough 1230   N/A 32   N/A        ?      FC    N/A    1230
-android.hardware.thermal@2.0::IThermal/default                                        passthrough 1251   N/A 32   N/A        ?      FC    N/A    1251
-android.hidl.memory@1.0::IMapper/ashmem                                               passthrough N/A    N/A 32   N/A        ?      FM    N/A    1245 1327 1649 1719
-vendor.mediatek.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default passthrough 1230   N/A 32   N/A        ?      FC    N/A    1230
-vendor.mediatek.hardware.camera.atms@1.0::IATMs/default                               passthrough 1649   N/A 32   N/A        ?      FC    N/A    1649
-vendor.mediatek.hardware.camera.isphal@1.0::IISPModule/internal/0                     passthrough 1649   N/A 64   N/A        ?      X     N/A    1649
-vendor.mediatek.hardware.mtkpower@1.2::IMtkPerf/default                               passthrough 1265   N/A 32   N/A        ?      FC    N/A    1265
-vendor.mediatek.hardware.mtkpower@1.2::IMtkPower/default                              passthrough 1265   N/A 32   N/A        ?      FC    N/A    1265
-vendor.mediatek.hardware.nvram@1.1::INvram/default                                    passthrough 1269   N/A 32   N/A        ?      FC    N/A    1269
-vendor.mediatek.hardware.pq@2.14::IPictureQuality/default                             passthrough 1719   N/A 32   N/A        ?      FC    N/A    1719
-vendor.mediatek.hardware.videotelephony@1.0::IVideoTelephony/default                  passthrough 1253   N/A 32   N/A        ?      FC    N/A    1253
-vendor.xiaomi.hardware.displayfeature@1.0::IDisplayFeature/default                    passthrough 1284   N/A 32   N/A        ?      FC    N/A    1284
-vendor.xiaomi.hw.touchfeature@1.0::ITouchFeature/default                              passthrough 1319   N/A 32   N/A        ?      FC    N/A    1319
-vendor.xiaomi.sensor.citsensorservice@1.1::ICitSensorService/default                  passthrough 1826   N/A 32   N/A        ?      FC    N/A    1826
-
-| All available HIDL passthrough implementations (all -impl.so files).
-| These may return subclasses through their respective HIDL_FETCH_I* functions.
-Interface                                                                     Transport   Server PTR Arch Thread Use R Hash VINTF Status Clients
-android.hardware.audio.effect@6.0::I*/* (/vendor/lib/hw/)                     passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.audio.effect@6.0::I*/* (/vendor/lib64/hw/)                   passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.audio.effect@7.0::I*/* (/vendor/lib/hw/)                     passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.audio.effect@7.0::I*/* (/vendor/lib64/hw/)                   passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.audio@6.0::I*/* (/vendor/lib/hw/) (-mediatek)                passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.audio@6.0::I*/* (/vendor/lib64/hw/) (-mediatek)              passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.audio@7.0::I*/* (/vendor/lib/hw/) (-mediatek)                passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.audio@7.0::I*/* (/vendor/lib64/hw/) (-mediatek)              passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.bluetooth.audio@2.0::I*/* (/vendor/lib/hw/)                  passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.bluetooth.audio@2.0::I*/* (/vendor/lib64/hw/)                passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib/hw/)                  passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib64/hw/)                passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.bluetooth@1.1::I*/* (/vendor/lib/hw/) (-mediatek)            passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.bluetooth@1.1::I*/* (/vendor/lib64/hw/) (-mediatek)          passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.boot@1.0::I*/* (/vendor/lib/hw/) (-1.2-mtkimpl)              passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.boot@1.0::I*/* (/vendor/lib64/hw/) (-1.2-mtkimpl)            passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.camera.provider@2.6::I*/* (/vendor/lib64/hw/) (-mediatek)    passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.gatekeeper@1.0::I*/* (/vendor/lib/hw/)                       passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.gatekeeper@1.0::I*/* (/vendor/lib64/hw/)                     passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.gnss@2.1::I*/* (/vendor/lib64/hw/) (-mediatek)               passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.graphics.allocator@4.0::I*/* (/vendor/lib/hw/) (-mediatek)   passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.graphics.allocator@4.0::I*/* (/vendor/lib64/hw/) (-mediatek) passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib/hw/) (-mediatek)      passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib64/hw/) (-mediatek)    passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.health@2.0::I*/* (/vendor/lib/hw/) (-2.1)                    passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.health@2.0::I*/* (/vendor/lib64/hw/) (-2.1)                  passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.ir@1.0::I*/* (/vendor/lib/hw/)                               passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.ir@1.0::I*/* (/vendor/lib64/hw/)                             passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.memtrack@1.0::I*/* (/vendor/lib/hw/)                         passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.memtrack@1.0::I*/* (/vendor/lib64/hw/)                       passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.renderscript@1.0::I*/* (/vendor/lib/hw/)                     passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.renderscript@1.0::I*/* (/vendor/lib64/hw/)                   passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.soundtrigger@2.3::I*/* (/vendor/lib/hw/)                     passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.soundtrigger@2.3::I*/* (/vendor/lib64/hw/)                   passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.thermal@1.0::I*/* (/vendor/lib/hw/)                          passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.thermal@1.0::I*/* (/vendor/lib64/hw/)                        passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hardware.thermal@2.0::I*/* (/vendor/lib/hw/)                          passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hardware.thermal@2.0::I*/* (/vendor/lib64/hw/)                        passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hidl.memory@1.0::I*/* (/apex/com.android.vndk.v31/lib/hw/)            passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hidl.memory@1.0::I*/* (/apex/com.android.vndk.v31/lib64/hw/)          passthrough N/A    N/A 64   N/A        ?      X     N/A    
-android.hidl.memory@1.0::I*/* (/system/lib/hw/)                               passthrough N/A    N/A 32   N/A        ?      X     N/A    
-android.hidl.memory@1.0::I*/* (/system/lib64/hw/)                             passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib/hw/)          passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.bluetooth.audio@2.1::I*/* (/vendor/lib64/hw/)        passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.bluetooth.audio@2.2::I*/* (/vendor/lib/hw/)          passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.bluetooth.audio@2.2::I*/* (/vendor/lib64/hw/)        passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.camera.atms@1.0::I*/* (/vendor/lib/hw/)              passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.camera.atms@1.0::I*/* (/vendor/lib64/hw/)            passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.camera.ccap@1.0::I*/* (/vendor/lib64/hw/)            passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.camera.isphal@1.0::I*/* (/vendor/lib64/hw/)          passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.camera.lomoeffect@1.0::I*/* (/vendor/lib64/hw/)      passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.keymaster_attestation@1.1::I*/* (/vendor/lib/hw/)    passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.keymaster_attestation@1.1::I*/* (/vendor/lib64/hw/)  passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.mms@1.6::I*/* (/vendor/lib/hw/)                      passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.mms@1.6::I*/* (/vendor/lib64/hw/)                    passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.mtkpower@1.2::I*/* (/vendor/lib/hw/)                 passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.mtkpower@1.2::I*/* (/vendor/lib64/hw/)               passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.nvram@1.1::I*/* (/vendor/lib/hw/)                    passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.nvram@1.1::I*/* (/vendor/lib64/hw/)                  passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.pq@2.14::I*/* (/vendor/lib/hw/)                      passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.pq@2.14::I*/* (/vendor/lib64/hw/)                    passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.mediatek.hardware.videotelephony@1.0::I*/* (/vendor/lib/hw/)           passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.mediatek.hardware.videotelephony@1.0::I*/* (/vendor/lib64/hw/)         passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.cld@1.0::I*/* (/vendor/lib/hw/)                        passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.cld@1.0::I*/* (/vendor/lib64/hw/)                      passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.displayfeature@1.0::I*/* (/vendor/lib/hw/)             passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.displayfeature@1.0::I*/* (/vendor/lib64/hw/)           passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.micharge@1.0::I*/* (/vendor/lib/hw/)                   passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.micharge@1.0::I*/* (/vendor/lib64/hw/)                 passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.misys@1.0::I*/* (/vendor/lib/hw/)                      passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.misys@1.0::I*/* (/vendor/lib64/hw/)                    passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.misys@2.0::I*/* (/vendor/lib/hw/)                      passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.misys@2.0::I*/* (/vendor/lib64/hw/)                    passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.misys@3.0::I*/* (/vendor/lib/hw/)                      passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.misys@3.0::I*/* (/vendor/lib64/hw/)                    passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.misys@4.0::I*/* (/vendor/lib/hw/)                      passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.hardware.misys@4.0::I*/* (/vendor/lib64/hw/)                    passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.hw.touchfeature@1.0::I*/* (/odm/lib/hw/)                        passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.hw.touchfeature@1.0::I*/* (/odm/lib64/hw/)                      passthrough N/A    N/A 64   N/A        ?      X     N/A    
-vendor.xiaomi.sensor.citsensorservice@1.1::I*/* (/vendor/lib/hw/)             passthrough N/A    N/A 32   N/A        ?      X     N/A    
-vendor.xiaomi.sensor.citsensorservice@1.1::I*/* (/vendor/lib64/hw/)           passthrough N/A    N/A 64   N/A        ?      X     N/A    
-
-lshal done

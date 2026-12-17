@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Transparent support services.
 
 - **Package Identifier**: `com.android.internal.systemui.navbar.transparent`
-- **Application UID / AppID**: `10065`
+- **Application UID / AppID**: `10064`
 - **Installation Path**: `/product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.internal.systemui.navbar.transparent
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.internal.systemui.navbar.transparent
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.internal.systemui.navbar.transparent
+adb -s <DEVICE_SERIAL> shell pm enable com.android.internal.systemui.navbar.transparent
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk .` and decompile using `jadx -d out com.android.internal.systemui.navbar.transparent.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.internal.systemui.navbar.transparent` or shared UID `10065`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s transparent:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk .` and decompile using `jadx -d out com.android.internal.systemui.navbar.transparent.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.internal.systemui.navbar.transparent` or shared UID `10064`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s transparent:V`

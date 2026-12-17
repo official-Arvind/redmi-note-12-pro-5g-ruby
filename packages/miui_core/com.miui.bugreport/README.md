@@ -8,8 +8,8 @@ HyperOS internal subsystem component responsible for Bugreport functionality and
 
 - **Package Identifier**: `com.miui.bugreport`
 - **Application UID / AppID**: `1000`
-- **Shared User Setting**: `SharedUserSetting{7277cb1 android.uid.system/1000}`
-- **Installation Path**: `/data/app/~~3qQ2U3qDC85U5HOF3k03ZQ==/com.miui.bugreport-67c9kcTbowPTcehh1tlHMA==`
+- **Shared User Setting**: `SharedUserSetting{983d5fb android.uid.system/1000}`
+- **Installation Path**: `/data/app/~~Iv2gYpMoCdSw58CPEab1yQ==/com.miui.bugreport-rJrRfQs3JBCKcRmqazoE4Q==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `17.0.7.10` (`17000710`)
 - **SDK Compatibility**: Min SDK `24` / Target SDK `35` (Android 14 / Upside Down Cake)
@@ -122,15 +122,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.bugreport
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.bugreport
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.bugreport
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.bugreport
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~3qQ2U3qDC85U5HOF3k03ZQ==/com.miui.bugreport-67c9kcTbowPTcehh1tlHMA== .` and decompile using `jadx -d out com.miui.bugreport.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~Iv2gYpMoCdSw58CPEab1yQ==/com.miui.bugreport-rJrRfQs3JBCKcRmqazoE4Q==/base.apk .` and decompile using `jadx -d out com.miui.bugreport.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.bugreport` or shared UID `1000`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s bugreport:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s bugreport:V`

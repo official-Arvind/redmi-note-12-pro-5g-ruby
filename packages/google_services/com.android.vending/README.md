@@ -8,9 +8,9 @@ Google Play Store client handling digital rights management, app distribution, a
 
 - **Package Identifier**: `com.android.vending`
 - **Application UID / AppID**: `10156`
-- **Installation Path**: `/data/app/~~WwEqMVcAcpaLCrHIRbLfJw==/com.android.vending-KChsUWqGgPak9FXpQ7FhLw==`
+- **Installation Path**: `/data/app/~~UaPRXCzCLu0d5Myy15OBqQ==/com.android.vending-jUeOdPYpWlzlszwp5DCaZA==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `52.9.21-34 [0] [PR] 968642861` (`85292140`)
+- **Version String**: `54.9.12-34 [0] [PR] 1037628243` (`85491240`)
 - **SDK Compatibility**: Min SDK `34` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -29,10 +29,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `35` | `Exported/Internal UI` |
+| **Activities** | `36` | `Exported/Internal UI` |
 | **Services** | `59` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `56` | `System Event Listeners` |
-| **Content Providers** | `8` | `IPC Data/Authority Endpoints` |
+| **Broadcast Receivers** | `54` | `System Event Listeners` |
+| **Content Providers** | `9` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -44,14 +44,14 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.google.android.finsky.applaunch.LaunchAppDeepLinkActivity
 - com.google.android.finsky.billing.acquire.LockToPortraitUiBuilderHostActivity
 - com.google.android.finsky.billing.acquire.SheetUiBuilderHostActivity
+- com.google.android.finsky.billing.billingaccount.redirect.BillingAccountRedirectActivity
 - com.google.android.finsky.billing.biometricsconsentactivity.BiometricsConsentActivity
 - com.google.android.finsky.billing.lightpurchase.LightPurchaseFlowActivity
-- com.google.android.finsky.billing.updatesubscriptioninstrument.UpdateSubscriptionInstrumentActivity
 - com.google.android.finsky.contentfilterui.ContentFiltersActivity3
-- com.google.android.finsky.download.MimeTypeActivity
 - com.google.android.finsky.family.management.FamilyMemberSettingsActivity
 - com.google.android.finsky.family.setup.FamilySetupActivity
-... and 20 more activities.
+- com.google.android.finsky.hibernation.impl.UnhibernateActivity
+... and 21 more activities.
 ```
 
 ### Background & IPC Services
@@ -88,16 +88,17 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - com.google.android.finsky.devicemanagement.backgroundreceiver.DeviceManagementReceiver
 - com.google.android.finsky.devicemanagement.quicklaunchreceiver.DeviceManagementReceiver
 - com.google.android.finsky.devicemanagement.receiver.DeviceManagementReceiver
-- com.google.android.finsky.download.impl.DownloadBroadcastReceiver
 - com.google.android.finsky.downloadservice.DownloadNotificationActionReceiver
 - com.google.android.finsky.downloadservice.DownloadRetryActionReceiver
-... and 41 more receivers.
+- com.google.android.finsky.downloadserviceclient.DownloadServiceBackgroundReceiver
+... and 39 more receivers.
 ```
 
 ### Content Providers
 ```
 - com.google.android.finsky.activities.MarketDeepLinkHandlerActivity
 - com.google.android.finsky.addtohomescreen.AddToHomeScreenSettingProvider
+- com.google.android.finsky.developersettingsscreen.settings.playdebugtrace.provider.PlayDebugTraceContentProvider
 - com.google.android.finsky.dumpsys.backgroundimpl.BackgroundDumpsysContentProvider
 - com.google.android.finsky.dumpsys.mainimpl.MainDumpsysContentProvider
 - com.google.android.finsky.fileprovider.FinskyFileProvider
@@ -120,7 +121,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | `com.android.vending.billing.IN_APP_NOTIFY.permission.C2D_MESSAGE` | `signature` |
 | `com.android.vending.billing.BILLING_ACCOUNT_SERVICE` | `signature|privileged` |
 | `com.android.vending.billing.ADD_CREDIT_CARD` | `signature|privileged` |
-| `com.android.vending.BIOAUTH_CONSENT` | `signature` |
+| `com.android.vending.BIOAUTH_CONSENT` | `signature|privileged` |
 | `com.android.vending.TOS_ACKED` | `signature|privileged` |
 | `com.google.android.finsky.permission.DSE` | `normal` |
 | `com.android.vending.setup.PLAY_SETUP_SERVICE` | `normal` |
@@ -137,7 +138,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 ### Granted Runtime Permissions
 ```
 - android.permission.READ_SMS: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.NEARBY_WIFI_DEVICES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.RECEIVE_SMS: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
@@ -151,7 +152,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - android.permission.READ_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.BLUETOOTH_SCAN: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - disabledComponents:
-... and 49 more runtime permissions.
+... and 27 more runtime permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -165,15 +166,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google Mobile Services framework. Removing breaks Play Store and push notifications.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.vending
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.vending
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.vending
+adb -s <DEVICE_SERIAL> shell pm enable com.android.vending
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~WwEqMVcAcpaLCrHIRbLfJw==/com.android.vending-KChsUWqGgPak9FXpQ7FhLw== .` and decompile using `jadx -d out com.android.vending.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~UaPRXCzCLu0d5Myy15OBqQ==/com.android.vending-jUeOdPYpWlzlszwp5DCaZA==/base.apk .` and decompile using `jadx -d out com.android.vending.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.vending` or shared UID `10156`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s vending:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s vending:V`

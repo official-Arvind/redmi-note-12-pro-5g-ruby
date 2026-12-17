@@ -64,7 +64,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -77,15 +77,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.packageinstaller
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.packageinstaller
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.packageinstaller
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.packageinstaller
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk .` and decompile using `jadx -d out com.google.android.packageinstaller.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk .` and decompile using `jadx -d out com.google.android.packageinstaller.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.packageinstaller` or shared UID `10093`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s packageinstaller:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s packageinstaller:V`

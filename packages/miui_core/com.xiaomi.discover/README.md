@@ -8,9 +8,9 @@ Xiaomi App Mall / Discover preinstalled background recommendation engine and aut
 
 - **Package Identifier**: `com.xiaomi.discover`
 - **Application UID / AppID**: `10187`
-- **Installation Path**: `/data/app/~~dluDGqZHQowF9LjYfu6saA==/com.xiaomi.discover-kQIl8OiKg7GaM5uKLwFuyg==`
+- **Installation Path**: `/data/app/~~V8PnMvNqL5CnbLnNwZ4oDA==/com.xiaomi.discover-Ttoa_dMYRZwqbsUWK2h3qA==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `26.06.24.878` (`2000878`)
+- **Version String**: `26.10.21.892` (`2000892`)
 - **SDK Compatibility**: Min SDK `24` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -29,8 +29,8 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
 | **Activities** | `12` | `Exported/Internal UI` |
-| **Services** | `10` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `22` | `System Event Listeners` |
+| **Services** | `11` | `Background AIDL/Binder Services` |
+| **Broadcast Receivers** | `21` | `System Event Listeners` |
 | **Content Providers** | `4` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
@@ -51,7 +51,8 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Background & IPC Services
 ```
-- com.google.firebase.messaging.FirebaseMessagingService
+- androidx.appfunctions.service.ExtensionAppFunctionService
+- androidx.appfunctions.service.PlatformAppFunctionService
 - com.miui.referrer.GetAppsReferrerInfoService
 - com.xiaomi.global.payment.service.MiGlobalPayService
 - com.xiaomi.market.data.AppArrangeService
@@ -73,14 +74,14 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - androidx.work.impl.diagnostics.DiagnosticsReceiver
-- com.google.firebase.iid.FirebaseInstanceIdReceiver
 - com.market.sdk.DownloadCompleteReceiver
 - com.xiaomi.market.data.ConnectivityChangedReceiver
 - com.xiaomi.market.data.DiscoverUpdateManager
 - com.xiaomi.market.data.DownloadCompleteReceiver
 - com.xiaomi.market.data.MyPackageMonitor
 - com.xiaomi.market.data.StartupReceiver
-... and 7 more receivers.
+- com.xiaomi.market.downloadinstall.install.SessionInstallReceiver
+... and 6 more receivers.
 ```
 
 ### Content Providers
@@ -101,16 +102,12 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
 - android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.GET_ACCOUNTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
-- disabledComponents:
-- com.google.android.gms.measurement.AppMeasurementJobService
-- com.google.android.gms.measurement.AppMeasurementService
-- com.google.android.gms.measurement.AppMeasurementReceiver
 - enabledComponents:
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - androidx.work.impl.background.systemjob.SystemJobService
@@ -118,7 +115,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ## 5. Shared Libraries & Native Linkage
 
-- **Optional Shared Libraries**: `android.ext.adservices`, `androidx.window.extensions`, `androidx.window.sidecar`
+- **Optional Shared Libraries**: `com.android.extensions.appfunctions`, `androidx.window.extensions`, `androidx.window.sidecar`, `android.ext.adservices`
 
 ## 6. Debloat & Modding Assessment
 
@@ -126,15 +123,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Analytics/Ad/Store daemon. Safe to disable or uninstall for User 0 to save RAM and battery.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.xiaomi.discover
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.xiaomi.discover
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.xiaomi.discover
+adb -s <DEVICE_SERIAL> shell pm enable com.xiaomi.discover
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~dluDGqZHQowF9LjYfu6saA==/com.xiaomi.discover-kQIl8OiKg7GaM5uKLwFuyg== .` and decompile using `jadx -d out com.xiaomi.discover.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~V8PnMvNqL5CnbLnNwZ4oDA==/com.xiaomi.discover-Ttoa_dMYRZwqbsUWK2h3qA==/base.apk .` and decompile using `jadx -d out com.xiaomi.discover.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.discover` or shared UID `10187`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s discover:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s discover:V`

@@ -1,6 +1,6 @@
 import os
 
-repo_dir = r"C:\Users\Arvind\.gemini\antigravity\scratch\redmi_note_12_pro_5g_ruby"
+repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 dt_dir = os.path.join(repo_dir, "device_tree")
 os.makedirs(dt_dir, exist_ok=True)
 
@@ -115,7 +115,7 @@ PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BUILD_PROP_OVERRIDES += \\
     PRODUCT_NAME=ruby_id \\
     TARGET_DEVICE=ruby \\
-    BUILD_FINGERPRINT="Redmi/ruby_id/ruby:14/UP1A.231005.007/OS2.0.15.0.UMOIDXM:user/release-keys"
+    BUILD_FINGERPRINT="Redmi/ruby_id/ruby:14/UP1A.231005.007/OS2.0.18.0.UMOIDXM:user/release-keys"
 """
 
 with open(os.path.join(dt_dir, "ruby.mk"), "w", encoding="utf-8") as f:
@@ -143,7 +143,7 @@ with open(os.path.join(dt_dir, "AndroidProducts.mk"), "w", encoding="utf-8") as 
 # 4. proprietary-files.txt
 proprietary_files = """#
 # Proprietary Blobs Manifest for Redmi Note 12 Pro 5G (ruby / mt6877)
-# Extracted from HyperOS OS2.0.15.0.UMOIDXM (Android 14)
+# Extracted from HyperOS OS2.0.18.0.UMOIDXM (Android 14)
 #
 
 # Audio HAL

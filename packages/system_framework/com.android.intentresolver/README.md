@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Intentresolver support services.
 
 - **Package Identifier**: `com.android.intentresolver`
-- **Application UID / AppID**: `10095`
+- **Application UID / AppID**: `10096`
 - **Installation Path**: `/system/priv-app/IntentResolver/IntentResolver.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `2021-11` (`0`)
@@ -86,15 +86,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.intentresolver
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.intentresolver
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.intentresolver
+adb -s <DEVICE_SERIAL> shell pm enable com.android.intentresolver
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/IntentResolver/IntentResolver.apk .` and decompile using `jadx -d out com.android.intentresolver.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.intentresolver` or shared UID `10095`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s intentresolver:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/IntentResolver/IntentResolver.apk .` and decompile using `jadx -d out com.android.intentresolver.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.intentresolver` or shared UID `10096`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s intentresolver:V`

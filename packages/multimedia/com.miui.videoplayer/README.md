@@ -7,7 +7,7 @@
 HyperOS media subsystem component for audio/video processing and Videoplayer services.
 
 - **Package Identifier**: `com.miui.videoplayer`
-- **Application UID / AppID**: `10164`
+- **Application UID / AppID**: `10163`
 - **Installation Path**: `/product/priv-app/MIUIVideoPlayer/MIUIVideoPlayer.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `2025022508(MiVideo-GROM)` (`2025022598`)
@@ -32,7 +32,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 | **Activities** | `13` | `Exported/Internal UI` |
 | **Services** | `9` | `Background AIDL/Binder Services` |
 | **Broadcast Receivers** | `19` | `System Event Listeners` |
-| **Content Providers** | `17` | `IPC Data/Authority Endpoints` |
+| **Content Providers** | `19` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -95,6 +95,8 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - com.miui.video.base.ad.mediation.config.SystemAdContentProvider
 - com.miui.video.biz.livetv.widget.data.ColumnsWidgetContentProvider
 - com.miui.video.biz.player.local.recommend.provider.GalleryRecommendProvider
+- com.miui.video.biz.player.local.router.core.LocalJumperActivity
+- com.miui.video.biz.player.local.router.core.LocalPlayerActivity
 - com.miui.video.biz.shortvideo.provider.YContentProvider
 - com.miui.video.global.searchable.MyCustomSuggestionProvider
 - com.mivideo.sdk.core.InitContentProvider
@@ -115,22 +117,18 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.BLUETOOTH_ADVERTISE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.BLUETOOTH_SCAN: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- disabledComponents:
-- com.facebook.ads.AudienceNetworkContentProvider
-- com.bytedance.sdk.openadsdk.activity.TTFullScreenExpressVideoActivity
-- com.amazon.device.ads.DTBInterstitialActivity
-- com.facebook.ads.AudienceNetworkActivity
-... and 25 more runtime permissions.
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
+- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.BLUETOOTH_ADVERTISE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.BLUETOOTH_SCAN: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- enabledComponents:
+- androidx.work.impl.background.systemjob.SystemJobService
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -144,15 +142,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.videoplayer
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.videoplayer
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.videoplayer
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.videoplayer
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/priv-app/MIUIVideoPlayer/MIUIVideoPlayer.apk .` and decompile using `jadx -d out com.miui.videoplayer.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.videoplayer` or shared UID `10164`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s videoplayer:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/priv-app/MIUIVideoPlayer/MIUIVideoPlayer.apk .` and decompile using `jadx -d out com.miui.videoplayer.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.videoplayer` or shared UID `10163`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s videoplayer:V`

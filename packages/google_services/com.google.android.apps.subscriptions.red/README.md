@@ -7,10 +7,10 @@
 Google Mobile Services client/service supporting Red integration on Android 14.
 
 - **Package Identifier**: `com.google.android.apps.subscriptions.red`
-- **Application UID / AppID**: `10211`
-- **Installation Path**: `/data/app/~~10A32Qax9etw_ssOEC3IEA==/com.google.android.apps.subscriptions.red-8IoDfUQ5iijVFusLeMcEoQ==`
+- **Application UID / AppID**: `10212`
+- **Installation Path**: `/data/app/~~9e-XL0iLjk8F5niHf33uMQ==/com.google.android.apps.subscriptions.red-Xer-Ktta0dSiZZs2jC73-g==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `1.322.964892407` (`660952`)
+- **Version String**: `1.338.1033710907` (`685214`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -23,15 +23,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 - **Privileged Status**: `No (Standard System App)`
 - **System Flag**: `Yes`
 - **Direct Boot Aware**: `Yes (Runs before User 0 decrypts credential-encrypted storage)`
-- **Declared Queries (Android 11+ Package Visibility)**: `com.android.vending, com.google.android.apps.docs, com.google.android.apps.messaging, com.google.android.apps.nbu.files, com.google.android.apps.photos, com.google.android.gm, com.google.android.gms, com.google.android.apps.chrome`
+- **Declared Queries (Android 11+ Package Visibility)**: `com.android.vending, com.google.android.apps.docs, com.google.android.apps.messaging, com.google.android.apps.nbu.files, com.google.android.apps.photos, com.google.android.gm, com.google.android.gms, com.google.android.apps.chrome...`
 
 ## 3. Declared Components Breakdown
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
 | **Activities** | `3` | `Exported/Internal UI` |
-| **Services** | `2` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `15` | `System Event Listeners` |
+| **Services** | `4` | `Background AIDL/Binder Services` |
+| **Broadcast Receivers** | `16` | `System Event Listeners` |
 | **Content Providers** | `1` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
@@ -44,7 +44,9 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 ### Background & IPC Services
 ```
 - com.google.android.build.data.PropertiesServiceHolder
+- com.google.android.libraries.notifications.platform.entrypoints.firebase.FirebaseMessagingServiceImpl
 - com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService
+- com.google.firebase.messaging.FirebaseMessagingService
 ```
 
 ### Broadcast Receivers
@@ -64,6 +66,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 - com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
 - com.google.apps.tiktok.account.data.device.DeviceAccountsChangedReceiver_Receiver
 - com.google.apps.tiktok.experiments.phenotype.ConfigurationUpdatedReceiver_Receiver
+... and 1 more receivers.
 ```
 
 ### Content Providers
@@ -82,12 +85,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 ### Granted Runtime Permissions
 ```
 - android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- disabledComponents:
-- com.google.android.gms.measurement.AppMeasurementJobService
-- com.android.billingclient.api.ProxyBillingActivityV2
-- com.android.billingclient.api.ProxyBillingActivity
-- com.google.android.gms.measurement.AppMeasurementService
-- com.google.android.gms.measurement.AppMeasurementReceiver
 - enabledComponents:
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - androidx.work.impl.background.systemjob.SystemJobService
@@ -103,15 +100,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.apps.subscriptions.red
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.apps.subscriptions.red
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.apps.subscriptions.red
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.apps.subscriptions.red
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~10A32Qax9etw_ssOEC3IEA==/com.google.android.apps.subscriptions.red-8IoDfUQ5iijVFusLeMcEoQ== .` and decompile using `jadx -d out com.google.android.apps.subscriptions.red.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.apps.subscriptions.red` or shared UID `10211`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s red:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~9e-XL0iLjk8F5niHf33uMQ==/com.google.android.apps.subscriptions.red-Xer-Ktta0dSiZZs2jC73-g==/base.apk .` and decompile using `jadx -d out com.google.android.apps.subscriptions.red.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.apps.subscriptions.red` or shared UID `10212`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s red:V`

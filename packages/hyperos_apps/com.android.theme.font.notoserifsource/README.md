@@ -7,7 +7,7 @@
 HyperOS stock user utility application delivering Notoserifsource capabilities.
 
 - **Package Identifier**: `com.android.theme.font.notoserifsource`
-- **Application UID / AppID**: `10018`
+- **Application UID / AppID**: `10012`
 - **Installation Path**: `/product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Standalone stock user app. Can be replaced by third-party alternatives without system instability.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.theme.font.notoserifsource
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.theme.font.notoserifsource
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.theme.font.notoserifsource
+adb -s <DEVICE_SERIAL> shell pm enable com.android.theme.font.notoserifsource
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk .` and decompile using `jadx -d out com.android.theme.font.notoserifsource.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.theme.font.notoserifsource` or shared UID `10018`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s notoserifsource:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk .` and decompile using `jadx -d out com.android.theme.font.notoserifsource.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.theme.font.notoserifsource` or shared UID `10012`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s notoserifsource:V`

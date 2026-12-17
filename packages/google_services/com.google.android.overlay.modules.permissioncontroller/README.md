@@ -7,7 +7,7 @@
 Google Mobile Services client/service supporting Permissioncontroller integration on Android 14.
 
 - **Package Identifier**: `com.google.android.overlay.modules.permissioncontroller`
-- **Application UID / AppID**: `10032`
+- **Application UID / AppID**: `10030`
 - **Installation Path**: `/product/overlay/GooglePermissionControllerOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `1.0` (`1`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.overlay.modules.permissioncontroller
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.overlay.modules.permissioncontroller
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.overlay.modules.permissioncontroller
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.overlay.modules.permissioncontroller
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/GooglePermissionControllerOverlay.apk .` and decompile using `jadx -d out com.google.android.overlay.modules.permissioncontroller.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.overlay.modules.permissioncontroller` or shared UID `10032`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s permissioncontroller:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/GooglePermissionControllerOverlay.apk .` and decompile using `jadx -d out com.google.android.overlay.modules.permissioncontroller.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.overlay.modules.permissioncontroller` or shared UID `10030`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s permissioncontroller:V`

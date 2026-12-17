@@ -7,10 +7,10 @@
 HyperOS stock user utility application delivering Globalminusscreen capabilities.
 
 - **Package Identifier**: `com.mi.globalminusscreen`
-- **Application UID / AppID**: `10160`
-- **Installation Path**: `/data/app/~~PRKYoO8fXF3S-EORVyEgaw==/com.mi.globalminusscreen-LJ6TOMtcGwvIgnA7fBpFWg==`
+- **Application UID / AppID**: `10158`
+- **Installation Path**: `/data/app/~~QzIb-sS2ebkoqa0wYk2MtA==/com.mi.globalminusscreen-3m3A0ZQQ1GDldDpyR7LXjQ==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `13.73.0` (`20260722`)
+- **Version String**: `13.75.0` (`20260908`)
 - **SDK Compatibility**: Min SDK `30` / Target SDK `36` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -23,15 +23,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Privileged Status**: `Yes (System Priv-App)`
 - **System Flag**: `Yes`
 - **Direct Boot Aware**: `Yes (Runs before User 0 decrypts credential-encrypted storage)`
-- **Declared Queries (Android 11+ Package Visibility)**: `com.google.android.googlequicksearchbox, com.xiaomi.aicr`
+- **Declared Queries (Android 11+ Package Visibility)**: `com.google.android.googlequicksearchbox, com.spotify.music, com.xiaomi.aicr`
 
 ## 3. Declared Components Breakdown
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
-| **Activities** | `20` | `Exported/Internal UI` |
+| **Activities** | `21` | `Exported/Internal UI` |
 | **Services** | `7` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `40` | `System Event Listeners` |
+| **Broadcast Receivers** | `41` | `System Event Listeners` |
 | **Content Providers** | `34` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
@@ -51,7 +51,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .settings.PASettingActivity
 - .settings.PASettingEntranceActivity
 - .utils.DispatchActivity
-... and 5 more activities.
+... and 6 more activities.
 ```
 
 ### Background & IPC Services
@@ -82,7 +82,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - .service.free.FreeWidget2x2_2
 - .service.health.HealthWidgetProvider
 - .service.health.HealthWidgetProvider_2x1
-... and 25 more receivers.
+... and 26 more receivers.
 ```
 
 ### Content Providers
@@ -137,22 +137,22 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 
 ### Granted Runtime Permissions
 ```
-- android.permission.READ_SMS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
-- android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_FIXED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.READ_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- android.permission.BLUETOOTH_SCAN: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-- disabledComponents:
-- io.branch.search.internal.control.BranchAdbProvider
-... and 36 more runtime permissions.
+- android.permission.READ_SMS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
+- android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.BLUETOOTH_CONNECT: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+- android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.READ_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- android.permission.BLUETOOTH_SCAN: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
+- enabledComponents:
+- androidx.work.impl.background.systemalarm.RescheduleReceiver
+... and 3 more runtime permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -166,15 +166,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: Standalone stock user app. Can be replaced by third-party alternatives without system instability.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mi.globalminusscreen
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mi.globalminusscreen
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mi.globalminusscreen
+adb -s <DEVICE_SERIAL> shell pm enable com.mi.globalminusscreen
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~PRKYoO8fXF3S-EORVyEgaw==/com.mi.globalminusscreen-LJ6TOMtcGwvIgnA7fBpFWg== .` and decompile using `jadx -d out com.mi.globalminusscreen.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mi.globalminusscreen` or shared UID `10160`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s globalminusscreen:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~QzIb-sS2ebkoqa0wYk2MtA==/com.mi.globalminusscreen-3m3A0ZQQ1GDldDpyR7LXjQ==/base.apk .` and decompile using `jadx -d out com.mi.globalminusscreen.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mi.globalminusscreen` or shared UID `10158`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s globalminusscreen:V`

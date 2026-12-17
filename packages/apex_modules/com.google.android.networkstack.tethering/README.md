@@ -1,6 +1,6 @@
 # `com.google.android.networkstack.tethering`
 
-> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `37` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
+> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `35` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
 
 ## 1. Overview
 
@@ -8,11 +8,11 @@ Updatable Android APEX mainline module providing modular Tethering runtime compo
 
 - **Package Identifier**: `com.google.android.networkstack.tethering`
 - **Application UID / AppID**: `1073`
-- **Shared User Setting**: `SharedUserSetting{5723137 android.uid.networkstack/1073}`
-- **Installation Path**: `/apex/com.android.tethering/priv-app/TetheringGoogle@372705000/TetheringGoogle.apk`
+- **Shared User Setting**: `SharedUserSetting{54d2e1b android.uid.networkstack/1073}`
+- **Installation Path**: `/apex/com.android.tethering/priv-app/TetheringGoogle@351510080/TetheringGoogle.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `17` (`37`)
-- **SDK Compatibility**: Min SDK `31` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `15` (`35`)
+- **SDK Compatibility**: Min SDK `30` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -51,15 +51,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.networkstack.tethering
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.networkstack.tethering
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.networkstack.tethering
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.networkstack.tethering
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.tethering/priv-app/TetheringGoogle@372705000/TetheringGoogle.apk .` and decompile using `jadx -d out com.google.android.networkstack.tethering.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.tethering/priv-app/TetheringGoogle@351510080/TetheringGoogle.apk .` and decompile using `jadx -d out com.google.android.networkstack.tethering.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.networkstack.tethering` or shared UID `1073`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s tethering:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s tethering:V`

@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Externalstorage support services.
 
 - **Package Identifier**: `com.android.externalstorage`
-- **Application UID / AppID**: `10092`
+- **Application UID / AppID**: `10091`
 - **Installation Path**: `/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -62,15 +62,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.externalstorage
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.externalstorage
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.externalstorage
+adb -s <DEVICE_SERIAL> shell pm enable com.android.externalstorage
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk .` and decompile using `jadx -d out com.android.externalstorage.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.externalstorage` or shared UID `10092`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s externalstorage:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk .` and decompile using `jadx -d out com.android.externalstorage.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.externalstorage` or shared UID `10091`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s externalstorage:V`

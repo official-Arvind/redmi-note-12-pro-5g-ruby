@@ -1,6 +1,6 @@
 import os, re
 
-props_file = r"C:\Users\Arvind\.gemini\antigravity\scratch\redmi_note_12_pro_5g_ruby\raw_dump\build_props.txt"
+props_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "raw_dump", "build_props.txt")
 with open(props_file, "r", encoding="utf-8", errors="ignore") as f:
     text = f.read()
 

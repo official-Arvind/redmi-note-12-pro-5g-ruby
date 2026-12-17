@@ -7,8 +7,8 @@
 Xiaomi Mobile Service Framework (XMSF), providing Mi Push notification routing and account authentication.
 
 - **Package Identifier**: `com.xiaomi.xmsf`
-- **Application UID / AppID**: `10203`
-- **Installation Path**: `/data/app/~~B9bvWsXvleEYVjnRzWHWbw==/com.xiaomi.xmsf-OlXxkZierW1nszMTrwTA2Q==`
+- **Application UID / AppID**: `10202`
+- **Installation Path**: `/data/app/~~pEdFNTqZq6cLdBrB9tfNUg==/com.xiaomi.xmsf-fk-sYaFcwbgL61BcAECOWQ==/base.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `6.2.67-G` (`60002067`)
 - **SDK Compatibility**: Min SDK `26` / Target SDK `36` (Android 14 / Upside Down Cake)
@@ -81,18 +81,12 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - android.permission.READ_PHONE_NUMBERS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED]
 - disabledComponents:
-- com.xiaomi.mipush.sdk.MessageHandleService
-- com.xiaomi.mipush.sdk.PushMessageHandler
 - com.xiaomi.push.service.receivers.PingReceiver
-- com.google.android.gms.measurement.AppMeasurementJobService
-- com.google.android.gms.measurement.AppMeasurementService
-- com.xiaomi.push.providers.TrafficProvider
-- com.google.android.gms.measurement.AppMeasurementReceiver
 - enabledComponents:
 - com.xiaomi.push.service.XMPushService
 ```
@@ -108,15 +102,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.xiaomi.xmsf
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.xiaomi.xmsf
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.xiaomi.xmsf
+adb -s <DEVICE_SERIAL> shell pm enable com.xiaomi.xmsf
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~B9bvWsXvleEYVjnRzWHWbw==/com.xiaomi.xmsf-OlXxkZierW1nszMTrwTA2Q== .` and decompile using `jadx -d out com.xiaomi.xmsf.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.xmsf` or shared UID `10203`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s xmsf:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~pEdFNTqZq6cLdBrB9tfNUg==/com.xiaomi.xmsf-fk-sYaFcwbgL61BcAECOWQ==/base.apk .` and decompile using `jadx -d out com.xiaomi.xmsf.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.xiaomi.xmsf` or shared UID `10202`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s xmsf:V`

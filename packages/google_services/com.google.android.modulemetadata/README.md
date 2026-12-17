@@ -1,6 +1,6 @@
 # `com.google.android.modulemetadata`
 
-> **Category**: `google_services` | **Partition**: `data` | **Target SDK**: `37` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
+> **Category**: `google_services` | **Partition**: `product` | **Target SDK**: `35` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
 
 ## 1. Overview
 
@@ -8,15 +8,15 @@ Google Mobile Services client/service supporting Modulemetadata integration on A
 
 - **Package Identifier**: `com.google.android.modulemetadata`
 - **Application UID / AppID**: `10204`
-- **Installation Path**: `/data/app/~~i4Jq9Y79_t9lflitd_6W0w==/com.google.android.modulemetadata-tG0bxnbOSTOq1PmMpAc9Vw==`
+- **Installation Path**: `/product/app/com.google.android.modulemetadata/com.google.android.modulemetadata.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `2026-08-01S+` (`372700640`)
-- **SDK Compatibility**: Min SDK `31` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `2025-03-01S+` (`351535004`)
+- **SDK Compatibility**: Min SDK `31` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
 ```ini
-Flags: [ SYSTEM ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ALLOW_BACKUP ]
+Flags: [ SYSTEM ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
 PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRODUCT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
 ```
 
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.modulemetadata
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.modulemetadata
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.modulemetadata
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.modulemetadata
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~i4Jq9Y79_t9lflitd_6W0w==/com.google.android.modulemetadata-tG0bxnbOSTOq1PmMpAc9Vw== .` and decompile using `jadx -d out com.google.android.modulemetadata.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/app/com.google.android.modulemetadata/com.google.android.modulemetadata.apk .` and decompile using `jadx -d out com.google.android.modulemetadata.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.modulemetadata` or shared UID `10204`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s modulemetadata:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s modulemetadata:V`

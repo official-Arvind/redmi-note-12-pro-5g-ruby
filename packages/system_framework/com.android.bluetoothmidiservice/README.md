@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Bluetoothmidiservice support services.
 
 - **Package Identifier**: `com.android.bluetoothmidiservice`
-- **Application UID / AppID**: `10107`
+- **Application UID / AppID**: `10106`
 - **Installation Path**: `/system/app/BluetoothMidiService/BluetoothMidiService.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -58,15 +58,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.bluetoothmidiservice
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.bluetoothmidiservice
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.bluetoothmidiservice
+adb -s <DEVICE_SERIAL> shell pm enable com.android.bluetoothmidiservice
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/app/BluetoothMidiService/BluetoothMidiService.apk .` and decompile using `jadx -d out com.android.bluetoothmidiservice.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.bluetoothmidiservice` or shared UID `10107`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s bluetoothmidiservice:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/app/BluetoothMidiService/BluetoothMidiService.apk .` and decompile using `jadx -d out com.android.bluetoothmidiservice.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.bluetoothmidiservice` or shared UID `10106`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s bluetoothmidiservice:V`

@@ -1,17 +1,17 @@
 # `com.miui.gallery`
 
-> **Category**: `multimedia` | **Partition**: `data` | **Target SDK**: `35` | **Debloat Rating**: `MODERATE_DEPENDENCY`
+> **Category**: `multimedia` | **Partition**: `data` | **Target SDK**: `34` | **Debloat Rating**: `MODERATE_DEPENDENCY`
 
 ## 1. Overview
 
 Stock gallery application with hardware-accelerated MediaTek APU photo classification, video editing, and MiCloud sync.
 
 - **Package Identifier**: `com.miui.gallery`
-- **Application UID / AppID**: `10146`
-- **Installation Path**: `/data/app/~~MEczuxJ4z0nA0TZPguXQcg==/com.miui.gallery-bwv_kBQ0v0M9PJXpVNXuWg==`
+- **Application UID / AppID**: `10145`
+- **Installation Path**: `/data/app/~~j8w6pIgqFKBim96J0kJ4Og==/com.miui.gallery-IgXpRV4WHuPC43iRK-sukQ==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `4.3.0.5` (`4030005`)
-- **SDK Compatibility**: Min SDK `31` / Target SDK `35` (Android 14 / Upside Down Cake)
+- **Version String**: `4.2.3.7-global` (`528487`)
+- **SDK Compatibility**: Min SDK `31` / Target SDK `34` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -31,8 +31,8 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 | :--- | :--- | :--- |
 | **Activities** | `40` | `Exported/Internal UI` |
 | **Services** | `10` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `35` | `System Event Listeners` |
-| **Content Providers** | `22` | `IPC Data/Authority Endpoints` |
+| **Broadcast Receivers** | `34` | `System Event Listeners` |
+| **Content Providers** | `23` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
 ```
@@ -85,32 +85,33 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 - .gallerywidget.RecommendWidgetProvider4_2
 - .gallerywidget.RecommendWidgetProvider4_4
 - .push.GalleryPushReceiver
-... and 20 more receivers.
+... and 19 more receivers.
 ```
 
 ### Content Providers
 ```
 - .activity.ExternalPhotoPageActivity
-- .provider.AiCoreOuterDataProvider
+- .activity.HomePageActivity
 - .provider.BabyLockWallpaperProvider
 - .provider.GalleryOpenApiProvider
 - .provider.GalleryOpenHelperProvider
 - .provider.GalleryOpenProvider
 - .provider.GalleryProvider
 - .provider.GalleryProviderForAiToolbox
-- .provider.GallerySubDataProvider
 - .provider.GalleryWidgetOpenProvider
 - .provider.SearchProvider
 - .provider.SettingsSearchProvider
 - .provider.aiaciton.AIActionProvider
-- .provider.mediastorepicker.GalleryCloudMediaProvider
+- .provider.mishow.MiShowProvider
 - .scanner.provider.GalleryMediaScannerProvider
 - .startup.EditorInitializationProvider
 - .startup.WidgetInitializationProvider
 - androidx.core.content.FileProvider
 - androidx.startup.InitializationProvider
+- com.google.firebase.provider.FirebaseInitProvider
 - com.miui.bugreport.logprovider.DumpLogProvider
 - com.miui.mediaeditor.api.GalleryProviderForMediaEditor
+- com.xiaomi.channel.commonutils.android.MIPushProvider
 - com.xiaomi.passport.ui.settings.provider.PassportFileProvider
 ```
 
@@ -132,16 +133,17 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 | `com.miui.gallery.permission.USE_API` | `signature|privileged` |
 | `com.miui.gallery.permission.BIND_SERVICE` | `signature` |
 | `com.miui.gallery.permission.SEARCH` | `signature|privileged` |
-| `com.miui.gallery.permission.READ_GALLERY_DATA` | `signature|privileged` |
 | `com.miui.gallery.permission.CLEAN_PHOTO` | `signature|privileged` |
 | `com.miui.gallery.permission.SHOW_TRASH` | `signature|privileged` |
 | `com.miui.gallery.permission.ACCESS_AI_TOOLBOX` | `signature|privileged` |
+| `com.miui.gallery.permission.MI_SHOW` | `signature|privileged` |
 | `com.miui.gallery.permission.MIPUSH_RECEIVE` | `signature` |
 | `com.miui.gallery.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | `signature` |
+| `com.miui.mishare.PERMISSION.ALL` | `signature|privileged` |
 
 ### Granted Runtime Permissions
 ```
-- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+- android.permission.POST_NOTIFICATIONS: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
 - android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT|GRANTED_BY_ROLE]
 - android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
@@ -149,14 +151,10 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 - android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
 - android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT|GRANTED_BY_ROLE]
 - disabledComponents:
-- com.xiaomi.mipush.sdk.MessageHandleService
-- com.xiaomi.mipush.sdk.PushMessageHandler
-- com.xiaomi.push.service.receivers.PingReceiver
-- com.google.android.gms.measurement.AppMeasurementJobService
 - com.xiaomi.push.service.XMPushService
-- com.google.android.gms.measurement.AppMeasurementService
-- com.google.android.gms.measurement.AppMeasurementReceiver
-... and 5 more runtime permissions.
+- enabledComponents:
+- androidx.work.impl.background.systemalarm.RescheduleReceiver
+- androidx.work.impl.background.systemjob.SystemJobService
 ```
 
 ## 5. Shared Libraries & Native Linkage
@@ -170,15 +168,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE ALLOW_AUDIO_PLAYB
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.gallery
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.gallery
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.gallery
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.gallery
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~MEczuxJ4z0nA0TZPguXQcg==/com.miui.gallery-bwv_kBQ0v0M9PJXpVNXuWg== .` and decompile using `jadx -d out com.miui.gallery.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.gallery` or shared UID `10146`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s gallery:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~j8w6pIgqFKBim96J0kJ4Og==/com.miui.gallery-IgXpRV4WHuPC43iRK-sukQ==/base.apk .` and decompile using `jadx -d out com.miui.gallery.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.gallery` or shared UID `10145`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s gallery:V`

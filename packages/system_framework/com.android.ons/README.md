@@ -8,7 +8,7 @@ Android 14 / HyperOS core framework package providing Ons support services.
 
 - **Package Identifier**: `com.android.ons`
 - **Application UID / AppID**: `1001`
-- **Shared User Setting**: `SharedUserSetting{4c057c2 android.uid.phone/1001}`
+- **Shared User Setting**: `SharedUserSetting{7a094f6 android.uid.phone/1001}`
 - **Installation Path**: `/system/priv-app/ONS/ONS.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
 - **Version String**: `14` (`34`)
@@ -52,15 +52,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.android.ons
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.android.ons
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.android.ons
+adb -s <DEVICE_SERIAL> shell pm enable com.android.ons
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system/priv-app/ONS/ONS.apk .` and decompile using `jadx -d out com.android.ons.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system/priv-app/ONS/ONS.apk .` and decompile using `jadx -d out com.android.ons.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.android.ons` or shared UID `1001`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s ons:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s ons:V`

@@ -7,7 +7,7 @@
 Android 14 / HyperOS core framework package providing Telephony support services.
 
 - **Package Identifier**: `android.aosp.overlay.telephony`
-- **Application UID / AppID**: `10002`
+- **Application UID / AppID**: `10003`
 - **Installation Path**: `/product/overlay/AospFrameworkTelephonyResOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 android.aosp.overlay.telephony
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 android.aosp.overlay.telephony
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable android.aosp.overlay.telephony
+adb -s <DEVICE_SERIAL> shell pm enable android.aosp.overlay.telephony
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/AospFrameworkTelephonyResOverlay.apk .` and decompile using `jadx -d out android.aosp.overlay.telephony.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `android.aosp.overlay.telephony` or shared UID `10002`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s telephony:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/AospFrameworkTelephonyResOverlay.apk .` and decompile using `jadx -d out android.aosp.overlay.telephony.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `android.aosp.overlay.telephony` or shared UID `10003`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s telephony:V`

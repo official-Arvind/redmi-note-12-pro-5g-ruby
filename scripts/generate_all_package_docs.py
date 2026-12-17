@@ -4,7 +4,7 @@ import re
 import json
 from collections import Counter
 
-BASE_DIR = r"C:\Users\Arvind\.gemini\antigravity\scratch\redmi_note_12_pro_5g_ruby"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DUMP = os.path.join(BASE_DIR, "raw_dump")
 PACKAGES_DIR = os.path.join(BASE_DIR, "packages")
 
@@ -14,7 +14,7 @@ packages_full = {}
 with open(os.path.join(RAW_DUMP, "packages_full.txt"), "r", encoding="utf-8", errors="ignore") as f:
     for line in f:
         line = line.strip()
-        m = re.match(r'package:(.*?)=(.*?)(?:\s+versionCode:(\d+))?$', line)
+        m = re.match(r'package:(.*)=([^=\s]+)(?:\s+versionCode:(\d+))?$', line)
         if m:
             path, pkg, vc = m.group(1), m.group(2), m.group(3)
             packages_full[pkg] = {
@@ -47,7 +47,7 @@ curr_sublist = None
 curr_su_name = None
 curr_su_data = {}
 
-with open(os.path.join(RAW_DUMP, "dumpsys_packages.txt"), "r", encoding="utf-16", errors="ignore") as f:
+with open(os.path.join(RAW_DUMP, "dumpsys_packages.txt"), "r", encoding="utf-8", errors="ignore") as f:
     for line in f:
         # Check section boundaries
         if "Activity Resolver Table:" in line:
@@ -467,13 +467,13 @@ for pkg in sorted(preinstalled_pkgs):
     md.append("## 6. Debloat & Modding Assessment\n")
     md.append(f"- **Safety Rating**: `{safety_level}`")
     md.append(f"- **Impact Assessment**: {safety_desc}")
-    md.append(f"- **Safe Disable Command**:\n```bash\nadb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 {pkg}\n```")
-    md.append(f"- **Re-enable Command**:\n```bash\nadb -s jv5ldujvww7tpfqo shell pm enable {pkg}\n```\n")
+    md.append(f"- **Safe Disable Command**:\n```bash\nadb -s <DEVICE_SERIAL> shell pm disable-user --user 0 {pkg}\n```")
+    md.append(f"- **Re-enable Command**:\n```bash\nadb -s <DEVICE_SERIAL> shell pm enable {pkg}\n```\n")
     
     md.append("## 7. Reverse Engineering Notes\n")
-    md.append(f"- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull {apk_path} .` and decompile using `jadx -d out {pkg}.apk`.")
+    md.append(f"- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull {apk_path} .` and decompile using `jadx -d out {pkg}.apk`.")
     md.append(f"- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `{pkg}` or shared UID `{app_id}`.")
-    md.append(f"- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s {pkg.split('.')[-1]}:V`\n")
+    md.append(f"- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s {pkg.split('.')[-1]}:V`\n")
     
     readme_path = os.path.join(pkg_dir, "README.md")
     with open(readme_path, "w", encoding="utf-8") as f_out:
@@ -497,7 +497,7 @@ print(f"Generated documentation for {generated_count} packages successfully!")
 print("5. Writing Master packages/README.md catalog...")
 master_md = []
 master_md.append("# HyperOS & Android 14 System Package Architecture (`ruby`)\n")
-master_md.append("> Complete reverse-engineered package catalog for Xiaomi Redmi Note 12 Pro 5G (`ruby` / `ruby_id`, MT6877 Dimensity 1080) running HyperOS 2.0 (`OS2.0.15.0.UMOIDXM`).\n")
+master_md.append("> Complete reverse-engineered package catalog for Xiaomi Redmi Note 12 Pro 5G (`ruby` / `ruby_id`, MT6877 Dimensity 1080) running HyperOS 2.0 (`OS2.0.18.0.UMOIDXM`).\n")
 master_md.append("## Architecture Overview\n")
 master_md.append("The HyperOS operating system on the MediaTek Dimensity 1080 platform separates software responsibilities across distinct privilege rings and mount tiers:")
 master_md.append("1. **Core MIUI / HyperOS Subsystem (`miui_core`)**: System-level daemons (`com.miui.securitycenter`, `joyose`, `powerkeeper`, `xmsf`) running under `android.uid.system` or dedicated system UIDs. They control thermal management, power profiles, app startup, and security verification.")

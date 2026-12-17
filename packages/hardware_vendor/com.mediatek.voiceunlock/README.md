@@ -7,7 +7,7 @@
 MediaTek MT6877 chipset hardware abstraction and vendor daemon for Voiceunlock control.
 
 - **Package Identifier**: `com.mediatek.voiceunlock`
-- **Application UID / AppID**: `10230`
+- **Application UID / AppID**: `10229`
 - **Installation Path**: `/system_ext/priv-app/VoiceUnlock/VoiceUnlock.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -75,15 +75,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: MediaTek hardware interface daemon / HAL service. Removal breaks hardware subsystem.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.mediatek.voiceunlock
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.mediatek.voiceunlock
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.mediatek.voiceunlock
+adb -s <DEVICE_SERIAL> shell pm enable com.mediatek.voiceunlock
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /system_ext/priv-app/VoiceUnlock/VoiceUnlock.apk .` and decompile using `jadx -d out com.mediatek.voiceunlock.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.voiceunlock` or shared UID `10230`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s voiceunlock:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /system_ext/priv-app/VoiceUnlock/VoiceUnlock.apk .` and decompile using `jadx -d out com.mediatek.voiceunlock.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.mediatek.voiceunlock` or shared UID `10229`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s voiceunlock:V`

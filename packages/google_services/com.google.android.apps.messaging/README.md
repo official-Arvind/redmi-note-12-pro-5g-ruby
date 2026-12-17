@@ -8,9 +8,9 @@ Google Mobile Services client/service supporting Messaging integration on Androi
 
 - **Package Identifier**: `com.google.android.apps.messaging`
 - **Application UID / AppID**: `10168`
-- **Installation Path**: `/data/app/~~T_-ujnFsJLUaA6qJhKMerQ==/com.google.android.apps.messaging-Lql24DAYYIIHHdFaZi2H5A==`
+- **Installation Path**: `/data/app/~~cNTVxrWQYXhbDacMhbdtNg==/com.google.android.apps.messaging-BY442cEFX4slXBJoIICvnw==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `messages.android_20260817_05_RC00.phone.openbeta_dynamic` (`321010100`)
+- **Version String**: `messages.android_20261203_04_RC03.phone.openbeta_dynamic` (`330909100`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -23,15 +23,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Privileged Status**: `Yes (System Priv-App)`
 - **System Flag**: `Yes`
 - **Direct Boot Aware**: `Yes (Runs before User 0 decrypts credential-encrypted storage)`
-- **Declared Queries (Android 11+ Package Visibility)**: `com.google.android.apps.adm, com.google.android.apps.messaging, com.google.android.gms, com.google.android.apps.tachyon, com.google.android.apps.maps, com.google.android.safetycore, com.android.documentsui, com.google.android.documentsui...`
+- **Declared Queries (Android 11+ Package Visibility)**: `com.google.android.apps.adm, com.google.android.apps.messaging, com.google.android.gms, com.google.android.apps.safetyhub, com.google.android.apps.tachyon, com.google.android.apps.maps, com.google.android.safetycore, com.android.documentsui...`
 
 ## 3. Declared Components Breakdown
 
 | Component Type | Count | Status |
 | :--- | :--- | :--- |
 | **Activities** | `17` | `Exported/Internal UI` |
-| **Services** | `23` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `59` | `System Event Listeners` |
+| **Services** | `26` | `Background AIDL/Binder Services` |
+| **Broadcast Receivers** | `66` | `System Event Listeners` |
 | **Content Providers** | `26` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
@@ -59,29 +59,30 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - .auto.MessagingTemplateScreenServiceModule
 - .backup.g1.GoogleOneRestoreService
 - .backup.service.osmigration.SourceEndpointService
+- .backup.unified.MessagesBackupAndRestoreService
 - .dittosatellite.backgroundhandler.SatelliteBackgroundHandlerService
 - .extensions.host.service.MessagesExtensionEndpointService
+- .extensions.midnight.MidnightMessagingExtensionService
+- .fastswitch.FastSwitchSetupEndpointService
 - .rcsmigration.RcsMigrationService
 - .restore.service.osmigration.TargetEndpointService
 - .shared.NoConfirmationSmsSendService
 - .shared.datamodel.BugleChooserTargetService
 - .shared.fcm.impl.BugleFirebaseMessagingService
+- .shared.keytransparency.BugleKeyTransparencyProxyEndpointService
 - .shared.rcsprovisioning.setupwizard.BugleOnboardingTaskService
-- .shared.telephony.rcsupgrade.BugleAlternativeMessageTransportService
-- .util.examplestore.MessagesExampleStoreService
-- .wearable.WearableBindService
-- com.google.android.apps.adm.locationsharing.messagingextension.LocationSharingMessagingExtensionService
-... and 8 more services.
+... and 11 more services.
 ```
 
 ### Broadcast Receivers
 ```
 - .rcsprovisioning.RcsProvisioningBroadcastReceiver
 - .receiver.PhoneBootAndPackageReplacedReceiver
+- .samsung.retail.RetailModeReceiver_Receiver
 - .scheduledsend.scheduling.ScheduledSendAlarmReceiver
 - .shared.experiments.receiver.BuglePhenotypeBroadcastReceiver
+- .shared.fastswitch.multidevice.MultiDeviceStateChangedReceiver
 - .shared.mobileconfiguration.receiver.BugleMobileConfigurationBroadcastReceiver
-- .shared.notification.receiver.DismissNotificationReceiver
 - .shared.notification2o.NotificationsReceiver
 - .shared.rcs.messaging.MessagingServiceResponseReceiver
 - .shared.rcsprovisioning.setupwizard.SetupWizardRcsProvisioningReceiver_Receiver
@@ -89,13 +90,13 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - .shared.receiver.ContactKeysUpdatedBroadcastReceiver
 - .shared.receiver.CopyOtpReceiver
 - .shared.receiver.DefaultSmsPackageChangedReceiver
-- .shared.receiver.DefaultSmsSubscriptionChangeReceiver
 - .shared.receiver.IncomingRcsEventReceiver
-... and 44 more receivers.
+... and 51 more receivers.
 ```
 
 ### Content Providers
 ```
+- .extensions.midnight.MidnightFileProvider
 - .settings.search.MessagesSearchIndexablesProvider
 - .shared.datamodel.BugleContentProvider
 - .shared.datamodel.BugleContentProviderInternal
@@ -111,7 +112,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - .shared.diagnostics.DiagnosticsFileProvider
 - .shared.ui.avatar.AvatarContentProvider
 - .ui.conversation.LaunchConversationActivity
-- .ui.mediapicker.c2o.gallery.GalleryCameraFileProvider
 - androidx.core.content.FileProvider
 - androidx.startup.InitializationProvider
 - com.google.android.apps.adm.locationsharing.messagingextension.bubbles.BubblesFileProvider
@@ -154,12 +154,12 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - android.permission.CALL_PHONE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 - android.permission.WRITE_CONTACTS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
-... and 25 more runtime permissions.
+... and 22 more runtime permissions.
 ```
 
 ## 5. Shared Libraries & Native Linkage
 
-- **Optional Shared Libraries**: `org.apache.http.legacy`, `android.telephony.satellite`, `androidx.window.extensions`, `androidx.window.sidecar`
+- **Optional Shared Libraries**: `org.apache.http.legacy`, `android.telephony.satellite`, `com.android.extensions.appfunctions`, `wear-sdk`, `androidx.window.extensions`, `androidx.window.sidecar`
 - **Library File Dependencies**: `/system/framework/org.apache.http.legacy.jar`
 
 ## 6. Debloat & Modding Assessment
@@ -168,15 +168,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.apps.messaging
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.apps.messaging
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.apps.messaging
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.apps.messaging
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~T_-ujnFsJLUaA6qJhKMerQ==/com.google.android.apps.messaging-Lql24DAYYIIHHdFaZi2H5A== .` and decompile using `jadx -d out com.google.android.apps.messaging.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~cNTVxrWQYXhbDacMhbdtNg==/com.google.android.apps.messaging-BY442cEFX4slXBJoIICvnw==/base.apk .` and decompile using `jadx -d out com.google.android.apps.messaging.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.apps.messaging` or shared UID `10168`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s messaging:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s messaging:V`

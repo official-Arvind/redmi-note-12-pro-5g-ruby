@@ -7,8 +7,8 @@
 Google Mobile Services client/service supporting Partnersetup integration on Android 14.
 
 - **Package Identifier**: `com.google.android.partnersetup`
-- **Application UID / AppID**: `10134`
-- **Installation Path**: `/data/app/~~wP1kiXlaMFmJ14VPegVA4A==/com.google.android.partnersetup-mY_HK9P1owRtNZNBPlub6w==`
+- **Application UID / AppID**: `10133`
+- **Installation Path**: `/data/app/~~3zUuJE5GrjeG1VgfHxKDjw==/com.google.android.partnersetup-1Kxvh-cgyIPx-1wX1vUOag==/base.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `100.966231907` (`17309`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `36` (Android 14 / Upside Down Cake)
@@ -97,15 +97,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.partnersetup
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.partnersetup
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.partnersetup
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.partnersetup
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~wP1kiXlaMFmJ14VPegVA4A==/com.google.android.partnersetup-mY_HK9P1owRtNZNBPlub6w== .` and decompile using `jadx -d out com.google.android.partnersetup.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.partnersetup` or shared UID `10134`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s partnersetup:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~3zUuJE5GrjeG1VgfHxKDjw==/com.google.android.partnersetup-1Kxvh-cgyIPx-1wX1vUOag==/base.apk .` and decompile using `jadx -d out com.google.android.partnersetup.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.partnersetup` or shared UID `10133`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s partnersetup:V`

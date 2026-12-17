@@ -6,13 +6,13 @@ window.RUBY_SPECS = {
     "model": "22101316G",
     "boardPlatform": "mt6877",
     "soc": "MediaTek Dimensity 1080 (MT6877V/TTZA)",
-    "osVersion": "HyperOS 2.0 (OS2.0.15.0.UMOIDXM)",
+    "osVersion": "HyperOS 2.0 (OS2.0.18.0.UMOIDXM)",
     "androidVersion": "14 (UpsideDownCake, API 34)",
-    "securityPatch": "2026-08-01",
-    "kernel": "Linux 5.10.209-android12-9-00002-g41c2c31046bb (GKI LTS)",
-    "fingerprint": "Redmi/ruby_id/ruby:14/UP1A.231005.007/OS2.0.15.0.UMOIDXM:user/release-keys",
+    "securityPatch": "2026-10-01",
+    "kernel": "Linux 4.19.191-g52c8d4a17c63 (MT6877 Android 14)",
+    "fingerprint": "Redmi/ruby_id/ruby:14/UP1A.231005.007/OS2.0.18.0.UMOIDXM:user/release-keys",
     "abi": "arm64-v8a, armeabi-v7a, armeabi",
-    "serialTarget": "jv5ldujvww7tpfqo"
+    "serialTarget": "<DEVICE_SERIAL>"
   },
   "soc": {
     "name": "MediaTek Dimensity 1080",

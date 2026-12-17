@@ -8,9 +8,9 @@ Google Mobile Services client/service supporting Talkback integration on Android
 
 - **Package Identifier**: `com.google.android.marvin.talkback`
 - **Application UID / AppID**: `10213`
-- **Installation Path**: `/data/app/~~3XSLG1RvdOU0rmoqCO5Oyw==/com.google.android.marvin.talkback-S_ZoWWJENl-BDSpri1xKdA==`
+- **Installation Path**: `/data/app/~~cBNyJ09Gx6HfnqykISvUTQ==/com.google.android.marvin.talkback-YjI6JQ8WWDQCHA_SvSIgSg==/base.apk`
 - **Primary CPU Architecture**: `arm64-v8a`
-- **Version String**: `17.0.1.926549743` (`60215178`)
+- **Version String**: `17.2.0.1032531236` (`60254042`)
 - **SDK Compatibility**: Min SDK `32` / Target SDK `37` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
@@ -30,7 +30,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 | :--- | :--- | :--- |
 | **Activities** | `8` | `Exported/Internal UI` |
 | **Services** | `7` | `Background AIDL/Binder Services` |
-| **Broadcast Receivers** | `6` | `System Event Listeners` |
+| **Broadcast Receivers** | `7` | `System Event Listeners` |
 | **Content Providers** | `8` | `IPC Data/Authority Endpoints` |
 
 ### Key Activities
@@ -61,6 +61,7 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - androidx.work.impl.background.systemalarm.RescheduleReceiver
 - androidx.work.impl.diagnostics.DiagnosticsReceiver
 - com.google.android.accessibility.brailleime.MyPackageReplacedReceiver
+- com.google.android.accessibility.selecttospeak.preferences.SelectToSpeakUpgradeReceiver
 - com.google.android.libraries.appdoctor.AppDoctorReceiver
 - com.google.android.libraries.phenotype.client.stable.AccountRemovedBroadcastReceiver
 - com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
@@ -96,8 +97,6 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - android.permission.BLUETOOTH_SCAN: granted=true, flags=[ GRANTED_BY_DEFAULT]
 - disabledComponents:
 - com.google.android.accessibility.brailleime.BrailleIme
-- com.google.mlkit.common.internal.MlKitComponentDiscoveryService
-- com.google.mlkit.common.internal.MlKitInitProvider
 - enabledComponents:
 - androidx.work.impl.background.systemjob.SystemJobService
 ```
@@ -112,15 +111,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Google ancillary app/service. Can be removed if not needed.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.marvin.talkback
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.marvin.talkback
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.marvin.talkback
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.marvin.talkback
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~3XSLG1RvdOU0rmoqCO5Oyw==/com.google.android.marvin.talkback-S_ZoWWJENl-BDSpri1xKdA== .` and decompile using `jadx -d out com.google.android.marvin.talkback.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~cBNyJ09Gx6HfnqykISvUTQ==/com.google.android.marvin.talkback-YjI6JQ8WWDQCHA_SvSIgSg==/base.apk .` and decompile using `jadx -d out com.google.android.marvin.talkback.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.marvin.talkback` or shared UID `10213`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s talkback:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s talkback:V`

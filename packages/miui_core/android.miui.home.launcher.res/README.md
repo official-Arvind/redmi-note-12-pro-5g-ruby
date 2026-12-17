@@ -7,7 +7,7 @@
 HyperOS internal subsystem component responsible for Res functionality and Xiaomi cloud/system integration.
 
 - **Package Identifier**: `android.miui.home.launcher.res`
-- **Application UID / AppID**: `10042`
+- **Application UID / AppID**: `10043`
 - **Installation Path**: `/product/overlay/MiuiHomeLauncherResOverlay.apk`
 - **Primary CPU Architecture**: `null`
 - **Version String**: `14` (`34`)
@@ -45,15 +45,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 android.miui.home.launcher.res
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 android.miui.home.launcher.res
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable android.miui.home.launcher.res
+adb -s <DEVICE_SERIAL> shell pm enable android.miui.home.launcher.res
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /product/overlay/MiuiHomeLauncherResOverlay.apk .` and decompile using `jadx -d out android.miui.home.launcher.res.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `android.miui.home.launcher.res` or shared UID `10042`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s res:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /product/overlay/MiuiHomeLauncherResOverlay.apk .` and decompile using `jadx -d out android.miui.home.launcher.res.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `android.miui.home.launcher.res` or shared UID `10043`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s res:V`

@@ -1,17 +1,17 @@
 # `com.google.android.ondevicepersonalization.services`
 
-> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `37` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
+> **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `35` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
 
 ## 1. Overview
 
 Updatable Android APEX mainline module providing modular Services runtime components.
 
 - **Package Identifier**: `com.google.android.ondevicepersonalization.services`
-- **Application UID / AppID**: `10258`
-- **Installation Path**: `/apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@370547060/OnDevicePersonalizationGoogle.apk`
+- **Application UID / AppID**: `10265`
+- **Installation Path**: `/apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@351525000/OnDevicePersonalizationGoogle.apk`
 - **Primary CPU Architecture**: `null`
-- **Version String**: `17` (`370399999`)
-- **SDK Compatibility**: Min SDK `33` / Target SDK `37` (Android 14 / Upside Down Cake)
+- **Version String**: `15` (`360499999`)
+- **SDK Compatibility**: Min SDK `33` / Target SDK `35` (Android 14 / Upside Down Cake)
 
 ## 2. Package Flags & System Integration
 
@@ -86,15 +86,15 @@ No specialized vendor or MIUI shared jar dependencies declared; links against st
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.ondevicepersonalization.services
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.ondevicepersonalization.services
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.ondevicepersonalization.services
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.ondevicepersonalization.services
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@370547060/OnDevicePersonalizationGoogle.apk .` and decompile using `jadx -d out com.google.android.ondevicepersonalization.services.apk`.
-- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.ondevicepersonalization.services` or shared UID `10258`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s services:V`
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@351525000/OnDevicePersonalizationGoogle.apk .` and decompile using `jadx -d out com.google.android.ondevicepersonalization.services.apk`.
+- **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.ondevicepersonalization.services` or shared UID `10265`.
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s services:V`
