@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`3,708` classes, `17,065` methods, `18` native libs)
+
 # `com.xiaomi.cameratools`
 
 > **Category**: `multimedia` | **Partition**: `product` | **Target SDK**: `33` | **Debloat Rating**: `MODERATE_DEPENDENCY`
