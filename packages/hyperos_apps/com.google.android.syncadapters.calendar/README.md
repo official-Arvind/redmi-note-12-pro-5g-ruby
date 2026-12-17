@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`7,071` classes, `33,214` methods, `0` native libs)
+
 # `com.google.android.syncadapters.calendar`
 
 > **Category**: `hyperos_apps` | **Partition**: `product` | **Target SDK**: `34` | **Debloat Rating**: `SAFE_TO_DEBLOAT`

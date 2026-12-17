@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`82` classes, `1,035` methods, `0` native libs)
+
 # `com.android.providers.calendar`
 
 > **Category**: `hyperos_apps` | **Partition**: `system` | **Target SDK**: `34` | **Debloat Rating**: `SAFE_TO_DEBLOAT`

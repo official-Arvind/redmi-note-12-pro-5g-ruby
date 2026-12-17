@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`45,633` classes, `313,206` methods, `16` native libs)
+
 # `com.mi.globalminusscreen`
 
 > **Category**: `hyperos_apps` | **Partition**: `data` | **Target SDK**: `36` | **Debloat Rating**: `SAFE_TO_DEBLOAT`
