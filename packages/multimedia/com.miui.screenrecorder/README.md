@@ -92,15 +92,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLA
 - **Impact Assessment**: System service with potential dependencies. Test by disabling via `pm disable-user` before removal.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.miui.screenrecorder
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.miui.screenrecorder
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.miui.screenrecorder
+adb -s <DEVICE_SERIAL> shell pm enable com.miui.screenrecorder
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /data/app/~~UmxZjfDm5uAMySnqZq3G4Q==/com.miui.screenrecorder-9mKiM-4daHZrwUhEaVOB-g== .` and decompile using `jadx -d out com.miui.screenrecorder.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /data/app/~~UmxZjfDm5uAMySnqZq3G4Q==/com.miui.screenrecorder-9mKiM-4daHZrwUhEaVOB-g== .` and decompile using `jadx -d out com.miui.screenrecorder.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.miui.screenrecorder` or shared UID `10282`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s screenrecorder:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s screenrecorder:V`

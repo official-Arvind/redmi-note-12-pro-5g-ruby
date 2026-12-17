@@ -263,7 +263,7 @@ function initTerminal(termId, inputId) {
   }
 
   printLine('<span style="color:#00F0FF;font-weight:700;">REDMI NOTE 12 PRO 5G [RUBY] REVERSE-ENGINEERING CONSOLE v2.0</span>');
-  printLine('Live Target Serial: <span style="color:#10B981;font-weight:700;">jv5ldujvww7tpfqo</span> (Dimensity 1080 / HyperOS 2.0)');
+  printLine('Live Target Serial: <span style="color:#10B981;font-weight:700;"><DEVICE_SERIAL></span> (Dimensity 1080 / HyperOS 2.0)');
   printLine('Type <span style="color:#FFB800;font-weight:700;">help</span> to inspect available architectural diagnostics.\n');
 
   input.addEventListener('keydown', (e) => {

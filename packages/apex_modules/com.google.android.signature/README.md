@@ -73,15 +73,15 @@ PrivateFlags: [ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION A
 - **Impact Assessment**: Core APEX runtime module. Removal causes immediate bootloop.
 - **Safe Disable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm disable-user --user 0 com.google.android.signature
+adb -s <DEVICE_SERIAL> shell pm disable-user --user 0 com.google.android.signature
 ```
 - **Re-enable Command**:
 ```bash
-adb -s jv5ldujvww7tpfqo shell pm enable com.google.android.signature
+adb -s <DEVICE_SERIAL> shell pm enable com.google.android.signature
 ```
 
 ## 7. Reverse Engineering Notes
 
-- **Decompilation Target**: Extract APK via `adb -s jv5ldujvww7tpfqo pull /apex/com.android.mediaprovider/priv-app/SignatureGoogle@372733600/SignatureGoogle.apk .` and decompile using `jadx -d out com.google.android.signature.apk`.
+- **Decompilation Target**: Extract APK via `adb -s <DEVICE_SERIAL> pull /apex/com.android.mediaprovider/priv-app/SignatureGoogle@372733600/SignatureGoogle.apk .` and decompile using `jadx -d out com.google.android.signature.apk`.
 - **Zygisk / LSPosed Scope**: When hooking this process in LSPosed / Vector, ensure target package is set to `com.google.android.signature` or shared UID `10289`.
-- **Logcat Tag Filter**: `adb -s jv5ldujvww7tpfqo logcat -s signature:V`
+- **Logcat Tag Filter**: `adb -s <DEVICE_SERIAL> logcat -s signature:V`
