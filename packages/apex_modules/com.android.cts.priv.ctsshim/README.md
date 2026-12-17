@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`0` classes, `0` methods, `2` native libs)
+
 # `com.android.cts.priv.ctsshim`
 
 > **Category**: `apex_modules` | **Partition**: `apex` | **Target SDK**: `28` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
