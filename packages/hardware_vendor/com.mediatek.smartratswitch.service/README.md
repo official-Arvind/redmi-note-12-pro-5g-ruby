@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`224` classes, `1,721` methods, `0` native libs)
+
 # `com.mediatek.smartratswitch.service`
 
 > **Category**: `hardware_vendor` | **Partition**: `system_ext` | **Target SDK**: `33` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`

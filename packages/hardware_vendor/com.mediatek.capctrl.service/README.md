@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`52` classes, `465` methods, `0` native libs)
+
 # `com.mediatek.capctrl.service`
 
 > **Category**: `hardware_vendor` | **Partition**: `system_ext` | **Target SDK**: `33` | **Debloat Rating**: `CRITICAL_DO_NOT_REMOVE`
