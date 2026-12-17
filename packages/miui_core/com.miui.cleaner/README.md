@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`43,255` classes, `251,258` methods, `45` native libs)
+
 # `com.miui.cleaner`
 
 > **Category**: `miui_core` | **Partition**: `data` | **Target SDK**: `34` | **Debloat Rating**: `MODERATE_DEPENDENCY`

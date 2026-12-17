@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`6,672` classes, `46,405` methods, `0` native libs)
+
 # `com.miui.notification`
 
 > **Category**: `miui_core` | **Partition**: `product` | **Target SDK**: `34` | **Debloat Rating**: `MODERATE_DEPENDENCY`

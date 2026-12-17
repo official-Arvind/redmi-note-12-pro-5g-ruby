@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`3,872` classes, `22,371` methods, `0` native libs)
+
 # `com.xiaomi.finddevice`
 
 > **Category**: `miui_core` | **Partition**: `system_ext` | **Target SDK**: `33` | **Debloat Rating**: `MODERATE_DEPENDENCY`

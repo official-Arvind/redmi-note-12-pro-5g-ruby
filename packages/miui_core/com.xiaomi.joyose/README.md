@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`2,510` classes, `30,392` methods, `3` native libs)
+
 # `com.xiaomi.joyose`
 
 > **Category**: `miui_core` | **Partition**: `product` | **Target SDK**: `34` | **Debloat Rating**: `RISKY_ADVANCED_ONLY`

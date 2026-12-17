@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`18,419` classes, `94,265` methods, `6` native libs)
+
 # `com.miui.bugreport`
 
 > **Category**: `miui_core` | **Partition**: `data` | **Target SDK**: `35` | **Debloat Rating**: `MODERATE_DEPENDENCY`

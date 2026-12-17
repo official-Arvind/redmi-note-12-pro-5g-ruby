@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`5,571` classes, `39,855` methods, `46` native libs)
+
 # `com.miui.extraphoto`
 
 > **Category**: `miui_core` | **Partition**: `product` | **Target SDK**: `33` | **Debloat Rating**: `MODERATE_DEPENDENCY`

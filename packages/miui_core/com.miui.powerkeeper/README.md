@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`7,071` classes, `56,271` methods, `0` native libs)
+
 # `com.miui.powerkeeper`
 
 > **Category**: `miui_core` | **Partition**: `system` | **Target SDK**: `33` | **Debloat Rating**: `RISKY_ADVANCED_ONLY`

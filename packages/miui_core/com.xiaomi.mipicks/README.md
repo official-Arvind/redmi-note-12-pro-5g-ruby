@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`39,781` classes, `269,234` methods, `10` native libs)
+
 # `com.xiaomi.mipicks`
 
 > **Category**: `miui_core` | **Partition**: `product` | **Target SDK**: `35` | **Debloat Rating**: `SAFE_TO_DEBLOAT`

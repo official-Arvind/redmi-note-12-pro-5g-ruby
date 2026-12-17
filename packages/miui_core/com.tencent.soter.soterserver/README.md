@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`25` classes, `185` methods, `0` native libs)
+
 # `com.tencent.soter.soterserver`
 
 > **Category**: `miui_core` | **Partition**: `vendor` | **Target SDK**: `32` | **Debloat Rating**: `MODERATE_DEPENDENCY`

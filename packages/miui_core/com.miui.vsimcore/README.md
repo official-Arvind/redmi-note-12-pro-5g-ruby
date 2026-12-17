@@ -1,3 +1,5 @@
+> 🔬 **Deep Binary & DEX Reverse Engineering**: [RE_ANALYSIS.md](RE_ANALYSIS.md) (`1,321` classes, `12,593` methods, `0` native libs)
+
 # `com.miui.vsimcore`
 
 > **Category**: `miui_core` | **Partition**: `system_ext` | **Target SDK**: `35` | **Debloat Rating**: `MODERATE_DEPENDENCY`
